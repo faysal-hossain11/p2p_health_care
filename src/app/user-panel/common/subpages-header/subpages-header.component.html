@@ -1,0 +1,29 @@
+<section class="subpage-header" [class.package-detail-header]="layout === 'package-detail'">
+    <img [src]="bgImage" [alt]="title" class="header-bg-img">
+
+    <div class="header-overlay">
+        <div class="container-xl container-fluid header-container">
+            <div class="header-content">
+                <app-breadcrumb *ngIf="breadcrumb" [currentPage]="breadcrumb"></app-breadcrumb>
+
+                <div class="header-leading-content">
+                    <ng-content select="[header-leading]"></ng-content>
+                </div>
+
+                <div *ngIf="icon" class="header-icon" aria-hidden="true">
+                    <i class="bi" [ngClass]="icon"></i>
+                </div>
+
+                <h1 class="header-title">{{ title }}</h1>
+
+                <p *ngIf="description" class="header-description">
+                    {{ description }}
+                </p>
+
+                <div class="header-extra-content">
+                    <ng-content></ng-content>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,91 @@
+<div class="modal-content">
+    <div class="modal-header bg-light border-bottom-0 justify-content-between align-items-center">
+        <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+        <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close" (click)="featuresModalRef.hide()">
+            <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="modal-body">
+        <div class="modal-top-form-area pb-0 pt-2">
+            <form [formGroup]="form">
+                <div class="col-md-12 p-4">
+                    <div class="row form-area">
+    
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="DoctorName" class="form-label">Feature Code</label>
+                                <input type="text" class="form-control" id="featureCode"
+                                formControlName="featureCode" placeholder="">
+                            </div>
+                        </div> 
+    
+    
+                        <div class="col-md-6">
+                            <div>
+                                <label for="Details" class="form-label">Feature Name</label>
+                                <input type="text" class="form-control" id="featureName"
+                                formControlName="featureName" placeholder="" v-model="name">
+    
+                            </div>
+                        </div>
+    
+                        <div class="col-md-6">
+                            <div>
+                                <label for="Details" class="form-label">Feature Type</label>
+                                <ng-select type="text" class="form-control" id="featureType"
+                                formControlName="featureType" placeholder="Select Type">
+                                <ng-option *ngFor="let fet of featureType" [value]="fet.featureName">{{fet.featureName}}</ng-option>
+                                </ng-select>
+                                <!-- <input type="text" class="form-control" id="featureType"
+                                formControlName="featureType" placeholder=""> -->
+                                
+    
+                            </div>
+                        </div>
+    
+                        <div class="col-md-6">
+                            <div>
+                                <label for="Details" class="form-label">Feature Module</label>
+                                <input type="text" class="form-control" id="featureModule"
+                                formControlName="featureModule" placeholder="">
+    
+                            </div>
+                        </div>
+    
+                        <div class="col-md-6">
+                            <div>
+                                <label for="Details" class="form-label">Feature Link</label>
+                                <input type="text" class="form-control" id="featureLink"
+                                formControlName="featureLink" placeholder="">
+    
+                            </div>
+                        </div>
+                    </div>
+    
+                </div>
+    
+                <div class="col-md-12 p-4 pt-0 pb-0">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" 
+                                formControlName="activeStatus"
+                                
+                                    id="activeStatus">
+                                <label class="form-check-label" for="activeStatus">
+                                    Active Status
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            
+
+
+        </div>
+    </div>
+    <div class="modal-footer footer-custom border-top-0">
+        <button type="button" class="btn btn-primary" (click)="onSave()" >Save</button>
+        <button type="button" class="btn btn-danger" (click)="featuresModalRef.hide()">Close</button>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="values-card-grid">
+    @for (item of keyObjectGrid; track item.id; let i = $index) {
+        <article class="value-card" [ngClass]="'value-card-' + (i % 4)" [style.background-image]="'linear-gradient(var(--value-card-overlay)), url(' + getValueImage(item, i) + ')'">
+            <span class="value-number">{{ getValueNumber(i) }}</span>
+            <div class="value-icon">
+                <i [class]="item.icon" aria-hidden="true"></i>
+            </div>
+            <div class="value-card-content">
+                @if(item.keyTitle){ <h3>{{ item.keyTitle }}</h3> }
+                @if(item.shortDescription){
+                    <p>{{ item.shortDescription }}</p>
+                }
+            </div>
+        </article>
+    }
+</div>

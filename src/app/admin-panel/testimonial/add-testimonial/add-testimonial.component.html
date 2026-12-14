@@ -1,0 +1,65 @@
+<div class="modal-content">
+    <div class="modal-header border-bottom-0 d-flex justify-content-between align-items-center">
+        <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+        <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close"
+            (click)="testimonialModalRef.hide()">
+            <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="modal-body">
+        <div class="modal-top-form-area pb-0">
+            <div class="col-md-12">
+                <div class="row form-area">
+                    <div class="col-12">
+                        <div class="row form-area">
+                            <div class="col-md-9">
+                                <div class="mb-3">
+                                    <label for="testimonialName" class="form-label mb-1">Name</label>
+                                    <input type="text" class="form-control" id="testimonialName"
+                                        [(ngModel)]="testimonialObject.testimonialName" placeholder="Testimonial Name"
+                                        #nameInput="ngModel" required minlength="3">
+                                    <div *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched)"
+                                        class="text-danger">
+                                        <div *ngIf="nameInput.errors?.['required']">Name is required.</div>
+                                        <div *ngIf="nameInput.errors?.['minlength']">Name must be at least 3 characters.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="phone" class="form-label mb-1">Phone</label>
+                                    <input class="form-control" type="tel" [(ngModel)]="testimonialObject.phone"
+                                        id="phone" maxlength="20">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="Details" class="form-label">Description</label>
+                            <editor [init]="dischargeTinyMceSettings" [(ngModel)]="testimonialObject.desctiption">
+                            </editor>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="form-group mb-3">
+                            <label for="reviewCount" class="form-label mb-1">Rating (1-5)</label>
+                            <input class="form-control" type="number" [(ngModel)]="testimonialObject.reviewCount"
+                                id="reviewCount" min="1" max="5">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal-footer bg-light footer-custom border-top-0">
+        <button type="button" class="btn btn-outline-danger border-0 me-3 fw-bold px-4" (click)="testimonialModalRef.hide()">Close</button>
+        <button type="button" class="btn btn-primary save-btn" (click)="onSave()">Save</button>
+    </div>
+</div>

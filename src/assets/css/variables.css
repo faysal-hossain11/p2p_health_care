@@ -1,0 +1,510 @@
+:root{
+
+    /* colors */
+        --primary-color-rgb: 37, 167, 218;
+        /* --primary-color-rgb: 8, 87, 129; */
+        --secondary-color-rgb: 245, 131, 102;
+        --success-color-rgb: 14, 159, 110;
+        --info-color-rgb: 28, 127, 166;
+        --warning-color-rgb: 250, 202, 21;
+        --danger-color-rgb: 234, 88, 89;
+        --dark-color-rgb: 64, 72, 78;
+        --light-color-rgb: 255, 255, 255;
+
+        /* brand accent (logo, slider active dot, glow) */
+        --accent-color-rgb: 0, 179, 240;
+
+        --primary-color: rgba(var(--primary-color-rgb), 1);
+        --secondary-color: rgba(var(--secondary-color-rgb), 1);
+        --success-color: rgba(var(--success-color-rgb), 1);
+        --info-color: rgba(var(--info-color-rgb), 1);
+        --warning-color: rgba(var(--warning-color-rgb), 1);
+        --danger-color: rgba(var(--danger-color-rgb), 1);
+        --accent-color: rgba(var(--accent-color-rgb), 1);
+
+        --primary-subtle-color: rgba(230, 247, 254, 1);
+        --secondary-subtle-color: rgba(254, 243, 240, 1);
+        --success-subtle-color: rgba(207, 236, 226, 1);
+        --info-subtle-color: rgba(205, 234, 236, 1);
+        --warning-subtle-color: rgba(254, 244, 208, 1);
+        --danger-subtle-color: rgba(251, 222, 222, 1);
+
+
+        /* backgroud colors */
+        --bg-overlay-primary: rgba(var(--primary-color-rgb), 0.6);
+
+        /* hero / header dark surface colors */
+        --hero-bg: #070c12;
+        --hero-overlay: linear-gradient(90deg, rgba(7, 12, 18, .92) 0%, rgba(7, 12, 18, .7) 45%, rgba(7, 12, 18, .25) 100%);
+        --hero-icon-bg: #092c3d;
+        --hero-nav-active-bg: rgba(255, 255, 255, .18);
+        --hero-glass-border: rgba(255, 255, 255, .35);
+        --hero-text-muted: rgba(255, 255, 255, .85);
+
+        /* gray colors  */
+        --gray-700: #010B13;
+        --gray-600: #1A232B;
+        --gray-500: #40484E;
+        --gray-400: #808589;
+        --gray-300: #BFC2C4;
+        --gray-200: #E6E7E7;
+        --gray-100: #F2F3F3;
+
+        --dark-color: rgba(15, 25, 36, 1);
+
+
+        --bg-color: hsl(210 15% 94%);
+        --text-color: var(--dark-color);
+
+        --muted-text-color: hsl(210 15% 45%);
+
+        --active-color: rgb(var(--primary-color-rgb));
+
+
+    /* fonts */
+    --primary-font: 'Archivo', 'Anek Bangla', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+    --primary-font-bn: 'Archivo', 'Anek Bangla', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+
+    /* spacings */
+    --gap-1: 100px;
+    --gap-2: 72px;
+    --gap-3: 64px;
+    --gap-4: 32px;
+    --gap-5: 20px;
+    --gap-6: 10px;
+    --gap-7: 8px;
+    --gap-8: 5px;
+
+
+    /* font sizes */
+    --fs-56: 56px;
+    --fs-40: 40px;
+    --fs-28: 28px;
+    --fs-22: 22px;
+    --fs-18: 18px;
+    --fs-16: 16px;
+    --fs-14: 14px;
+
+
+    /* Font Weight Variables */
+    --fw-100: 100;
+    --fw-200: 200;
+    --fw-300: 300;
+    --fw-400: 400; /* Regular */
+    --fw-500: 500; /* Medium */
+    --fw-600: 600; /* Semi-Bold */
+    --fw-700: 700; /* Bold */
+    --fw-800: 800; /* Extra-Bold (Anek Bangla only) */
+    --fw-900: 900;
+
+    /* line height */
+    --lh-section: 1.5;
+
+
+    /* border radius */
+    --radius-40: 40px;
+    --radius-20: 20px;
+    --radius-15: 15px;
+    --radius-10: 10px;
+    --radius-5: 5px;
+
+
+    --bg-card: #ffffff;
+
+
+
+    /* section glass background */
+    --glass-bg-image: none;                 /* set to url('/assets/images/glass-bg.jpg') once you add the image */
+    --glass-tint: #cfe3f2;
+    --glass-image-opacity: .4;
+    --glass-sheen: rgba(255, 255, 255, .28);
+
+    --on-secondary-color: #532213;          /* dark text on the coral button */
+
+}
+
+.dark-mode {
+    --bg-color: #010B13;
+    --dark-color: #f2f3f3; /* Invert text color */
+    --primary-subtle-color: rgba(0, 50, 70, 1);
+    --gray-100: #1A232B;
+    --muted-text-color: hsl(210 15% 60%);
+
+    --bg-card: #0F1A24;
+
+
+    --glass-tint: var(--bg-color);
+    --glass-image-opacity: .08;
+    --glass-sheen: transparent;
+}
+
+.fs-12{
+    font-size: calc(var(--fs-14) - 2px);
+}
+.fs-14{
+    font-size: var(--fs-14);
+}
+.fs-16{
+    font-size: var(--fs-16);
+}
+
+.muted-text-color{
+    color: var(--muted-text-color)
+}
+
+.card-bg-white{
+    background-color: var(--bg-card) !important;
+}
+.dark-mode .card-bg-white{
+    border-color: #1a2733 !important;
+}
+
+.inline-badge.success{
+    background-color: rgba(var(--success-color-rgb), 0.1)!important;
+    color: var(--success-color)!important;
+}
+
+.dark-mode .inline-badge.success{
+    background-color: rgba(var(--success-color-rgb), 0.2)!important;
+    color: var(--success-color)!important;
+}
+
+@media (min-width: 992px) {
+    :root {
+        --lh-section: 1.2;
+    }
+}
+
+/* Standard Bootstrap Container override */
+@media (min-width: 1700px) {
+    .container, .container-lg, .container-xl, .container-xxl {
+        max-width: 1400px !important;
+        padding-right: 2rem;
+        padding-left: 2rem;
+    }
+}
+
+
+
+body{
+    font-family: var(--primary-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--dark-color);
+	font-size: var(--fs-16);
+    overflow-x: hidden;
+    background-color: var(--bg-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html[lang="bn"] body{
+    font-family: var(--primary-font-bn)!important;
+}
+p {
+    transition: all 0.1s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Headings use semi-bold (600) */
+h1, h2, h3, h4, h5, h6{
+    font-weight: var(--fw-600);
+}
+
+
+
+/* Font Weights */
+.fw-100 { font-weight: var(--fw-100) !important; }
+.fw-200 { font-weight: var(--fw-200) !important; }
+.fw-300 { font-weight: var(--fw-300) !important; }
+.fw-400 { font-weight: var(--fw-400) !important; }
+.fw-500 { font-weight: var(--fw-500) !important; }
+.fw-600 { font-weight: var(--fw-600) !important; }
+.fw-700 { font-weight: var(--fw-700) !important; }
+.fw-800 { font-weight: var(--fw-800) !important; }
+.fw-900 { font-weight: var(--fw-900) !important; }
+
+
+
+/* Text Colors */
+.text-primary { color: var(--primary-color) !important; }
+.text-secondary { color: var(--secondary-color) !important; }
+.text-success {color: var(--success-color) !important; }
+.text-info {color: var(--info-color) !important; }
+.text-warning {color: var(--warning-color) !important; }
+.text-danger {color: var(--danger-color) !important; }
+.text-dark {color: var(--dark-color) !important; }
+.text-accent { color: var(--accent-color) !important; }
+
+
+/* Background Colors */
+.bg-accent { background-color: var(--accent-color) !important; }
+
+
+/* Border Colors */
+.border-primary { border-color: var(--primary-color) !important; }
+.border-secondary { border-color: var(--secondary-color) !important; }
+.border-success { border-color: var(--success-color) !important; }
+.border-info { border-color: var(--info-color) !important; }
+.border-warning { border-color: var(--warning-color) !important; }
+.border-danger { border-color: var(--danger-color) !important; }
+.border-dark { border-color: var(--dark-color) !important; }
+.border-accent { border-color: var(--accent-color) !important; }
+
+
+
+/* Custom Button Base */
+.brand-btn{
+    font-size: var(--fs-14);
+    font-weight: var(--fw-500);
+    padding: var(--gap-6) var(--gap-5);
+    line-height: 1.1;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid transparent;
+    text-decoration: none;
+    display: inline-block;
+}
+
+
+@media (max-width: 992px){
+    .brand-btn{
+        padding: var(--gap-6) var(--gap-5)!important;
+    }
+
+}
+
+.brand-btn,
+.btn{
+    border-radius: var(--radius-10);
+}
+
+/* --- Primary --- */
+.brand-btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    transition: background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.brand-btn-primary:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(var(--primary-color-rgb), 0.4);
+}
+
+/* --- Secondary --- */
+.brand-btn-secondary {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    transition: background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.brand-btn-secondary:hover {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(var(--secondary-color-rgb), 0.4);
+}
+
+/* --- Info --- */
+.brand-btn-info {
+    background-color: rgba(var(--info-color-rgb), 1);
+    color: #ffffff;
+    transition: background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.brand-btn-info:hover {
+    background-color: rgba(var(--info-color-rgb), 0.9);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(var(--info-color-rgb), 0.4);
+}
+
+/* --- Warning --- */
+.brand-btn-warning {
+    background-color: rgba(var(--warning-color-rgb), 1);
+    color: #212529;
+    transition: background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.brand-btn-warning:hover {
+    background-color: rgba(var(--warning-color-rgb), 0.9);
+    color: #212529;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(var(--warning-color-rgb), 0.4);
+}
+
+/* --- Danger --- */
+.brand-btn-danger {
+    background-color: rgba(var(--danger-color-rgb), 1);
+    color: #ffffff;
+    transition: background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.brand-btn-danger:hover {
+    background-color: rgba(var(--danger-color-rgb), 0.9);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(var(--danger-color-rgb), 0.4);
+}
+
+/* --- Success --- */
+.brand-btn-success {
+    background-color: rgba(var(--success-color-rgb), 1);
+    color: #ffffff;
+    transition: background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.brand-btn-success:hover {
+    background-color: rgba(var(--success-color-rgb), 0.9);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(var(--success-color-rgb), 0.4);
+}
+
+/* --- Outline Light (on dark hero / header) --- */
+.brand-btn-outline-light {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: var(--hero-glass-border);
+}
+.brand-btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, .12);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+
+
+
+/* --- Subtle Primary --- */
+.brand-btn-subtle-primary {
+    background-color: var(--primary-subtle-color);
+    color: var(--primary-color);
+    border-color: transparent;
+}
+.brand-btn-subtle-primary:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+}
+
+/* --- Subtle Secondary --- */
+.brand-btn-subtle-secondary {
+    background-color: var(--secondary-subtle-color);
+    color: var(--secondary-color);
+}
+.brand-btn-subtle-secondary:hover {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    border-color: var(--secondary-color);
+}
+
+/* --- Subtle Info --- */
+.brand-btn-subtle-info {
+    background-color: var(--info-subtle-color);
+    color: var(--info-color);
+}
+.brand-btn-subtle-info:hover {
+    background-color: var(--info-color);
+    color: #ffffff;
+    border-color: var(--info-color);
+}
+
+/* --- Subtle Warning --- */
+.brand-btn-subtle-warning {
+    background-color: var(--warning-subtle-color);
+    color: var(--warning-color);
+}
+.brand-btn-subtle-warning:hover {
+    background-color: var(--warning-color);
+    color: #212529;
+    border-color: var(--warning-color);
+}
+
+/* --- Subtle Danger --- */
+.brand-btn-subtle-danger {
+    background-color: var(--danger-subtle-color);
+    color: var(--danger-color);
+}
+.brand-btn-subtle-danger:hover {
+    background-color: var(--danger-color);
+    color: #ffffff;
+    border-color: var(--danger-color);
+}
+
+/* --- Subtle Success --- */
+.brand-btn-subtle-success {
+    background-color: var(--success-subtle-color);
+    color: var(--success-color);
+}
+.brand-btn-subtle-success:hover {
+    background-color: var(--success-color);
+    color: #ffffff;
+    border-color: var(--success-color);
+}
+
+
+/* ========================================================
+   BOTTOM BUTTON 'VIEW ALL' CONTROLS
+=========================================================== */
+.btn-view-all {
+    border: 1px solid var(--gray-200);
+    background-color: var(--gray-100);
+    color: var(--dark-color);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-500);
+    padding: 10px 14px;
+    min-width: 140px;
+    border-radius: var(--radius-10);
+}
+
+.btn-view-all:hover {
+    background-color: rgba(var(--primary-color-rgb), 0.07);
+    border-color: rgba(var(--primary-color-rgb), 0.1);
+    color: rgb(18, 83, 109);
+}
+
+.dark-mode .btn-view-all {
+    border: 1px solid #202e3c;
+    background-color: #0b151e;
+    color: #ffffff;
+}
+.dark-mode .btn-view-all:hover {
+    background-color: rgba(var(--primary-color-rgb), 0.2);
+    border-color: rgba(var(--primary-color-rgb), 0.2);
+    color: #96C7DA;
+}
+
+.btn-view-all:hover .arrow-move {
+    transform: translateX(3px);
+}
+
+
+
+
+
+/* ========================================================
+   SECTION GLASS BACKGROUND (very light)
+=========================================================== */
+.section-glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--glass-tint);
+}
+/* faded, slightly blurred image */
+.section-glass::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    background: var(--glass-bg-image) center / cover no-repeat;
+    opacity: var(--glass-image-opacity);
+    filter: blur(1.5px) saturate(.85);
+}
+/* soft light sheen from the top */
+.section-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, var(--glass-sheen) 0%, transparent 60%);
+    pointer-events: none;
+}
+/* stronger image, like the "Health Insight Updates" section */
+.section-glass.glass-strong { --glass-image-opacity: .8; }

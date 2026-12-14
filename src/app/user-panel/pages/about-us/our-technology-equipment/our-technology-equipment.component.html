@@ -1,0 +1,62 @@
+<div class="section">
+    <div class="container-xl container-fluid mb-3 mb-lg-4">
+        <div class="row align-items-center g-4 g-lg-5">
+
+            <div class="col-12 col-lg-6">
+                <div class="position-relative illustration-wrapper">
+                    <div class="accent-shape position-absolute start-0 top-0 rounded-4 -z-1" style="transform: translate(-15px, -15px) !important; width: 100px; height: 100px; opacity: 1; background-color: #DAE8E4;"></div>
+                    <div class="accent-shape bg-primary-subtle position-absolute end-0 bottom-0 rounded-4 -z-1" style="transform: translate(15px, 15px) !important; width: 120px; height: 120px; opacity: 1; background-color: #D0DCE1;"></div>
+
+                    <img *ngIf="data.mediaType == 'image'" [src]="data.photo" [alt]="data.lookupTitle ? data.lookupTitle : 'Our Technology & Equipment'"
+                        class="img-fluid rounded-4 w-100 object-cover main-showcase-img" loading="lazy"/>
+
+                    <img *ngIf="data.mediaType != 'image'"src="assets/images/microscope-illustration.webp" alt="Our Technology & Equipment"
+                        class="img-fluid rounded-4 w-100 object-cover main-showcase-img" loading="lazy">
+
+                    
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div>
+                    <div class="inline-badge bg-success-subtle text-success d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1 text-xs fw-medium mb-3">
+                        <i class="bi bi-vector-pen"></i>
+                        <span>Equipment</span>
+                    </div>
+
+                    <h2 class="fw-bold heading-dark mb-4 text-2xl text-md-3xl text-lg-4xl">
+                        {{data.lookupTitle ? data.lookupTitle: 'Our Technology & Equipment'}}
+                    </h2>
+
+                    <div class="d-flex flex-column gap-3">
+
+                        @for (item of keyObjectGrid | orderBy: 'orderNo'; track item.id ) {
+                            @if(item.activeStatus){
+                                <div class="feature-prop-card d-flex align-items-center gap-3 p-2 rounded-3 transition-all">
+                                    <div class="prop-icon-box d-flex align-items-center justify-content-center rounded-3 shrink-0">
+                                        <i [class]="item.icon ? item.icon : 'bi bi-activity'"></i>
+                                    </div>
+                                    @if(item.keyTitle){
+                                        <div>
+                                            <h3 class="fw-medium fs-16 mb-0 heading-dark">{{ item.keyTitle }}</h3>
+                                        </div>
+                                    }
+                                    @if(item.shortDescription){ 
+                                        <div>
+                                            <p class="muted-text-color fs-14 mb-0 lh-base max-w-text">
+                                                {{ item.shortDescription }}
+                                            </p>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            
+                        }
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="modal-body popup">
+
+    <button type="button" class="btn-close close pull-right" aria-label="Close" (click)="modelClose()">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <carousel [isAnimated]="true">
+        <ng-container *ngFor="let val of popup">
+            <slide>
+                <div class="row">
+                    <div class="doctor-careg">
+                        <img class="w-full" *ngIf="!val.photo" src="assets/images/avr.png" alt="male-doctor">
+                        <img *ngIf="val.photo" [src]="sanitizeURL(val.photo)" alt="">
+                    </div>
+                </div>
+            </slide>
+        </ng-container>
+    </carousel>
+
+</div>

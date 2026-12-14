@@ -1,0 +1,28 @@
+<article class="testimonial-card">
+    <div class="testimonial-stars" [attr.aria-label]="review.reviewCount + ' out of 5 stars'">
+        <i *ngFor="let star of arrayBuilder(review.reviewCount)" class="bi bi-star-fill star-icon"></i>
+    </div>
+
+    <p class="testimonial-text">{{ review.desctiption }}</p>
+
+    <div class="testimonial-author">
+        <ng-container *ngIf="review.photo && !imageLoadError; else letterFallback">
+            <div class="reviewer-image">
+                <img
+                    [src]="review.photo"
+                    [alt]="review.testimonialName"
+                    class="avatar-img"
+                    (error)="imageLoadError = true"
+                    loading="lazy">
+            </div>
+        </ng-container>
+
+        <ng-template #letterFallback>
+            <div class="avatar-circle">
+                {{ getInitials(review.testimonialName) }}
+            </div>
+        </ng-template>
+
+        <p class="author-name">{{ review.testimonialName }}</p>
+    </div>
+</article>

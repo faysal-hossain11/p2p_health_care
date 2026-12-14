@@ -1,0 +1,99 @@
+<div class="modal-content">
+  <div class="modal-header bg-light border-bottom-0 justify-content-between">
+    <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+    <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close"
+      (click)="departmentbsModalRef.hide()">
+      <i class="fas fa-arrow-left"></i> </button>
+  </div>
+  <div class="modal-body">
+    <div class="modal-top-form-area pb-0 pt-2">
+      <div class="col-md-12">
+        <div class="row form-area d-flex justify-content-end">
+          <div class="col-md-4 mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" [(ngModel)]="departmentObject.activeStatus" id="activeStatus">
+              <label class="form-check-label" for="activeStatus">
+                Active Status
+              </label>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="row form-area">
+          <div class="col-md-8 mb-2">
+            <div class="mb-3">
+              <label for="DoctorName" class="form-label">Department Name</label>
+              <input type="text" class="form-control" id="exampleFormControlInput1"
+                [(ngModel)]="departmentObject.deptName" placeholder=""
+                (ngModelChange)="departmentObject.slug = slugify($event)">
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-2">
+            <div class="mb-3">
+              <label for="DoctorName" class="form-label">Department Code</label>
+              <input type="text" class="form-control" id="" [(ngModel)]="departmentObject.deptId" placeholder="" />
+            </div>
+          </div>
+
+          <div class="col-md-12 mb-2">
+            <div class="form-group">
+              <label for="slug" class="form-label mb-1">Slug / Link</label>
+              <input class="form-control" type="text" [(ngModel)]="departmentObject.slug" id="slug" readonly />
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <div class="mb-2">
+              <label for="Details" class="form-label">Contact Info</label>
+              <textarea class="form-control" id="Details" rows="1"
+                [(ngModel)]="departmentObject.contactInfo"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="col-md-12 pt-0 pb-2">
+      <div class="row">
+        <!-- company logo  -->
+        <div class="col-md-6">
+          <div class="company-pic">
+            <div class="com-pi-inner">
+              <img *ngIf="!departmentObject.logo" src="assets/images/dashlog.jpg" alt="logo">
+              <img *ngIf="departmentObject.logo" [src]="departmentObject.logo">
+            </div>
+            <input (change)="logoFileChangeEvent($event)" accept=".png,.jpeg,.webp,.jpg" type="file"
+              class="form-control" id="" placeholder="" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-md-12 py-2">
+      <div>
+        <label for="Details" class="form-label">Short Description</label>
+        <textarea class="form-control" id="Details" rows="3" [(ngModel)]="departmentObject.shortDescription"></textarea>
+      </div>
+    </div>
+
+    <div class="col-md-12 py-2">
+      <div>
+        <label for="Details" class="form-label">Description</label>
+        <!-- <textarea class="form-control" id="Details" rows="3"
+                [(ngModel)]="departmentObject.description"></textarea> -->
+        <editor [init]="dischargeTinyMceSettings" [(ngModel)]="departmentObject.description"></editor>
+      </div>
+
+
+    </div>
+  </div>
+
+  <div class="modal-footer bg-light footer-custom border-top-0">
+    <button type="button" class="btn btn-outline-danger border-0 me-3 fw-bold px-4" (click)="departmentbsModalRef.hide()">Close</button>
+    <button type="button" class="btn btn-primary save-btn" (click)="onSave()">Save</button>
+  </div>
+</div>

@@ -1,0 +1,135 @@
+/* ========================================================
+   LEFT CONTENT SCENERY: GEOMETRIES AND IMAGE CONTROLS
+=========================================================== */
+
+:host-context(.dark-mode) .section {
+    background-color: #0b151e !important;
+    border-color: #1a2733 !important;
+    background: linear-gradient(135deg, rgba(0, 163, 204, 0.06) 0%, transparent 100%);
+}
+
+
+.illustration-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+.main-showcase-img {
+    max-height: 450px;
+    object-fit: cover;
+    /* border: 1px solid rgba(0, 0, 0, 0.04); */
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.accent-shape {
+    width: 100px;
+    height: 100px;
+    opacity: 0.5;
+}
+
+.-z-1 {
+    z-index: -1 !important;
+}
+
+/* Floating Accreditation Component Elements */
+.absolute-float-badge {
+    position: absolute;
+    bottom: -24px;
+    right: 46px;
+    border: 1px solid #e5e7eb;
+}
+
+@keyframes floatAnimation {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.animate-float {
+    animation: floatAnimation 3.5s ease-in-out infinite;
+}
+
+/* ========================================================
+   RIGHT TYPOGRAPHY & VALUE GRID LAYOUT ELEMENTS
+=========================================================== */
+.heading-dark {
+    color: #111827;
+}
+
+.text-sm {
+    font-size: 0.875rem !important;
+}
+
+.text-xs {
+    font-size: 0.785rem !important;
+}
+
+.inline-badge {
+    background-color: rgba(44, 136, 173, 0.08);
+    color: #2c88ad;
+}
+
+/* Proposition Card Structural Elements */
+.feature-prop-card {
+    background-color: transparent;
+    border: 1px solid transparent;
+}
+
+.feature-prop-card:hover {
+    background-color: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.02);
+}
+
+.prop-icon-box {
+    width: 44px;
+    height: 44px;
+    background-color: rgba(44, 136, 173, 0.07);
+    color: #2c88ad;
+    font-size: 1.15rem;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.feature-prop-card:hover .prop-icon-box {
+    background-color: #2c88ad;
+    color: #ffffff;
+}
+
+.text-muted-meta {
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+/* ========================================================
+   DARK MODE ARCHITECTURE SCHEMATIC OVERLAYS
+=========================================================== */
+:host-context(.dark-mode) .heading-dark {
+    color: #ffffff;
+}
+
+:host-context(.dark-mode) .text-muted-meta {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+:host-context(.dark-mode) .absolute-float-badge {
+    background-color: #16222f !important;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+:host-context(.dark-mode) .feature-prop-card:hover {
+    background-color: #16222f;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.04);
+}
+
+:host-context(.dark-mode) .prop-icon-box {
+    background-color: rgba(44, 136, 173, 0.15);
+}

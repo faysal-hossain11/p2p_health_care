@@ -1,0 +1,7 @@
+.section-glass{
+    background: transparent;
+}
+
+:host-context(.dark-mode) .section{
+    border-top: 1px solid hsl(210 30% 18%);
+}

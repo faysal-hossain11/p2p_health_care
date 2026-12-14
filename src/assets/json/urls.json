@@ -1,0 +1,220 @@
+{
+    "success": true,
+    "urls": [
+        {
+            "id": 1,
+            "title": "Login",
+            "href": "http://10.88.89.22:9091/medicare-web-client-v2/#/login"
+        },
+        {
+            "id": 2,
+            "title": "Online Appointment",
+            "href": "http://203.76.108.12:9091/medicare-web-client-v2/#/onlineappointment/appointment/home"
+        },
+        {
+            "id": 3,
+            "title": "Doctor List",
+            "href": "http://203.76.108.12:9093/medicare-web-client-v2/#/onlineappointment/appointment/home"
+        },
+        {
+            "id": 4,
+            "title": "Item Booking List API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/diagnostic-item-booking/gridList"
+        },
+        {
+            "id": 5,
+            "title": "Doctor Appointment",
+            "href": "http://192.168.0.180:9091/medicare/medicare/online-appointment-api/getDoctorInfo?doctorNo="
+        },
+        {
+            "id": 6,
+            "title": "Patient Portal",
+            "href": "http://203.76.108.12:9091/medicare/r/medicare/medicare_204_patient_portal/login"
+        },
+        {
+            "id": 7,
+            "title": "Doctor Profile API",
+            "href": "http://192.168.0.180:9091/medicare/medicare/online-appointment-api/getDoctorInfo?doctorNo="
+        },
+        {
+            "id": 8,
+            "title": "Get Doctors List API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/onlineDoctorgridList",
+            "compNo": 1,
+            "ogNo": 284
+        },
+        {
+            "id": 9,
+            "title": "Doctor Schedule API",
+            "href": "http://192.168.0.180:9091/medicare/medicare/online-appointment-api/findDoctorSchedule-ByDoctorNos?doctorNos="
+        },
+        {
+            "id": 10,
+            "title": "Our Doctors Local",
+            "href": "/doctors"
+        },
+        {
+            "id": 11,
+            "title": "Maps",
+            "href": "https://www.google.com/maps?ll=23.771967,90.367544&z=16&t=m&hl=en&gl=BD&mapclient=embed&cid=6945037467998487331%22"
+        },
+        {
+            "id": 12,
+            "title": "Hotline",
+            "href": "tel:+8801819992556"
+        },
+        {
+            "id": 13,
+            "title": "Specializations List",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/online-specialization-list"
+        },
+        {
+            "id": 14,
+            "title": "Online Department List",
+            "href": "http://203.76.108.12:9093/online-appointment-api/fapi/appointment/online-departmentList"
+        },
+        {
+            "id": 15,
+            "title": "Package items",
+            "href": "http://10.88.89.22:9091/online-appointment-api/fapi/diagnostic-item-booking/find-package-items"
+        },
+        {
+            "id": 16,
+            "title": "Patient Type List API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/PatientTypeList?doctorNo="
+        },
+        {
+            "id": 17,
+            "title": "Consultation Type List API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/onlinePatConType?doctorNo="
+        },
+        {
+            "id": 18,
+            "title": "Book Appointment Time Slot API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/getAvailableSlot?doctorNo="
+        },
+        {
+            "id": 19,
+            "title": "Test Type List API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/diagnostic-item-booking/find-item-type-list"
+        },
+        {
+            "id": 20,
+            "title": "Department List API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/diagnostic-item-booking/departmentList"
+        },
+        {
+            "id": 21,
+            "title": "Get Consultation Fee API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/getConsultationFee?doctorNo="
+        },
+        {
+            "id": 22,
+            "title": "Get Doctor Info API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/getDoctorInfo?doctorNo="
+        },
+        {
+            "id": 23,
+            "title": "Online Paymode List",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/online-paymode-list"
+        },
+        {
+            "id": 24,
+            "title": "Check Online Slot Availablity",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/checkOnlineSlotAviablelity?doctorNo="
+        },
+        {
+            "id": 25,
+            "title": "Check Slot Status API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/checkSlotStatus?slotNo="
+        },
+        {
+            "id": 26,
+            "title": "Get Online Gateway Url API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/getPatientPrecriptionList"
+        },
+        {
+            "id": 27,
+            "title": "Book Appointment API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/bookAppointment"
+        },
+        {
+            "id": 28,
+            "title": "Days API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/days"
+        },
+        {
+            "id": 29,
+            "title": "Online Specialization List API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/online-specialization-list"
+        },
+        {
+            "id": 30,
+            "title": "Item Booking Create API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/diagnostic-item-booking/create-booking"
+        },
+        {
+            "id": 31,
+            "title": "Register Patient List API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/diagnostic-item-booking/registeredPatient?search="
+        },
+
+        {
+            "id": 32,
+            "title": "Download Report Hospital Number Search",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/reportShow?hospitalNumber="
+        },
+        {
+            "id": 33,
+            "title": "Download Report Phone Search",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/phoneSearch?phoneNo="
+        },
+        {
+            "id": 34,
+            "title": "Download Report Pathology",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/reports/pathology?"
+        },
+        {
+            "id": 35,
+            "title": "Download Report Radiology",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": ""
+        },
+        {
+            "id": 36,
+            "title": "OTP Sent API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/otpSent?phoneNo=&hospitalNumber="
+        },
+        {
+            "id": 37,
+            "title": "OTP Verify API",
+            "baseurl": "http://192.168.0.180:9091",
+            "apiStarturl": "/medicare/medicare/online-appointment-api/otpVerify?otpCode="
+        }
+    ]
+}
+
+

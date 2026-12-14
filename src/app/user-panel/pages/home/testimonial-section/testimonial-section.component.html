@@ -1,0 +1,10 @@
+<div class="row justify-content-center" *ngIf="testimonialList && testimonialList.length > 0">
+    <div class="col-8 mx-auto">
+        <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="slideConfig">
+            <div ngxSlickItem *ngFor="let review of testimonialList"
+                class="slide m-3 rounded-0 text-center d-flex align-items-center justify-content-center">
+                <app-testimonial-card [review]="review"></app-testimonial-card>
+            </div>
+        </ngx-slick-carousel>
+    </div>
+</div>

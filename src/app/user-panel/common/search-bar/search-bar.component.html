@@ -1,0 +1,38 @@
+
+<div class="container-xl container-fluid">
+    <div class="search-bar-container">
+        <div class="search-wrapper">
+
+            <div class="search-item select-box" *ngIf="departmentList && departmentList.length > 0">
+                <select class="form-select" [(ngModel)]="selectedDept">
+                    <option value="" selected>Select Department</option>
+                    <option *ngFor="let dept of departmentList" [value]="dept.id">
+                        {{ dept.name }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="search-item select-box" *ngIf="specialityList && specialityList.length > 0">
+                <select class="form-select" [(ngModel)]="selectedSpeciality">
+                    <option value="" selected>Select Specialty</option>
+                    <option *ngFor="let spec of specialityList" [value]="spec.id">
+                        {{ spec.name }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="search-item input-box">
+                <div class="input-group-custom">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" placeholder="Search here..." [(ngModel)]="searchQuery"
+                        (keyup.enter)="handleSearch()">
+                </div>
+            </div>
+
+            <div class="search-action">
+                <button class="btn-search brand-btn brand-btn-primary rounded-3 text-center py-3 px-5" (click)="handleSearch()">Search</button>
+            </div>
+
+        </div>
+    </div>
+</div>

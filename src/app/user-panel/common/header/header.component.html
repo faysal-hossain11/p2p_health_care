@@ -1,0 +1,172 @@
+<!-- reusable link list: every dropdown renders through this -->
+<ng-template #linkList let-items="items" let-cols="cols">
+  <ul class="panel-list" [class.cols-2]="cols === 2">
+    <li *ngFor="let c of items">
+      <a class="panel-item" [routerLink]="c.link" [queryParams]="c.queryParams">
+        <span class="ico"><i class="bi" [ngClass]="c.icon"></i></span>
+        <span>{{ c.key | translate }}</span>
+      </a>
+    </li>
+  </ul>
+</ng-template>
+
+<header class="site-header"
+        [class.fixed-top]="isHomePage || hasSubpageBanner"
+        [class.sticky-top]="!isHomePage && !hasSubpageBanner"
+        [class.over-hero]="(isHomePage || hasSubpageBanner) && !isScrolled"
+        [class.is-scrolled]="isScrolled"
+        [class.is-hidden]="isHidden">
+
+  <!-- ================= TOP BAR ================= -->
+  <div class="topbar">
+    <div class="container-xl container-fluid topbar-inner">
+      <a *ngIf="companyData?.hotline" [href]="'tel:' + companyData.hotline" class="topbar-link">
+        <i class="bi bi-telephone"></i>
+        <span>{{ companyData.hotline }}</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3 ms-auto">
+        <button type="button" class="topbar-btn" (click)="toggleDarkMode()"
+                [attr.aria-label]="'header.toggleDarkModeAria' | translate">
+          <i class="bi" [ngClass]="isDarkMode ? 'bi-sun' : 'bi-moon'"></i>
+        </button>
+        <button type="button" class="topbar-btn" (click)="toggleLanguage()">
+          <i class="bi bi-globe2"></i>
+          <span>{{ 'header.language' | translate }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <div class="navbar-bar py-3">
+    <div class="container-xl container-fluid navbar-inner">
+
+      <a routerLink="/" class="brand">
+        <img class="nav-logo" src="assets/images/logo.png" alt="P2P Health Care PLC">
+      </a>
+
+      <!-- desktop menu -->
+      <nav class="d-none d-xl-flex main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-dd" *ngFor="let g of menu">
+
+            <a *ngIf="!g.items" class="nav-link-custom"
+               [routerLink]="g.link" routerLinkActive="active"
+               [routerLinkActiveOptions]="{ exact: g.id === 'home' }">
+              {{ g.key | translate }}
+            </a>
+
+            <ng-container *ngIf="g.items">
+              <button type="button" class="nav-link-custom" aria-haspopup="true">
+                {{ g.key | translate }}
+                <i class="bi bi-chevron-down chevron-icon"></i>
+              </button>
+
+              <div class="nav-panel" [class.wide]="g.cols === 2" [class.align-end]="g.align === 'end'">
+                <div class="nav-panel-card">
+                  <p class="nav-panel-title" *ngIf="g.heading">{{ g.heading | translate }}</p>
+                  <ng-container *ngTemplateOutlet="linkList; context: { items: g.items, cols: g.cols }"></ng-container>
+                </div>
+              </div>
+            </ng-container>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- desktop actions -->
+      <div class="d-none d-xl-flex align-items-center gap-2">
+        <div class="nav-dd" *ngFor="let a of actions">
+          <button type="button" class="brand-btn action-btn" [ngClass]="a.btnClass" aria-haspopup="true">
+            <i class="bi" [ngClass]="a.icon"></i>
+            <span>{{ a.key | translate }}</span>
+            <i class="bi bi-chevron-down chevron-icon"></i>
+          </button>
+
+          <div class="nav-panel compact align-end">
+            <div class="nav-panel-card">
+              <ng-container *ngTemplateOutlet="linkList; context: { items: a.items }"></ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- mobile toggler -->
+      <button type="button" class="nav-toggler d-xl-none"
+              data-bs-toggle="offcanvas" data-bs-target="#mobileNavbarDrawer"
+              aria-controls="mobileNavbarDrawer"
+              [attr.aria-label]="'header.menu' | translate">
+        <i class="bi bi-list"></i>
+      </button>
+
+    </div>
+  </div>
+</header>
+
+
+<!-- ================= MOBILE DRAWER ================= -->
+<div class="offcanvas offcanvas-end d-xl-none mobile-drawer" tabindex="-1"
+     id="mobileNavbarDrawer" aria-labelledby="mobileNavbarDrawerLabel">
+
+  <div class="offcanvas-header">
+    <h5 class="visually-hidden" id="mobileNavbarDrawerLabel">{{ 'header.menu' | translate }}</h5>
+    <img class="drawer-logo" src="assets/images/logo.png" alt="P2P Health Care PLC">
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <nav class="drawer-nav">
+
+      <ng-container *ngFor="let g of menu">
+
+        <!-- plain link -->
+        <a *ngIf="!g.items" class="drawer-link"
+           [routerLink]="g.link" routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: g.id === 'home' }"
+           data-bs-dismiss="offcanvas">
+          <span class="ico"><i class="bi" [ngClass]="g.icon"></i></span>
+          <span>{{ g.key | translate }}</span>
+        </a>
+
+        <!-- collapsible group -->
+        <ng-container *ngIf="g.items">
+          <button type="button" class="drawer-link drawer-group-btn collapsed"
+                  data-bs-toggle="collapse"
+                  [attr.data-bs-target]="'#drawer-' + g.id"
+                  [attr.aria-controls]="'drawer-' + g.id"
+                  aria-expanded="false">
+            <span class="ico"><i class="bi" [ngClass]="g.icon"></i></span>
+            <span class="flex-grow-1 text-start">{{ g.key | translate }}</span>
+            <i class="bi bi-chevron-down chevron-icon"></i>
+          </button>
+
+          <div class="collapse" [id]="'drawer-' + g.id">
+            <div class="drawer-sub">
+              <a *ngFor="let c of g.items" class="drawer-sublink"
+                 [routerLink]="c.link" [queryParams]="c.queryParams"
+                 data-bs-dismiss="offcanvas">
+                <i class="bi" [ngClass]="c.icon"></i>
+                <span>{{ c.key | translate }}</span>
+              </a>
+            </div>
+          </div>
+        </ng-container>
+
+      </ng-container>
+
+      <!-- action buttons -->
+      <div class="drawer-actions">
+        <ng-container *ngFor="let a of actions">
+          <a *ngFor="let c of a.items" [routerLink]="c.link"
+             class="brand-btn d-flex align-items-center justify-content-center gap-2 py-2"
+             [ngClass]="c.primary ? 'brand-btn-primary' : 'brand-btn-outline-light'"
+             data-bs-dismiss="offcanvas">
+            <i class="bi" [ngClass]="c.icon"></i>
+            <span>{{ c.key | translate }}</span>
+          </a>
+        </ng-container>
+      </div>
+
+    </nav>
+  </div>
+</div>

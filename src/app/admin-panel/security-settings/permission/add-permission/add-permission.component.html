@@ -1,0 +1,76 @@
+
+  <div class="modal-content">
+    <div class="modal-header bg-light border-bottom-0 justify-content-between align-items-center">
+      <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+      <button type="button" class="close ms-auto btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close" (click)="permissionModalRef.hide()">
+        <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="modal-body">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8 py-4">
+                    <div class="row mb-3">
+                      <label for="inputEmail3" class="col-sm-3 col-form-label">Role</label>
+                      <div class="col-sm-9">
+                        <!-- <ng-select type="text" id="" placeholder="Select a Role" [(ngModel)]="PermissionObject.id" >
+                          <ng-option *ngFor="let role of rolelist" [value]="role.id" >{{role.roleName}} {{role.id}}</ng-option>
+                        </ng-select> -->
+                        <ng-select [items]="rolelist" 
+                                  bindLabel="roleName" 
+                                  bindValue="roleId" 
+                                  [(ngModel)]="PermissionObject.roleId">
+                        </ng-select>
+                      </div>
+                    </div>
+                    <div class="row mb-3">
+                      <label for="inputPassword3" class="col-sm-3 col-form-label">Permission Id </label>
+                      <div class="col-sm-9">
+                        <input type="text" class="form-control" id="inputPassword3" [(ngModel)]="PermissionObject.permissionId">
+                      </div>
+                    </div>
+            </div>      
+        </div>
+        <div class="row">
+          <h5 class="modal-title">Features</h5>
+          <!-- <div class="col-md-12 p-4 pt-0 pb-0">
+            <div class="row" >
+                <div class="col-md-4" *ngFor="let fet of featurelist">
+                        <div class="form-check">
+                            <input class="form-check-input" 
+                            type="checkbox" 
+                            
+                            [value]="fet.featureCode" 
+                            [(ngModel)]="fet.checked" 
+                            (change)="toggleFeatureSelection(fet, fet.checked)" [checked]="fet.checked">
+                            <label class="form-check-label">
+                                {{fet.featureName}} 
+                            </label>
+                        </div>
+                </div>
+            </div>
+        </div> -->
+        <div class="col-md-12 p-4 pt-0 pb-0">
+          <div class="row">
+              <div class="col-md-4" *ngFor="let fet of featurelist">
+                  <div class="form-check">
+                      <input class="form-check-input" 
+                             type="checkbox" 
+                             [value]="fet.featureCode" 
+                             [(ngModel)]="fet.checked"
+                             (change)="toggleFeatureSelection(fet, fet.checked)">
+                             <label class="form-check-label">
+                              {{fet.featureName}}  <!-- Display checkbox state for debugging -->
+                          </label>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      </div>
+    </div>
+
+    <div class="modal-footer pt-3 ">
+      <div class="col-sm-12 justify-content-end d-flex">
+          <button type="submit" class="btn btn-primary px-5" (click)="onSave()">Submit</button>
+      </div>
+    </div>
+</div>

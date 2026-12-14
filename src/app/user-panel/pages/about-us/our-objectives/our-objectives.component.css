@@ -1,0 +1,73 @@
+/* ==========================================================================
+   objectives Card Component Styles
+   ========================================================================== */
+   .lookup-img{
+        max-height: 200px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 16px;
+        display: block;
+        margin-bottom: 30px;
+    }
+
+/* Card Base & Hover Interaction */
+.objectives-card {
+    background-color: var(--bg-card) !important;
+    position: relative;
+    border: 1px solid var(--border-color) !important;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    min-height: 300px;
+}
+
+.objectives-card:hover {
+    transform: translateY(-4px);
+}
+
+:host-context(.dark-mode) .objectives-card {
+    background-color: #0b151e !important;
+    border-color: #1a2733 !important;
+}
+
+
+[data-theme="dark"] .objectives-card:hover,
+.dark-mode .objectives-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Top Accent Bar */
+.card-accent-top {
+    height: 6px;
+    width: 100%;
+    /* Defaults to standard Bootstrap primary, or you can map it to your specific teal brand color */
+    /* background-color: #0e7490 !important; */
+}
+
+.card-accent-top.bg-success{
+    background-image: linear-gradient(to right, rgba(var(--success-color-rgb), 1), rgba(var(--success-color-rgb), 0.8));
+}
+
+.card-body{
+    padding: clamp(var(--gap-5), 2vw ,var(--gap-4));
+}
+
+
+
+/* Icon Box Sizing and Themed Backgrounds */
+.icon-box-objectives {
+    width: 64px;
+    height: 64px;
+    background-color: var(--success-subtle-color);
+    font-size: var(--fs-28);
+    color: var(--success-color);
+}
+
+[data-theme="dark"] .icon-box-objectives,
+.dark-mode .icon-box-objectives {
+    background-color: rgba(14, 116, 144, 0.2);
+}
+
+/* Adjust line height for readability on block text */
+.lh-lg {
+    line-height: 1.7 !important;
+}

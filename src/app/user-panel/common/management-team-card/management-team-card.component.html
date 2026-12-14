@@ -1,0 +1,22 @@
+<article class="management-card">
+    <div class="management-photo">
+        <img
+            *ngIf="displayPhoto"
+            [src]="displayPhoto"
+            [alt]="displayName"
+            class="management-photo-image">
+        <div class="management-photo-fade"></div>
+    </div>
+
+    <div class="management-card-content">
+        <div class="management-member-heading">
+            <h3 class="management-member-name">{{ displayName }}</h3>
+            <p class="management-member-role">{{ displayRole }}</p>
+        </div>
+
+        <p class="management-member-description" *ngIf="displayDescription">{{ displayDescription }}</p>
+        <ul class="management-credentials" *ngIf="displayCredentials.length">
+            <li *ngFor="let credential of displayCredentials">{{ credential }}</li>
+        </ul>
+    </div>
+</article>

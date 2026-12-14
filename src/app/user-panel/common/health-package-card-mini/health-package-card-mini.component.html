@@ -1,0 +1,30 @@
+<article class="health-package-card">
+    <div class="package-image-wrap">
+        <img
+            class="package-image"
+            [src]="displayImage"
+            [alt]="displayName"
+            *ngIf="displayImage">
+
+        <span
+            class="gender-badge"
+            [class.gender-female]="displayGender.toLowerCase() === 'female' || displayGender.toLowerCase() === 'f'">
+            <i class="bi bi-person-fill" aria-hidden="true"></i>
+            For Men 
+        </span>
+    </div>
+
+    <div class="package-content">
+        <div class="package-meta">
+            <span class="package-code">{{ displayCode }}</span>
+            <span class="test-count">{{ displayTestCount }} Tests Included</span>
+        </div>
+
+        <h3 class="package-title">{{ displayName }}</h3>
+        <p class="package-eligibility">
+            displayEligibility
+        </p>
+
+        <a class="package-details-button" routerLink="/packages">View Details</a>
+    </div>
+</article>

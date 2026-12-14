@@ -1,0 +1,123 @@
+[
+    {
+        "id": 1,
+        "order": 1,
+        "branchName": "Head Office",
+        "address": "153/1, Green Road (Panthopath Signal), Dhanmondi, Dhaka-1205",
+        "mobile": [],
+        "email": "info@labsciencebd.com",
+        "thumbnail": "assets/images/head-branch.webp",
+        "mapLocation": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.797782914921!2d91.82797627586766!3d22.361263090681856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30acd982f31fac9d%3A0x995f53721fd37292!2sLab%20Science%20Medical%20Services!5e0!3m2!1sen!2sbd!4v1724930792227!5m2!1sen!2sbd",
+        "isActive": true
+    },
+    {
+        "id": 2,
+        "order": 2,
+        "branchName": "Chattogram Office",
+        "address": "Care Lab, H # 164, Rd. 11,130/A, (Sonali Bank Goli) Panchlaish, R/A Chattogram",
+        "mobile": [
+            {
+                "id": 1,
+                "number": "01896182540",
+                "isActive": true
+            },
+            {
+                "id": 2,
+                "number": "01896182520",
+                "isActive": true
+            }
+        ],
+        "email": "info@labsciencebd.com",
+        "thumbnail": "assets/images/head-branch.webp",
+        "mapLocation": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.797782914921!2d91.82797627586766!3d22.361263090681856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30acd982f31fac9d%3A0x995f53721fd37292!2sLab%20Science%20Medical%20Services!5e0!3m2!1sen!2sbd!4v1724930792227!5m2!1sen!2sbd",
+        "isActive": true
+    },
+    {
+        "id": 3,
+        "order": 3,
+        "branchName": "Cox's Bazar Office",
+        "address": "Khanka Mosjid Market (2nd Floor), Sadar Hospital Road, Cox’s Bazar",
+        "mobile": [
+            {
+                "id": 1,
+                "number": "01896182543",
+                "isActive": true
+            },
+            {
+                "id": 2,
+                "number": "01896182520",
+                "isActive": true
+            }
+        ],
+        "email": "info@labsciencebd.com",
+        "thumbnail": "assets/images/head-branch.webp",
+        "mapLocation": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.797782914921!2d91.82797627586766!3d22.361263090681856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30acd982f31fac9d%3A0x995f53721fd37292!2sLab%20Science%20Medical%20Services!5e0!3m2!1sen!2sbd!4v1724930792227!5m2!1sen!2sbd",
+        "isActive": true
+    },
+    {
+        "id": 4,
+        "order": 4,
+        "branchName": "Rajshahi Office",
+        "address": "Emaz Plaza, Sher Shah Road, Lakshmipur, Rajshahi",
+        "mobile": [
+            {
+                "id": 1,
+                "number": "01896182523",
+                "isActive": true
+            },
+            {
+                "id": 2,
+                "number": "01896182520",
+                "isActive": true
+            }
+        ],
+        "email": "info@labsciencebd.com",
+        "thumbnail": "assets/images/head-branch.webp",
+        "mapLocation": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.797782914921!2d91.82797627586766!3d22.361263090681856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30acd982f31fac9d%3A0x995f53721fd37292!2sLab%20Science%20Medical%20Services!5e0!3m2!1sen!2sbd!4v1724930792227!5m2!1sen!2sbd",
+        "isActive": true
+    },
+    {
+        "id": 5,
+        "order": 5,
+        "branchName": "Noakhali Office",
+        "address": "Vital Hospital (Pvt.) Near by LGED Building, Hospital Road, Maijdee Court, Noakhali",
+        "mobile": [
+            {
+                "id": 1,
+                "number": "01896182543",
+                "isActive": true
+            },
+            {
+                "id": 2,
+                "number": "01896182520",
+                "isActive": true
+            }
+        ],
+        "email": "info@labsciencebd.com",
+        "thumbnail": "assets/images/head-branch.webp",
+        "mapLocation": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.797782914921!2d91.82797627586766!3d22.361263090681856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30acd982f31fac9d%3A0x995f53721fd37292!2sLab%20Science%20Medical%20Services!5e0!3m2!1sen!2sbd!4v1724930792227!5m2!1sen!2sbd",
+        "isActive": true
+    },
+    {
+        "id": 6,
+        "order": 6,
+        "branchName": "Sylhet Office",
+        "address": "Medical Road, Kajalshah, Sylhet",
+        "mobile": [
+            {
+                "id": 1,
+                "number": "01896182528",
+                "isActive": true
+            },
+            {
+                "id": 2,
+                "number": "01896182520",
+                "isActive": true
+            }
+        ],
+        "email": "info@labsciencebd.com",
+        "thumbnail": "assets/images/head-branch.webp",
+        "mapLocation": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.797782914921!2d91.82797627586766!3d22.361263090681856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30acd982f31fac9d%3A0x995f53721fd37292!2sLab%20Science%20Medical%20Services!5e0!3m2!1sen!2sbd!4v1724930792227!5m2!1sen!2sbd",
+        "isActive": true
+    }
+]

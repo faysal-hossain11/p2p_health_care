@@ -1,0 +1,236 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+.package-card {
+    display: flex;
+    height: 100%;
+    min-height: 432px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #b9d1e8;
+    border-radius: 12px;
+    background: #faeae6;
+    box-shadow: 0 3px 12px rgba(39, 67, 87, 0.06);
+    transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.package-card.gender-female {
+    border-color: #f3b9cc;
+}
+
+.package-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(39, 67, 87, 0.13);
+}
+
+.package-image-wrap {
+    position: relative;
+    flex: 0 0 160px;
+    height: 160px;
+    overflow: hidden;
+    background: #dbe6ed;
+}
+
+.package-image-wrap::after {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(31, 126, 234, 0.46);
+    content: "";
+    pointer-events: none;
+}
+
+.gender-female .package-image-wrap::after {
+    background-color: rgba(231, 43, 117, 0.48);
+}
+
+.package-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms ease;
+}
+
+.package-card:hover .package-image {
+    transform: scale(1.035);
+}
+
+.gender-badge {
+    position: absolute;
+    z-index: 1;
+    top: 13px;
+    left: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    background: #e2efff;
+    color: #1672d9;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.gender-female .gender-badge {
+    background: #ffe4ef;
+    color: #dc286d;
+}
+
+.package-number {
+    position: absolute;
+    z-index: 1;
+    right: 14px;
+    bottom: 12px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #425062;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.package-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px 20px 20px;
+}
+
+.package-title {
+    margin: 0 0 5px;
+    color: #263746;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.package-eligibility {
+    margin: 0 0 13px;
+    color: #617488;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.package-test-count {
+    margin: 0 0 14px;
+    color: #617488;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.package-description {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 82px;
+    margin-bottom: 19px;
+    padding: 12px 13px;
+    border-radius: 12px;
+    background: #dce5eb;
+    color: #526579;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.package-description > i {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    color: #2681ed;
+    font-size: 14px;
+}
+
+.gender-female .package-description > i {
+    color: #e92e78;
+}
+
+.package-description p {
+    margin: 0;
+}
+
+.package-body {
+    max-height: 150px;
+    margin-bottom: 12px;
+    overflow-y: auto;
+    color: #526579;
+    font-size: 12px;
+}
+
+.package-body ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.package-body ul li {
+    margin-bottom: 5px;
+}
+
+.package-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+}
+
+.package-details-button {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    background: #1976e8;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.gender-female .package-details-button {
+    background: #e62973;
+}
+
+.package-details-button:hover {
+    transform: translateY(-1px);
+    background: #105fbd;
+    color: #fff;
+}
+
+.gender-female .package-details-button:hover {
+    background: #c91e60;
+}
+
+:host-context(.dark-mode) .package-card {
+    background: #1d2b35;
+}
+
+:host-context(.dark-mode) .package-title {
+    color: #edf4f7;
+}
+
+:host-context(.dark-mode) .package-eligibility,
+:host-context(.dark-mode) .package-test-count,
+:host-context(.dark-mode) .package-body {
+    color: #b7c5cf;
+}
+
+:host-context(.dark-mode) .package-description {
+    background: #2a3a46;
+    color: #c3d0d8;
+}
+
+@media (max-width: 575.98px) {
+    .package-image-wrap {
+        flex-basis: 160px;
+        height: 160px;
+    }
+
+    .package-content {
+        padding: 20px;
+    }
+}

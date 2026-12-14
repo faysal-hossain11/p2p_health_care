@@ -1,0 +1,69 @@
+<div class="all-wrapper-dashboard">
+    <div class="card">
+        <div class="card-header border-bottom">
+            <h3 class="h3 fw-bold mb-0">Job Applications</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="jobApplicationsTable" class="table table-striped table-hover dataTable no-footer" style="width: 100%;"></table>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #applicationDetailsModal>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="applicationDetailsTitle">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="applicationDetailsTitle">Job Application Details</h2>
+                <button type="button" class="btn-close" aria-label="Close application details"
+                    (click)="closeApplicationDetails()"></button>
+            </div>
+            <div class="modal-body" *ngIf="selectedApplication as application">
+                <dl class="application-details">
+                    <div>
+                        <dt>Application ID</dt>
+                        <dd>{{ application.id }}</dd>
+                    </div>
+                    <div>
+                        <dt>Full Name</dt>
+                        <dd>{{ application.fullName || '-' }}</dd>
+                    </div>
+                    <div>
+                        <dt>Email</dt>
+                        <dd>{{ application.email || '-' }}</dd>
+                    </div>
+                    <div>
+                        <dt>Phone Number</dt>
+                        <dd>{{ application.phoneNumber || '-' }}</dd>
+                    </div>
+                    <div>
+                        <dt>Position</dt>
+                        <dd>{{ application.position || '-' }}</dd>
+                    </div>
+                    <div>
+                        <dt>Applied On</dt>
+                        <dd>{{ application.createdAt ? (application.createdAt | date:'medium') : '-' }}</dd>
+                    </div>
+                    <div>
+                        <dt>Resume / CV</dt>
+                        <dd>
+                            <a *ngIf="application.resumeFile"
+                                [href]="getResumeUrl(application.resumeFile)"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="View resume or CV in a new tab">
+                                Click to view resume / CV
+                            </a>
+                            <span *ngIf="!application.resumeFile">Not provided</span>
+                        </dd>
+                    </div>
+                    <div class="application-message">
+                        <dt>Cover Letter / Additional Info</dt>
+                        <dd>{{ application.applicantMessage || 'Not provided' }}</dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="closeApplicationDetails()">Close</button>
+            </div>
+        </div>
+    </ng-template>
+</div>

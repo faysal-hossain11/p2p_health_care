@@ -1,0 +1,15 @@
+<div class="card goals-card border-0 shadow-sm rounded-4 overflow-hidden element-fade-in">
+
+    <div class="card-accent-top bg-primary" ></div>
+
+    <div class="card-body">
+        <div *ngIf="data.mediaType == 'icon'" class="icon-box-mission mb-4 d-inline-flex align-items-center justify-content-center rounded-4">
+            <i [class]="data.icon"></i>
+        </div>
+
+        <img *ngIf="data.mediaType == 'image'" [src]="data.photo" class="img-fluid lookup-img"/>
+
+        <h3 class="fs-4 fw-bold text-dark mb-3">{{data.lookupTitle}}</h3>
+        <div class="muted-text-color fs-16 mb-0 lh-lg" [innerHTML]="data.shortDescription"></div>
+    </div>
+</div>

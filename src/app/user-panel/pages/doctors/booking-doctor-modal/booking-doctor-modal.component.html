@@ -1,0 +1,166 @@
+<div class="modal-content booking-modal">
+    <div class="booking-modal-topbar"></div>
+
+    <div class="modal-header booking-modal-header border-0">
+        <div class="d-flex align-items-center gap-3">
+            <span class="booking-modal-icon">
+                <i class="fas fa-calendar-check"></i>
+            </span>
+            <div>
+                <h4 class="modal-title mb-1">{{title}}</h4>
+                <p class="modal-subtitle mb-0">{{ isCheckoutVisible ? 'Fill in patient details and confirm your payment mode to proceed.' : 'Pick a patient &amp; consultation type, then choose your preferred time slot.' }}</p>
+            </div>
+        </div>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modelClose()"></button>
+    </div>
+
+    <div class="modal-body booking-modal-body" *ngIf="!isCheckoutVisible">
+
+        <div class="doctor-summary rounded-3 mb-4">
+            <div class="row g-0 align-items-center">
+                <div class="col-auto">
+                    <img *ngIf="!doctorInfo.doctorPhoto" class="doctor-photo rounded-4" src="assets/images/avr.png" alt="Doctor picture">
+                    <img *ngIf="doctorInfo.doctorPhoto" class="doctor-photo rounded-4" [src]="'data:image/jpeg;base64,' + doctorInfo.doctorPhoto" alt="Doctor picture">
+                    
+                </div>
+                <div class="col">
+                    <div class="doctor-summary-body">
+                        <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                            <h5 class="fw-medium mb-0">{{doctorInfo?.doctorName}}</h5>
+                            <span class="badge rounded-pill dept-badge">{{doctorInfo?.specializationName}}</span>
+                        </div>
+                        <p class=" ml-1 text-muted small mb-1">{{doctorInfo?.docDegree}}</p>
+
+                        <div>
+                            <div class="doctor-card__schedule">
+                                <div class="doctor-card__slot" *ngFor="let schedule of scheduleStatusList">
+                                    <span class="doctor-card__slot-days">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                            <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="doctor-card__slot-time">{{schedule.scheduleDayRange}} ({{schedule.scheduleTime}})</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-1 ml-1 d-flex flex-wrap gap-3 small">
+                            <span class="doctor-meta">
+                                <i class="fas fa-user-md me-1"></i>Consultation Fee : {{consultationFee}}
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label class="form-label field-label" for="patTypeNo">Patient Type {{ patTypeNo}}</label>
+                <ng-select [ngClass]="patValid? '':' invalid-input'" [items]="patTypeList"
+                    placeholder="Select Patient Type" notFoundText="No Type found" bindLabel="patientTypeName"
+                    bindValue="patientTypeNo" [(ngModel)]="patTypeNo"
+                    (ngModelChange)="loadConsultationList()" #patientType name="patTypeNo" id="patTypeNo">
+                </ng-select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label field-label" for="conTypeNo">Consultation Type</label>
+                <select class="form-select theme-select" id="conTypeNo" name="conTypeNo" [(ngModel)]="conTypeNo">
+                    <option value="" selected disabled>Select Consultation Type</option>
+                    <option *ngFor="let conType of conTypeList" [value]="conType.no">
+                        {{conType.name}}
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <div class="slot-section rounded-4 p-4" >
+            <div class="slot-section-head text-center mb-4">
+                <div class="slot-section-title">
+                    <i class="fas fa-calendar-check me-2"></i>
+                    <span>Select a time slot to book an appointment on</span>
+                </div>
+                <strong *ngIf="appointmentDate" class="d-block mt-1 slot-section-date">{{appointmentDate | date: 'MMMM dd, yyyy'}}</strong>
+            </div>
+
+            <div class="gap-4 d-flex flex-column flex-lg-row" >
+                <div class="flex-grow-1 order-2 order-lg-1">
+                    <ng-container *ngIf="slotGroups && slotGroups.length > 0">
+                        <div *ngFor="let group of slotGroups" class="slot-group mb-4">
+                            <span class="slot-shift-label"><i class="far fa-clock me-1"></i>
+                                <!-- Morning | Evening -->
+                                {{group.name}}
+                            </span> 
+                            <div class="d-flex flex-wrap gap-2">
+                                <button *ngFor="let slot of group.slots" type="button" class="btn btn-slot"
+                                    [ngClass]="{ 'slot-selected': selectedSlot === slot, 'btn-slot-booked': isSlotBooked(slot), 'btn-slot-expired': isSlotExpired(slot) }"
+                                    (click)="onSelectSlot(slot)">
+                                    {{slot.showTime}}
+                                </button>
+                                <span *ngIf="isSlotLoading" class="text-muted small align-self-center"><i class="fas fa-sync-alt loaderIcon me-1"></i>Loading slots...</span>
+                                <span *ngIf="!isSlotLoading && group.slots.length === 0" class="text-muted small">No slot available</span>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <span *ngIf="isSlotLoading && (!slotGroups || slotGroups.length === 0)" class="text-muted small align-self-center">
+                        <i class="fas fa-sync-alt loaderIcon me-1"></i>Loading slots...
+                    </span>
+                    <div *ngIf="!isSlotLoading && (!slotGroups || slotGroups.length === 0)" class="slot-empty-state">
+                        <div class="slot-empty-icon">
+                            <i class="far fa-calendar-times"></i>
+                        </div>
+                        <h6 class="slot-empty-title">No Slot Available</h6>
+                        <p class="slot-empty-text">Appointment slots are not available for this date. Please try another date.</p>
+                    </div>
+                </div>
+                <div class="flex-shrink-1 order-1 order-lg-2">
+                    <div class="datepicker-wrapper">
+                        <bs-datepicker-inline
+                            [minDate]="today"
+                            [maxDate]="maxDate"
+                            [bsValue]="appointmentDate"
+                            bsDatepicker
+                            (bsValueChange)="onDateChange($event)"
+                        >
+                        </bs-datepicker-inline>
+                    </div>
+                    <button type="button" class="btn btn-today w-100 mt-3" (click)="onClickToday()">
+                        <i class="fas fa-redo-alt me-1"></i>TODAY
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-body booking-modal-body checkout-modal-body" *ngIf="isCheckoutVisible">
+        <app-doctor-checkout
+            [modalMode]="true"
+            [doctorNo]="doctorNo"
+            [doctorInfoInput]="doctorInfo"
+            [appointment]="checkoutAppointment"
+            (booked)="onBooked($event)"
+            (slotUnavailable)="backToSlots()"
+        ></app-doctor-checkout>
+    </div>
+
+    <div class="modal-footer bg-light booking-modal-footer border-1" *ngIf="!isCheckoutVisible">
+        <button type="button" class="btn btn-cancel px-4" (click)="modelClose()">Cancel</button>
+        <button type="button" class="btn brand-btn px-4 rounded-pill ms-auto me-0"
+            [disabled]="!selectedSlot"
+            (click)="onConfirmBooking()">
+            Confirm Booking
+            <i class="fas fa-arrow-right ms-1"></i>
+        </button>
+    </div>
+
+    <div class="modal-footer bg-light booking-modal-footer border-1" *ngIf="isCheckoutVisible">
+        <button type="button" class="btn btn-cancel px-4" (click)="backToSlots()">
+            <i class="fas fa-arrow-left me-1"></i> Back to slots
+        </button>
+    </div>
+</div>

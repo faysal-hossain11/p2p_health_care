@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Find Report Component Styles (Bootstrap 5 Sync)
+   ========================================================================== */
+
+/* Custom heights alignment for inputs and buttons */
+.input-custom-height {
+    height: 46px;
+}
+
+/* Micro typography adjustment */
+.xsmall-text {
+    font-size: 0.785rem;
+}
+
+/* Dynamic smooth state transformations */
+.transition {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Custom OTP Tracking and Centering layout alignment */
+.otp-tracking-input {
+    letter-spacing: 0.35em;
+    padding-left: 0.35em; /* টেক্সটকে একদম সেন্টারে রাখার জন্য */
+}
+
+/* Form Controls custom active border overrides (Light Mode Default) */
+.form-control:focus {
+    border-color: #198754 !important; /* Bootstrap success color green */
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.15) !important;
+    background-color: #ffffff !important;
+    color: #212529 !important;
+}
+
+/* Custom disabled state mouse cursor mapping */
+.btn:disabled, .form-control:disabled {
+    cursor: not-allowed !important;
+    pointer-events: all !important;
+}
+
+/* Link element disabled color styling override */
+button.btn-link:disabled {
+    text-decoration: none !important;
+    opacity: 0.65;
+}
+
+
+/* ==========================================================================
+   Dark Mode Context Overrides (বুটস্ট্র্যাপ ও কাস্টম থিম সাপোর্ট)
+   ========================================================================== */
+
+/* ১. বুটস্ট্র্যাপের নেটিভ ডার্ক মোড অথবা কাস্টম ডার্ক মোড ক্লাসে ফোকাস স্টেট হ্যান্ডেল করা */
+:host-context([data-bs-theme="dark"]) .form-control:focus,
+:host-context(.dark-mode) .form-control:focus {
+    background-color: transparent !important; /* ডার্ক মোডে ফোকাস করলে যেন সাদা না হয়ে যায় */
+    color: #fff !important;
+    border-color: #198754 !important;
+}
+
+/* ২. আপনার প্রোজেক্টে যদি বুটস্ট্র্যাপের নেটিভ ডার্ক ভ্যারিয়েবল অটো-লোডেড না থাকে, 
+   তাহলে নিচের রুলগুলো কাস্টম ডার্ক মোড ক্লাসের সাথে ব্যাকগ্রাউন্ড ও বর্ডার ফিক্স করবে */
+:host-context(.dark-mode) .bg-body-tertiary {
+    background-color: var(--bg-color, #070f15) !important; /* মেইন ব্যাকগ্রাউন্ড */
+}
+
+:host-context(.dark-mode) .card.bg-body {
+    background-color: #0F1A24 !important; /* কার্ড ব্যাকগ্রাউন্ড */
+    border: 1px solid #1a2733 !important;
+}
+
+:host-context(.dark-mode) .border-top {
+    border-top-color: #1a2733 !important;
+}
+
+/* ডার্ক মোডে টেক্সট ও সাধারণ ইনপুট বর্ডার ঠিক করা */
+:host-context(.dark-mode) .text-body-emphasis {
+    color: #f8fafc !important;
+}
+
+:host-context(.dark-mode) .text-secondary {
+    color: #94a3b8 !important;
+}
+
+:host-context(.dark-mode) .form-control {
+    border-color: #273544 !important;
+    color: #f8fafc !important;
+}
+
+:host-context(.dark-mode) .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* নন-অ্যাক্টিভ স্টেপ সার্কেল কালার */
+:host-context(.dark-mode) .bg-secondary-subtle {
+    background-color: #182635 !important;
+}
+:host-context(.dark-mode) .text-secondary {
+    color: #64748b !important;
+}

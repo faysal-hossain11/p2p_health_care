@@ -1,0 +1,410 @@
+<app-subpages-header
+    [breadcrumb]="'Symptom Checker'"
+    [title]="'Symptom Checker'"
+    [description]="'Answer a condition checklist or describe your symptoms in the AI checker'"
+    [icon]="'bi-heart-pulse'"
+    [bgImage]="'assets/images/p2p-building.webp'">
+</app-subpages-header>
+
+<main class="symptom-checker-page">
+    <div class="container">
+        <div class="checker-shell">
+            <div class="checker-disclaimer" role="note">
+                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                <p class="mb-0">
+                    This is only preliminary guidance, not a diagnosis. Please consult a qualified healthcare professional.
+                </p>
+            </div>
+
+
+            <div class="checker-tabs" role="tablist" aria-label="Symptom checker modes"
+                     (keydown)="onTabKeydown($event)">
+                <button
+                    id="checklists-tab"
+                    type="button"
+                    role="tab"
+                    data-tab="checklists"
+                    [attr.aria-selected]="activeTab === 'checklists'"
+                    aria-controls="checklists-panel"
+                    [class.active]="activeTab === 'checklists'"
+                    (click)="setActiveTab('checklists')">
+                    Condition checklists
+                </button>
+                <button
+                    id="ai-tab"
+                    type="button"
+                    role="tab"
+                    data-tab="ai"
+                    [attr.aria-selected]="activeTab === 'ai'"
+                    aria-controls="ai-panel"
+                    [class.active]="activeTab === 'ai'"
+                    (click)="setActiveTab('ai')">
+                    AI · Symptom Checker
+                </button>
+            </div>
+
+
+            <div class="checker-panel">
+                <section
+                    id="checklists-panel"
+                    class="checker-tab-panel"
+                    role="tabpanel"
+                    aria-labelledby="checklists-tab"
+                    *ngIf="activeTab === 'checklists'">
+                    <div class="panel-heading">
+                        <h2>Condition checklists</h2>
+                        <p>Explore symptoms and known risk factors. This is not a diagnosis or a risk score.</p>
+                    </div>
+
+                    <section class="emergency-check" aria-labelledby="emergency-check-title">
+                        <h3 id="emergency-check-title">
+                            <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+                            Any emergency signs?
+                        </h3>
+                        <p>
+                            Right now, is there severe chest pain, difficulty breathing, fainting, sudden speech difficulty
+                            or one-sided weakness, heavy bleeding, or vomiting with deep rapid breathing?
+                        </p>
+                        <div class="answer-options" role="radiogroup" aria-label="Any emergency signs?">
+                            <label class="answer-option" [class.selected]="emergencyAnswer === 'yes'">
+                                <input type="radio" name="emergencyAnswer" value="yes"
+                                       [(ngModel)]="emergencyAnswer">
+                                <span>Yes</span>
+                            </label>
+                            <label class="answer-option" [class.selected]="emergencyAnswer === 'no'">
+                                <input type="radio" name="emergencyAnswer" value="no"
+                                       [(ngModel)]="emergencyAnswer">
+                                <span>No</span>
+                            </label>
+                            <label class="answer-option" [class.selected]="emergencyAnswer === 'not-sure'">
+                                <input type="radio" name="emergencyAnswer" value="not-sure"
+                                       [(ngModel)]="emergencyAnswer">
+                                <span>Not sure</span>
+                            </label>
+                        </div>
+                        <div class="emergency-warning" role="alert" *ngIf="emergencyAnswer === 'yes'">
+                            <strong>Seek emergency care now.</strong>
+                            Contact local emergency services or go to the nearest emergency department. Do not wait for this checklist.
+                        </div>
+                    </section>
+
+                    <section class="condition-section" aria-labelledby="condition-picker-title" *ngIf="!selectedCondition">
+                        <h3 id="condition-picker-title">Choose a condition</h3>
+                        <div class="condition-grid">
+                            <button
+                                type="button"
+                                class="condition-card"
+                                *ngFor="let condition of conditions"
+                                (click)="selectCondition(condition)">
+                                <span class="condition-icon" aria-hidden="true">
+                                    <i class="bi" [ngClass]="condition.icon"></i>
+                                </span>
+                                <span class="condition-copy">
+                                    <span class="condition-name">{{ condition.title }}</span>
+                                    <span class="condition-summary">{{ condition.summary }}</span>
+                                </span>
+                                <i class="bi bi-arrow-right condition-arrow" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="selected-condition" *ngIf="selectedCondition as condition">
+                        <button type="button" class="change-condition" (click)="changeCondition()">
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                            Change condition
+                        </button>
+                        <div class="selected-condition-heading">
+                            <h3>{{ condition.title }}</h3>
+                            <p>{{ condition.description }}</p>
+                        </div>
+
+                        <div class="question-list">
+                            <fieldset class="checklist-question" *ngFor="let question of condition.questions; let i = index">
+                                <legend>
+                                    <span class="question-number">{{ i + 1 }}.</span>
+                                    <span>{{ question.text }}</span>
+                                    <span class="question-kind">{{ question.kind }}</span>
+                                </legend>
+                                <div class="answer-options" role="radiogroup" [attr.aria-label]="question.text">
+                                    <label class="answer-option" [class.selected]="answers[question.id] === 'yes'">
+                                        <input type="radio" [name]="'answer-' + question.id" value="yes"
+                                               [(ngModel)]="answers[question.id]" (ngModelChange)="onAnswerChanged()">
+                                        <span>Yes</span>
+                                    </label>
+                                    <label class="answer-option" [class.selected]="answers[question.id] === 'no'">
+                                        <input type="radio" [name]="'answer-' + question.id" value="no"
+                                               [(ngModel)]="answers[question.id]" (ngModelChange)="onAnswerChanged()">
+                                        <span>No</span>
+                                    </label>
+                                    <label class="answer-option" [class.selected]="answers[question.id] === 'not-sure'">
+                                        <input type="radio" [name]="'answer-' + question.id" value="not-sure"
+                                               [(ngModel)]="answers[question.id]" (ngModelChange)="onAnswerChanged()">
+                                        <span>Not sure</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="checklist-progress">
+                            <span>Answered: {{ answeredCount }}/{{ condition.questions.length }}</span>
+                            <button type="button" class="guidance-button"
+                                    [disabled]="!allQuestionsAnswered"
+                                    (click)="showGuidance = true">
+                                <i class="bi bi-clipboard2-check" aria-hidden="true"></i>
+                                View guidance
+                            </button>
+                        </div>
+
+                        <section class="guidance-result" *ngIf="showGuidance" aria-live="polite" aria-labelledby="guidance-title">
+                            <h3 id="guidance-title">Your next steps</h3>
+
+                            <h4>Answer summary</h4>
+                            <div class="answer-summary">
+                                <div class="answer-chart" [style.background]="answerChartBackground"
+                                     role="img"
+                                     [attr.aria-label]="answeredCount + ' total answers: ' + answerCounts['yes'] + ' yes, ' + answerCounts['no'] + ' no, ' + answerCounts['not-sure'] + ' not sure'">
+                                    <div class="answer-chart-center">
+                                        <strong>{{ answeredCount }}</strong>
+                                        <span>Total answers</span>
+                                    </div>
+                                </div>
+
+                                <div class="answer-summary-details">
+                                    <div class="answer-counts">
+                                        <div>
+                                            <span class="answer-legend yes">Yes</span>
+                                            <strong>{{ answerCounts['yes'] }}</strong>
+                                        </div>
+                                        <div>
+                                            <span class="answer-legend no">No</span>
+                                            <strong>{{ answerCounts['no'] }}</strong>
+                                        </div>
+                                        <div>
+                                            <span class="answer-legend unsure">Not sure</span>
+                                            <strong>{{ answerCounts['not-sure'] }}</strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="answer-category">
+                                        <div class="answer-category-heading">
+                                            <span>Symptoms</span>
+                                            <strong>{{ symptomQuestionTotal }}</strong>
+                                        </div>
+                                        <div class="answer-progress-track" role="progressbar"
+                                             aria-label="Symptoms answered"
+                                             [attr.aria-valuenow]="symptomQuestionAnswered"
+                                             [attr.aria-valuemin]="0"
+                                             [attr.aria-valuemax]="symptomQuestionTotal">
+                                            <span [style.width.%]="getAnswerPercentage(symptomQuestionAnswered, symptomQuestionTotal)"></span>
+                                        </div>
+                                        <small>
+                                            Yes: {{ symptomAnswerCounts['yes'] }} ·
+                                            No: {{ symptomAnswerCounts['no'] }} ·
+                                            Not sure: {{ symptomAnswerCounts['not-sure'] }}
+                                        </small>
+                                    </div>
+
+                                    <div class="answer-category">
+                                        <div class="answer-category-heading">
+                                            <span>Known risk factor</span>
+                                            <strong>{{ riskFactorQuestionTotal }}</strong>
+                                        </div>
+                                        <div class="answer-progress-track" role="progressbar"
+                                             aria-label="Known risk factors answered"
+                                             [attr.aria-valuenow]="riskFactorQuestionAnswered"
+                                             aria-valuemin="0"
+                                             [attr.aria-valuemax]="riskFactorQuestionTotal">
+                                            <span [style.width.%]="getAnswerPercentage(riskFactorQuestionAnswered, riskFactorQuestionTotal)"></span>
+                                        </div>
+                                        <small>
+                                            Yes: {{ riskFactorAnswerCounts['yes'] }} ·
+                                            No: {{ riskFactorAnswerCounts['no'] }} ·
+                                            Not sure: {{ riskFactorAnswerCounts['not-sure'] }}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="summary-disclaimer">
+                                These are counts of your answers only, not a diagnosis or a measure of disease risk.
+                            </p>
+
+                            <div class="guidance-copy">
+                                <p *ngIf="reportedQuestions.length; else noReportedItems">
+                                    You reported symptoms or known risk factors. This does not confirm that you have this condition.
+                                </p>
+                                <ng-template #noReportedItems>
+                                    <p>
+                                        You did not report symptoms or known risk factors in this checklist. This does not rule out the condition.
+                                    </p>
+                                </ng-template>
+                                <p *ngIf="hasUncertainAnswers">
+                                    Some answers are uncertain. Discuss concerns or new changes with a clinician.
+                                </p>
+                            </div>
+
+                            <div class="reported-answers">
+                                <h4>What you reported</h4>
+                                <ul *ngIf="reportedQuestions.length; else noReportedAnswers">
+                                    <li *ngFor="let question of reportedQuestions">{{ question.text }}</li>
+                                </ul>
+                                <ng-template #noReportedAnswers>
+                                    <p>No “Yes” responses were selected.</p>
+                                </ng-template>
+                            </div>
+
+                            <div class="consult-callout">
+                                <i class="bi bi-stethoscope" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Consult a doctor</strong>
+                                    <p>{{ condition.nextSteps }}</p>
+                                </div>
+                            </div>
+
+                            <div class="guidance-actions">
+                                <a routerLink="/doctors" class="guidance-link">
+                                    <i class="bi bi-stethoscope" aria-hidden="true"></i>
+                                    Consult a doctor
+                                </a>
+                                <button type="button" class="guidance-link secondary" (click)="restartChecklist()">
+                                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                                    Start again
+                                </button>
+                            </div>
+
+                            <a class="source-link" [href]="condition.sourceUrl" target="_blank" rel="noopener noreferrer">
+                                Source: NHS <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                            <p class="result-privacy-note">Answers are not saved or sent.</p>
+                        </section>
+                    </section>
+
+                    <p class="privacy-note">
+                        <i class="bi bi-lock" aria-hidden="true"></i>
+                        Checklist answers are not saved or sent.
+                    </p>
+                </section>
+
+                <section
+                    id="ai-panel"
+                    class="checker-tab-panel"
+                    role="tabpanel"
+                    aria-labelledby="ai-tab"
+                    *ngIf="activeTab === 'ai'">
+                    <div class="panel-heading">
+                        <h2>AI · Symptom Checker</h2>
+                        <p>Describe what you are experiencing. This tool provides preliminary suggestions, not a diagnosis.</p>
+                    </div>
+
+                    <div class="ai-input-card">
+                        <label for="symptom-description">Type or record your symptoms, or add a prescription photo</label>
+                        <div class="symptom-input-wrap">
+                            <textarea
+                                id="symptom-description"
+                                rows="4"
+                                [(ngModel)]="searchQuery"
+                                (ngModelChange)="fetchSuggestions()"
+                                (keydown.escape)="suggestions = []"
+                                placeholder="e.g., headache, fever, body pain, fatigue..."
+                                aria-describedby="symptom-input-help">
+                            </textarea>
+                            <div class="suggestion-list" role="listbox" *ngIf="suggestions.length > 0">
+                                <button type="button" role="option" *ngFor="let item of suggestions"
+                                        (click)="selectSuggestion(item)">
+                                    <i class="bi bi-search" aria-hidden="true"></i>
+                                    {{ item }}
+                                </button>
+                            </div>
+                        </div>
+                        <p class="input-help" id="symptom-input-help">
+                            Include when the symptoms began and how they affect you.
+                        </p>
+
+                        <div class="ai-tools">
+                            <button type="button" class="tool-button" [disabled]="!voiceSupported || isRecording"
+                                    (click)="startVoiceInput()">
+                                <i class="bi bi-mic" aria-hidden="true"></i>
+                                Record your voice
+                            </button>
+                            <button type="button" class="tool-button"
+                                    (click)="cameraInput.click()">
+                                <i class="bi bi-camera" aria-hidden="true"></i>
+                                Take prescription photo
+                            </button>
+                            <button type="button" class="tool-button"
+                                    (click)="uploadInput.click()">
+                                <i class="bi bi-upload" aria-hidden="true"></i>
+                                Upload prescription
+                            </button>
+                            <input #cameraInput class="visually-hidden" type="file" accept="image/*"
+                                   capture="environment" (change)="onPrescriptionSelected($event)" aria-label="Take prescription photo">
+                            <input #uploadInput class="visually-hidden" type="file" accept="image/*"
+                                   (change)="onPrescriptionSelected($event)" aria-label="Upload prescription image">
+                        </div>
+
+                        <p class="tool-status" *ngIf="!voiceSupported">
+                            Voice recording is not supported in this browser. You can type your symptoms instead.
+                        </p>
+                        <p class="tool-status" *ngIf="isRecording" aria-live="polite">
+                            Listening… Speak clearly, then stop recording.
+                            <button type="button" class="text-button" (click)="stopVoiceInput()">Stop recording</button>
+                        </p>
+                        <p class="error-message" *ngIf="voiceError" role="alert">{{ voiceError }}</p>
+
+                        <div class="prescription-preview" *ngIf="prescriptionPreviewUrl">
+                            <img [src]="prescriptionPreviewUrl" alt="Selected prescription preview">
+                            <div>
+                                <strong>{{ prescriptionName }}</strong>
+                                <p>Prescription images are not processed by this checker. Please type any relevant details above.</p>
+                                <button type="button" class="text-button" (click)="clearPrescription()">Remove image</button>
+                            </div>
+                        </div>
+                        <p class="error-message" *ngIf="prescriptionError" role="alert">{{ prescriptionError }}</p>
+                        <p class="tool-status" *ngIf="isSearching" aria-live="polite">Finding symptom suggestions…</p>
+                        <p class="error-message" *ngIf="suggestionError" role="status">{{ suggestionError }}</p>
+
+                        <button type="button" class="analyze-button"
+                                (click)="analyzeSymptoms()"
+                                [disabled]="!searchQuery.trim() || isAnalyzing">
+                            <i class="bi" [ngClass]="isAnalyzing ? 'bi-arrow-repeat spin' : 'bi-activity'" aria-hidden="true"></i>
+                            {{ isAnalyzing ? 'Analyzing...' : 'Analyze Symptoms' }}
+                        </button>
+                        <p class="error-message mt-3 mb-0" *ngIf="analysisError" role="alert">{{ analysisError }}</p>
+                    </div>
+
+                    <section class="analysis-results" *ngIf="showResults" aria-live="polite">
+                        <div class="result-card urgency-card">
+                            <h3><i class="bi bi-clock-history" aria-hidden="true"></i> Urgency: {{ analysisResult.urgency }}</h3>
+                            <p>{{ analysisResult.urgencyText }}</p>
+                        </div>
+
+                        <div class="result-card">
+                            <h3><i class="bi bi-flask" aria-hidden="true"></i> Suggested tests</h3>
+                            <article class="test-result" *ngFor="let test of analysisResult.tests">
+                                <div class="test-result-heading">
+                                    <i class="bi" [ngClass]="test.icon" aria-hidden="true"></i>
+                                    <strong>{{ test.name }}</strong>
+                                    <span class="result-badge">{{ test.priority }}</span>
+                                    <span class="result-badge category">{{ test.category }}</span>
+                                </div>
+                                <p>{{ test.desc }}</p>
+                            </article>
+                        </div>
+
+                        <div class="result-card">
+                            <h3>Specialist recommendation</h3>
+                            <p>{{ analysisResult.specialists }}</p>
+                            <a routerLink="/doctors" class="guidance-link">View doctors</a>
+                        </div>
+
+                        <div class="result-actions">
+                            <p>This is only a suggestion. Please consult a qualified healthcare professional.</p>
+                            <a routerLink="/book" class="guidance-link">Book a test</a>
+                            <a routerLink="/doctors" class="guidance-link secondary">Consult a doctor</a>
+                        </div>
+                    </section>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>

@@ -1,0 +1,54 @@
+<div class="appointment-confirmation-page">
+  <div class="container">
+    <div class="confirmation-card">
+      <div class="confirmation-header">
+        <span class="confirmation-check">
+          <i class="fas fa-check-circle"></i>
+        </span>
+        <h3 class="confirmation-title text-white">Appointment Confirmed</h3>
+        <p class="confirmation-subtitle">
+          Your appointment request has been placed successfully.
+        </p>
+      </div>
+
+      <div class="confirmation-body">
+        <div class="confi-modal-info-area border p-3">
+          <p class="confir-info-modal mb-1">
+            <label class="mb-0"><strong>Dear,</strong></label>
+            <span class="patient-name-conf-modal text-success">{{ appointmentObj.patientName || 'Patient' }}</span>
+          </p>
+
+          <label class="label-app-with mb-0"><strong>Appointment with: <span class="text-success">{{ appointmentObj.doctorName || 'Doctor' }}</span></strong></label>
+          <!-- <span class="sapn-doc-name-con width-54-conf-name">{{ appointmentObj.doctorName || 'Doctor' }}</span> -->
+
+          <div class="serial-title-confi">
+            <h6>Serial No</h6>
+            <p>{{ appointmentObj.slotSl }}</p>
+          </div>
+        </div>
+
+        <div class="confi-modal-info-area border border-top-0 p-3 bg-block-con-modal">
+          <span>
+            <i class="far fa-calendar-alt icon-date-time"></i>
+            {{ (appointmentObj.appointDate | date: 'dd-MMM-yyyy, EEE') || (appointmentObj.appointDate | date) }}
+          </span>
+          <span class="ml-3 sapn-time-con">
+            <i class="far fa-clock icon-date-time"></i>
+            {{ (appointmentObj.startTime | date: 'hh:mm a') || (appointmentObj.startTime | date: 'shortTime') }}
+          </span>
+          <span class="span-consultation" *ngIf="appointmentObj.err">{{ appointmentObj.err }}</span>
+        </div>
+      </div>
+
+      <div class="confirmation-footer">
+        <!-- <p class="confirmation-note">
+          <i class="fas fa-info-circle me-1"></i>
+          To confirm your consultation, please contact the hospital within 30 minutes.
+        </p> -->
+        <button type="button" class="btn btn-token-taken" (click)="tokenTaken()">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,2381 @@
+{
+    "data": {
+        "department": [
+            {
+                "id": 1,
+                "order": 1,
+                "img":"assets/images/tests.png",
+                "package_name": "Basic Checkup",
+                "department_name": "Hematology",
+                "isPopular": true,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Complete Blood Count (CBC)",
+                        "item_price": 400
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Hemoglobin (Hb%)",
+                        "item_price": 250
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Peripheral Blood Film/PBF",
+                        "item_price": 400
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Blood Circulating Total Eosinophil Count",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Reticulocyte Count (R/C)",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Platelet Count",
+                        "item_price": 300
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "BT.CT",
+                        "item_price": 400
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "CE Count",
+                        "item_price": 300
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "WBC Count",
+                        "item_price": 300
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "order": 2,
+                "img":"assets/images/tests-2.png",
+                "package_name": "Comprehensive Checkup",
+                "department_name": "THALASSEMIA",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Hb Electrophoresis",
+                        "item_price": 2000
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Neonatal Hb Electrophoresis",
+                        "item_price": 5000
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "order": 3,
+                "img":"assets/images/tests-3.png",
+                "package_name": "Cardiac Checkup",
+                "department_name": "DIABETES",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "HbA1c",
+                        "item_price": 1100
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "FBS (Fasting Blood Sugar)",
+                        "item_price": 200
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "RBS (Random Blood Sugar)",
+                        "item_price": 200
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "1 Hr 75 gm Glucose",
+                        "item_price": 250
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "2 Hr 75 gm Glucose",
+                        "item_price": 250
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "2 Hrs ABF",
+                        "item_price": 200
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "OGTT-2 Samples (FBS+2Hrs 75g Post Glucose Load)",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "OGTT-3 Samples (FBS+ 1 Hr+2Hrs 75g Post Glucose Load)",
+                        "item_price": 650
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "OGTT-4 Samples",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 10,
+                        "item_name": "PPBS (Post Prandial Blood Sugar)",
+                        "item_price": 250
+                    },
+                    {
+                        "id": 11,
+                        "item_name": "ACR Urine",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 12,
+                        "item_name": "Insulin",
+                        "item_price": 2000
+                    },
+                    {
+                        "id": 13,
+                        "item_name": "HOMA-IR",
+                        "item_price": 3500
+                    },
+                    {
+                        "id": 14,
+                        "item_name": "C-Peptide",
+                        "item_price": 4500
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "order": 4,
+                "img":"assets/images/tests-4.png",
+                "package_name": "Diabetic Checkup",
+                "department_name": "KIDNEY DISEASE",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Kidney Function Tests- KFT/RFT",
+                        "item_price": 1500
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Serum Creatinine",
+                        "item_price": 400
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Blood Urea Nitrogen (BUN)",
+                        "item_price": 450
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Serum Urea",
+                        "item_price": 450
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "eGFR",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "CCR-24 Hrs Urine",
+                        "item_price": 1100
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "Urinary Micro albumin",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "Micro Albumin Urine 24hrs",
+                        "item_price": 1200
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "order": 5,
+                "img":"assets/images/tests-1.png",
+                "package_name": "",
+                "department_name": "HEART DISEASE",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Lipid Profile",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Total Cholesterol",
+                        "item_price": 450
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Triglycerides (TG)",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "HDL-Cholesterol",
+                        "item_price": 450
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "LDL-Cholesterol",
+                        "item_price": 550
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Troponin I",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "High Sensitive Troponin I",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "Pro BNP",
+                        "item_price": 3000
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "BNP",
+                        "item_price": 4000
+                    },
+                    {
+                        "id": 10,
+                        "item_name": "CK-MB",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 11,
+                        "item_name": "CPK",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 12,
+                        "item_name": "LDH-Lactate Dehydrogenase",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 13,
+                        "item_name": "Pipoprotein (A)[LP(A)]",
+                        "item_price": 4000
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "order": 6,
+                "img":"assets/images/tests-3.png",
+                "package_name": "",
+                "department_name": "ANEMA PROFILE",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Irone Profile (Iron, TIBC, Ferritin, Transferrin)",
+                        "item_price": 3600
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Serum Iron",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Ceruloplasmin Serum",
+                        "item_price": 4500
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Total Iron Binding Capacity (TIBC)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Serum Ferritin",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Serum Folic Acid",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "Ceruloplasmin Serum",
+                        "item_price": 4500
+                    }
+                ]
+            },
+            {
+                "id": 7,
+                "order": 7,
+                "img":"assets/images/tests-2.png",
+                "package_name": "",
+                "department_name": "SERUM ELECTROLYTES",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Serum Electrolytes (Na+/CL-/K+)",
+                        "item_price": 1100
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Serum Sodium",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Serum Potassium",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Magnesium",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Lithium",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Serum Copper",
+                        "item_price": 1000
+                    }
+                ]
+            },
+            {
+                "id": 8,
+                "order": 8,
+                "img":"assets/images/tests-4.png",
+                "package_name": "",
+                "department_name": "LIVER DISEASE",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "SGPT (ALT)",
+                        "item_price": 450
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "SGOT (AST)",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Alkaline Phosphatase (ALP/ALKP)",
+                        "item_price": 450
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "GGT (Gamma Glutamyl Transferse/Gama-GT)",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Bilirubin- Total",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Bilirubin- Direct",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "Bilirubin- Indirect",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "Liver Function Test/LFT (TBIL, ALT, AST, ALP)",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "Total Protein",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 10,
+                        "item_name": "Serum Albumin",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 11,
+                        "item_name": "Serum Globulin",
+                        "item_price": 800
+                    },
+                    {
+                        "id": 12,
+                        "item_name": "Protein Profile (TP, ALB, GLB, AGR)",
+                        "item_price": 1300
+                    },
+                    {
+                        "id": 13,
+                        "item_name": "Serum Amylase",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 14,
+                        "item_name": "HBsAg (Hepatitis B Surface Antigen) HBsAg (ELISA)",
+                        "item_price": 800
+                    },
+                    {
+                        "id": 15,
+                        "item_name": "AHBs- Total/HBsAb/Anti-HBs",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 16,
+                        "item_name": "HBeAg (Hepatitis B Envolpe Antigen)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 17,
+                        "item_name": "Anti HBe- Total/Anti-Hbe/HbeAB",
+                        "item_price": 1250
+                    },
+                    {
+                        "id": 18,
+                        "item_name": "AHBclgM (Anti Hepatitis B core Antigen)/Anti HBclgm",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 19,
+                        "item_name": "AHBc Total (Anti Hepatitis B core Antigen)/Anti HBc Total",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 20,
+                        "item_name": "Anti HCV- Total (Anti Hepatitis C Virus)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 21,
+                        "item_name": "Anti HAV- IgM (Anti Hepatitis A Virus)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 22,
+                        "item_name": "Anti HEV- IgM (Anti Hepatitis E Virus)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 23,
+                        "item_name": "HBV DNA PCR/ Hepatitis B Virus Quantitative (PCR)",
+                        "item_price": 9000
+                    }
+                ]
+            },
+            {
+                "id": 9,
+                "order": 9,
+                "img":"assets/images/tests-1.png",
+                "package_name": "",
+                "department_name": "THYROID DISORDERS",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Total Triiodothyroine (Total T3)",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Total Thyroxine (Total T4)",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Thyroid Stimulating Hormone (TSH)",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Free Triiodothyronine (FT3)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Free Thyroxine (FT4)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "T3, T4, TSH",
+                        "item_price": 2700
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "Anti-Thyroglobulin Antibody (ATG)/Anti TG",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "Anti-Microsomal Antibody (AMA)/Anti TPO",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "Anti TSH Receptor Antibody (TRAB)",
+                        "item_price": 10000
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "order": 10,
+                "img":"assets/images/tests-2.png",
+                "package_name": "",
+                "department_name": "REPRODUCITIVE TESTS",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Beta HCG",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Luteinizing Hormone (LH)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Follicle Stimulating Hormone (FSH)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Prolactine (PRL)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Prolactine",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Estradiol/Oestrogen (E2)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "Progesterone (P40)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "Testosterone",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "Free Testosterone",
+                        "item_price": 1800
+                    },
+                    {
+                        "id": 10,
+                        "item_name": "Anti Mullerian Hormone (AMH)",
+                        "item_price": 3500
+                    },
+                    {
+                        "id": 11,
+                        "item_name": "17 OH Progesterone",
+                        "item_price": 2200
+                    },
+                    {
+                        "id": 12,
+                        "item_name": "Sex Hormone Binding Globulin (SHBG)",
+                        "item_price": 4000
+                    },
+                    {
+                        "id": 13,
+                        "item_name": "Semen Analysis",
+                        "item_price": 1000
+                    }
+                ]
+            },
+            {
+                "id": 11,
+                "order": 11,
+                "img":"assets/images/tests-3.png",
+                "package_name": "",
+                "department_name": "CANCER MARKERS",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "PSA (Prostate Specific Antigen)",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Free PSA",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Alpha Fetoprotein (AFP)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Carcinoembryonic Antigen (CEA)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Ca-125",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Ca-19.9",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "Ca-15.3",
+                        "item_price": 1200
+                    }
+                ]
+            },
+            {
+                "id": 12,
+                "order": 12,
+                "img":"assets/images/tests-2.png",
+                "package_name": "",
+                "department_name": "ENDROCRINE & METABOLIC DISORDER",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Cortisol Serum/ Basal Cortisol",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Human Growth Hormone (HGH)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "DHEA- Sulphate (DHEAS)/ Dhea-SO4",
+                        "item_price": 1400
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Adrenocorticotropic Hormone (ACTH)",
+                        "item_price": 1200
+                    }
+                ]
+            },
+            {
+                "id": 13,
+                "order": 13,
+                "img":"assets/images/tests-4.png",
+                "package_name": "",
+                "department_name": "INFECTION DiSEASE",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "HIV (ELISA)/HIV (1+2)",
+                        "item_price": 2000
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "TORCH Panel",
+                        "item_price": 8500
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "ToxoGondii-IgM/Toxo-IgM",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "ToxoGondii-IgG/Toxo-IgG",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Rubella-IgM",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Rubella-IgG",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "Cytomegalo Virus (CMV)-IgM",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "Cytomegalo Virus (CMV)-IgG",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "Herpes simplex Virus (HSV) 1+2-IgM",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 10,
+                        "item_name": "Herpes simplex Virus (HSV) 1+2-IgG",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 11,
+                        "item_name": "Anti-Chlamydia Andibody IGM",
+                        "item_price": 5000
+                    },
+                    {
+                        "id": 12,
+                        "item_name": "Anti-Chlamydia Andibody IGG",
+                        "item_price": 5000
+                    },
+                    {
+                        "id": 13,
+                        "item_name": "QUANTIFERON-TB GOLD Plus",
+                        "item_price": 9000
+                    }
+                ]
+            },
+            {
+                "id": 14,
+                "order": 14,
+                "img":"assets/images/tests-1.png",
+                "package_name": "",
+                "department_name": "ARTHRITIS DISEASE",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "ASO titre (Anti Streptolysin- O)",
+                        "item_price": 800
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Rheumatoid Factor (RF)/(RA)",
+                        "item_price": 800
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Serum Calcium",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Serum Phosphorous/Inorganic PO4",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Uric Acid",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Anti CyclicCirtrullinated Peptide Antibody (ACCP)",
+                        "item_price": 1800
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "HLA-B27",
+                        "item_price": 4000
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "Rose Waaler (Quantitative)",
+                        "item_price": 600
+                    }
+                ]
+            },
+            {
+                "id": 15,
+                "order": 15,
+                "img":"assets/images/tests-2.png",
+                "package_name": "",
+                "department_name": "AUTO-IMMUNE DYSFUNCTIONS",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Anti Nuclear Antibodies (ANA)/ANF",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Anti-dsDNA",
+                        "item_price": 1500
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Complement 3 (C3)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Complement 4 (C4)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Anti PhospholipidAb",
+                        "item_price": 1850
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Anti Cardiolipin",
+                        "item_price": 3500
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "Immunoglobulin A (Serum IgA)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "Immunoglobulin G (Serum IgG)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "Immunoglobulin G (Serum IgM)",
+                        "item_price": 1200
+                    }
+                ]
+            },
+            {
+                "id": 15,
+                "order": 15,
+                "img":"assets/images/tests-3.png",
+                "package_name": "",
+                "department_name": "URINE/STOOL SAMPLE",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Urine RME",
+                        "item_price": 250
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Urine for R/S",
+                        "item_price": 250
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Urine Ketone bodies (Acetone)",
+                        "item_price": 300
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Urobilinogen Urine",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Urine for PH",
+                        "item_price": 250
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Urine Albumin",
+                        "item_price": 250
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "Urinary Total Protein",
+                        "item_price": 800
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "CUS",
+                        "item_price": 50
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "Spot Urine Protein",
+                        "item_price": 800
+                    },
+                    {
+                        "id": 10,
+                        "item_name": "24 hrs Urine T.Protein (UTP)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 11,
+                        "item_name": "24 Hour Urine for Calcium",
+                        "item_price": 1100
+                    },
+                    {
+                        "id": 12,
+                        "item_name": "Urine Protein Creatinine Ratio (PCR)-Spot Urine",
+                        "item_price": 1100
+                    },
+                    {
+                        "id": 13,
+                        "item_name": "Stool OBT (Fecal Occult Blood)",
+                        "item_price": 300
+                    },
+                    {
+                        "id": 14,
+                        "item_name": "Stool for H.Pylori Antigen",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 15,
+                        "item_name": "Stool R/M/E",
+                        "item_price": 300
+                    },
+                    {
+                        "id": 16,
+                        "item_name": "Stool R/S",
+                        "item_price": 250
+                    }
+                ]
+            },
+            {
+                "id": 17,
+                "order": 17,
+                "img":"assets/images/tests-4.png",
+                "package_name": "",
+                "department_name": "MICROBIOLOGY",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Urine for -C/S",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Blood for-C/S (FAN Method)",
+                        "item_price": 1600
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Stool for -C/S",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Sputum for- C/S",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Ascitic Fluid for C/S",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "High Vaginal Swab (HVS) for C/S",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "High Vaginal Swab (HVS) for Gram Stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "High Vaginal Swab (HVS) for Fungus Culture",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "Nail Clipping for C/S",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 10,
+                        "item_name": "Pleural Fluid for C/S",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 11,
+                        "item_name": "Prostatic Smear (P/S) for C/S",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 12,
+                        "item_name": "PUS for C/S",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 13,
+                        "item_name": "Conjunctival Swab for C/S",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 14,
+                        "item_name": "Skin Scraping for Fungs Culture (Skin C/S)",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 15,
+                        "item_name": "Synovial Fluid for C/S",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 16,
+                        "item_name": "Throat Swab for C/S",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 17,
+                        "item_name": "Umbilical Swab for C/S",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 18,
+                        "item_name": "Ear Swab for C/S",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 19,
+                        "item_name": "Wound Swab Ear Swab for C/S",
+                        "item_price": 900
+                    },
+                    {
+                        "id": 20,
+                        "item_name": "Ascitic Fluid for Gram Stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 21,
+                        "item_name": "Sputum for Gram Stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 22,
+                        "item_name": "Sputum for AFB Stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 23,
+                        "item_name": "Sputum for RE",
+                        "item_price": 800
+                    },
+                    {
+                        "id": 24,
+                        "item_name": "Sputum for Eosinophil Count",
+                        "item_price": 500
+                    },
+                    {
+                        "id": 25,
+                        "item_name": "Rt Conjunctival Swab for Gram Stain",
+                        "item_price": 550
+                    },
+                    {
+                        "id": 26,
+                        "item_name": "Synovial Fluid for Gram Stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 27,
+                        "item_name": "Throat Swab for Gram Stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 28,
+                        "item_name": "Throat Swab For R/E",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 29,
+                        "item_name": "Urethral Discharge for Gram Stain",
+                        "item_price": 550
+                    },
+                    {
+                        "id": 30,
+                        "item_name": "Ascitic Fluid for AFB Stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 31,
+                        "item_name": "Pleural Fluid for AFB Stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 32,
+                        "item_name": "PUS for Gram stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 33,
+                        "item_name": "PUS for RE",
+                        "item_price": 550
+                    },
+                    {
+                        "id": 34,
+                        "item_name": "PUS for AFB Stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 35,
+                        "item_name": "Fluid for Gram Stain",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 36,
+                        "item_name": "Skin Scraping for Fungus(ME)",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 37,
+                        "item_name": "Nail Clipping for Fungus (ME)",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 38,
+                        "item_name": "Blood For C/S",
+                        "item_price": 1200
+                    }
+                ]
+            },
+            {
+                "id": 18,
+                "order": 18,
+                "img":"assets/images/tests-2.png",
+                "package_name": "",
+                "department_name": "VITAMINS",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Vitamin A",
+                        "item_price": 10000
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Serum Vitamin B-12",
+                        "item_price": 2500
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "24-OH Vitamin D (Total)",
+                        "item_price": 3500
+                    }
+                ]
+            },
+            {
+                "id": 19,
+                "order": 19,
+                "img":"assets/images/tests-1.png",
+                "package_name": "",
+                "department_name": "OTHERS",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Widal Test",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Febrile Antigen/Triple Antigen",
+                        "item_price": 1100
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Weil-Felix Test",
+                        "item_price": 800
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Dengue NSI Antigen",
+                        "item_price": 300
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Dengue Antibody (IgG&IgM)",
+                        "item_price": 300
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Malaria Parasite/MP",
+                        "item_price": 400
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "ICT for Malarial pv/pf",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "ICT for Filaria",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "ICT for Salmonella/TyphoidBNP",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 10,
+                        "item_name": "ICT for Kala-azar/LeishmaniaAb",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 11,
+                        "item_name": "VDRL (Q&Q)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 12,
+                        "item_name": "VDRL (Qualitative)",
+                        "item_price": 800
+                    },
+                    {
+                        "id": 13,
+                        "item_name": "VDRL",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 14,
+                        "item_name": "TPHA (Q&Q)",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 15,
+                        "item_name": "TPHA (Qualitative)/(ICT)",
+                        "item_price": 800
+                    },
+                    {
+                        "id": 16,
+                        "item_name": "BNICT for SyphilisP",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 17,
+                        "item_name": "H.PylorilgG (Qualitative)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 18,
+                        "item_name": "H. Pylori Antibody (Qualitative)",
+                        "item_price": 1300
+                    },
+                    {
+                        "id": 19,
+                        "item_name": "C-Reactive Protein (CRP)",
+                        "item_price": 600
+                    },
+                    {
+                        "id": 20,
+                        "item_name": "Blood Group & RH Factor",
+                        "item_price": 200
+                    },
+                    {
+                        "id": 21,
+                        "item_name": "RH Antibody Titre (Qualitative)/Anti D Titre",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 22,
+                        "item_name": "Urine Electrolytes (Spot/24hrs Urine)",
+                        "item_price": 1100
+                    },
+                    {
+                        "id": 23,
+                        "item_name": "Urine for Pregnancy Test",
+                        "item_price": 300
+                    },
+                    {
+                        "id": 24,
+                        "item_name": "TB IgM+IgG (ICT)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 25,
+                        "item_name": "Beta 2 Microglobulin",
+                        "item_price": 1800
+                    },
+                    {
+                        "id": 26,
+                        "item_name": "Urinary Osmolality",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 27,
+                        "item_name": "Plasma Osmolality",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 28,
+                        "item_name": "Fluid Sugar",
+                        "item_price": 1500
+                    },
+                    {
+                        "id": 29,
+                        "item_name": "Protein Electrophoresis",
+                        "item_price": 2200
+                    },
+                    {
+                        "id": 30,
+                        "item_name": "Procalcitonin",
+                        "item_price": 2000
+                    }
+                ]
+            },
+            {
+                "id": 20,
+                "order": 20,
+                "img":"assets/images/tests-4.png",
+                "package_name": "",
+                "department_name": "COAGULATION",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Prothrombin Time (PT)",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "APTT",
+                        "item_price": 1000
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "D-Dimer",
+                        "item_price": 1500
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "FDP-Fibrin Degradation Product (Quantitative)",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Plasma Febrinogen",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Coombs Test- Direct/Indirect",
+                        "item_price": 1000
+                    }
+                   
+                ]
+            },
+            {
+                "id": 21,
+                "order": 21,
+                "img":"assets/images/tests-3.png",
+                "package_name": "",
+                "department_name": "DRUG MONITORING",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Urine for Amphitamine",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Urine for Canabinoids",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Urine for Opiates",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Urine for Benzodiazepine",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "Urine for Cocaine",
+                        "item_price": 1200
+                    }
+                ]
+            },
+            {
+                "id": 22,
+                "order": 22,
+                "img":"",
+                "package_name": "",
+                "department_name": "PCR",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "HCV-RNA",
+                        "item_price": 15000
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "HBV-DNA",
+                        "item_price": 9000
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "HCV-RNA",
+                        "item_price": 12000
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "HPV-DNA",
+                        "item_price": 9000
+                    }
+                ]
+            },
+            {
+                "id": 23,
+                "order": 23,
+                "img":"",
+                "package_name": "",
+                "department_name": "HISTOPATHOLOGY",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Histopathology Small Sample (Below 50gm) ",
+                        "item_price": 1500
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Histopathology Medium Sample (51 gm-100gm)",
+                        "item_price": 2000
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "Histopathology Large Sample (101gm-200gm)",
+                        "item_price": 2500
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "Histopathology Extra Large Sample (>200gm)",
+                        "item_price": 3000
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "PAP's Smear",
+                        "item_price": 1300
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "Cytology Fluid",
+                        "item_price": 1500
+                    }
+                ]
+            },
+            {
+                "id": 24,
+                "order": 24,
+                "img":"",
+                "package_name": "",
+                "department_name": "ALLERGY",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Total IgE",
+                        "item_price": 1200
+                    }
+                ]
+            },
+            {
+                "id": 25,
+                "order": 25,
+                "img":"",
+                "package_name": "",
+                "department_name": "RADIOLOGY AND IMEGING (ECG)",
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "ECG",
+                        "item_price": 400
+                    }
+                ]
+            },
+            {
+                "id": 26,
+                "order": 26,
+                "img":"",
+                "package_name": "",
+                "department_name": "RADIOLOGY AND IMEGING (ECHO)",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Echo",
+                        "item_price": 1500
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "Echo Color Doppler",
+                        "item_price": 2500
+                    }
+                ]
+            },
+            {
+                "id": 27,
+                "order": 27,
+                "img":"",
+                "package_name": "",
+                "department_name": "RADIOLOGY AND IMEGING (ENDOSCOPY)",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "Endoscopy Of Upper GIT(Video)",
+                        "item_price": 2000
+                    }
+                ]
+            },
+            {
+				"id": 28,
+                "order": 28,
+                "img":"",
+                "package_name": "",
+                "department_name": "RADIOLOGY AND IMEGING (ETT)",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "ETT",
+                        "item_price": 2800
+                    },  {
+                        "id": 2,
+                        "item_name": "Holter Monitoring 24hr",
+                        "item_price": 3500
+                    }
+                    
+                ]
+            },
+            {
+                "id": 29,
+                "order": 29,
+                "img":"",
+                "package_name": "",
+                "department_name": "RADIOLOGY AND IMEGING (USG)",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "USG-KUB",
+                        "item_price": 1600
+                    },
+                    {
+                        "id": 1,
+                        "item_name": "USG-Whole Abdomen 2D",
+                        "item_price": 1600
+                    },
+                    {
+                        "id": 1,
+                        "item_name": "USG Both Breast",
+                        "item_price": 2100
+                    },
+                    {
+                        "id": 2,
+                        "item_name": "USG Lower Abdomen 4D",
+                        "item_price": 1900
+                    },
+                    {
+                        "id": 3,
+                        "item_name": "USG of Color Doppler Study of Pregnancy",
+                        "item_price": 3100
+                    },
+                    {
+                        "id": 4,
+                        "item_name": "USG of Color Doppler Study of Pregnancy with Bio-Physical Properties",
+                        "item_price": 5000
+                    },
+                    {
+                        "id": 5,
+                        "item_name": "USG of LT Breast",
+                        "item_price": 1600
+                    },
+                    {
+                        "id": 6,
+                        "item_name": "USG of RT Breast",
+                        "item_price": 1600
+                    },
+                    {
+                        "id": 7,
+                        "item_name": "USG of Lower Abdomen 2D",
+                        "item_price": 1200
+                    },
+                    {
+                        "id": 8,
+                        "item_name": "USG of Pregnancy Profile 4D",
+                        "item_price": 1900
+                    },
+                    {
+                        "id": 9,
+                        "item_name": "USG of SCROTUM/TESTES 2D",
+                        "item_price": 2700
+                    },
+                    {
+                        "id": 10,
+                        "item_name": "USG Of Whole Abdomen 4D",
+                        "item_price": 1900
+                    },
+                    {
+                        "id": 11,
+                        "item_name": "USG of HBS",
+                        "item_price": 1500
+                    },
+                    {
+                        "id": 12,
+                        "item_name": "USG of Pregnancy Bio-Physical Profile",
+                        "item_price": 3000
+                    },
+                    {
+                        "id": 13,
+                        "item_name": "USG of Upper Abdomen 2D",
+                        "item_price": 1400
+                    },
+                    {
+                        "id": 14,
+                        "item_name": "USG of Upper Abdomen 4D",
+                        "item_price": 1700
+                    },
+                    {
+                        "id": 15,
+                        "item_name": "Usg Thyroid",
+                        "item_price": 2000
+                    },
+                    {
+                        "id": 16,
+                        "item_name": "USG of KUB+MCC+PVR",
+                        "item_price": 1600
+                    },
+                    {
+                        "id": 17,
+                        "item_name": "USG KUB+PVR",
+                        "item_price": 1600
+                    },
+                    {
+                        "id": 18,
+                        "item_name": "USG of Lower Abdomen with Color Doppler Study",
+                        "item_price": 2100
+                    },
+                    {
+                        "id": 19,
+                        "item_name": "USG of Neck",
+                        "item_price": 2600
+                    },
+                    {
+                        "id": 20,
+                        "item_name": "USG OF P/P Anomaly",
+                        "item_price": 3500
+                    },
+                    {
+                        "id": 21,
+                        "item_name": "USG OF Pelvic organ and KUB",
+                        "item_price": 1600
+                    },
+                    {
+                        "id": 22,
+                        "item_name": "USG of Pregnancy Profile",
+                        "item_price": 1400
+                    },
+                    {
+                        "id": 23,
+                        "item_name": "USG of Pregnancy Profile Measurement of NT",
+                        "item_price": 1500
+                    },
+                    {
+                        "id": 24,
+                        "item_name": "USG of TVS",
+                        "item_price": 1900
+                    },
+                    {
+                        "id": 25,
+                        "item_name": "USG of TVS Foliculometry",
+                        "item_price": 2100
+                    }
+                ]
+            },
+            {
+                "id": 30,
+                "order": 30,
+                "img":"",
+                "package_name": "",
+                "department_name": "RADIOLOGY AND IMEGING (X-RAY REPORTING)",
+                "isPopular": false,
+                "isActive": true,
+                "items": [
+                    {
+                        "id": 1,
+                        "item_name": "PNS OM VIEW",
+                        "item_price": 650
+                    },  {
+                        "id":2 ,
+                        "item_name": "Ba Enema-Plain",
+                        "item_price": 2650
+                    },  {
+                        "id": 3,
+                        "item_name": "Ba Follow Throw",
+                        "item_price": 3150
+                    },  {
+                        "id": 4,
+                        "item_name": "Ba meal Stomach & Duodenum",
+                        "item_price": 2650
+                    },  {
+                        "id": 5,
+                        "item_name": "Ba Meal Stomach Duodenum With U GIT",
+                        "item_price": 2650
+                    },  {
+                        "id": 6,
+                        "item_name": "Ba Swallow of Esophagus",
+                        "item_price": 2150
+                    },  {
+                        "id": 7,
+                        "item_name": "Both Feet AP",
+                        "item_price": 750
+                    },  {
+                        "id": 8,
+                        "item_name": "Both Knee Joint AP View",
+                        "item_price": 1150
+                    },  {
+                        "id": 9,
+                        "item_name": "C/S Spine Lateral View",
+                        "item_price": 4250
+                    },  {
+                        "id": 10,
+                        "item_name": "Chest 100% Film",
+                        "item_price": 700
+                    },  {
+                        "id": 11,
+                        "item_name": "Chest A/P View",
+                        "item_price": 600
+                    },  {
+                        "id": 12,
+                        "item_name": "Chest Apical View",
+                        "item_price": 600
+                    },  {
+                        "id": 13,
+                        "item_name": "Clavicle AP View",
+                        "item_price": 650
+                    },  {
+                        "id": 14,
+                        "item_name": "Double Contrast Exam of Colon (X-Ray)",
+                        "item_price": 2650
+                    },  {
+                        "id": 15,
+                        "item_name": "Fistulogram X-Ray",
+                        "item_price": 2150
+                    },  {
+                        "id": 16,
+                        "item_name": "Hip Joint AP View",
+                        "item_price": 650
+                    },  {
+                        "id": 17,
+                        "item_name": "IVU Medicine For X-Ray",
+                        "item_price": 1350
+                    },  {
+                        "id": 18,
+                        "item_name": "IVU With Mcu With Medicine",
+                        "item_price": 3750
+                    },  {
+                        "id": 19,
+                        "item_name": "Left A.C Joint",
+                        "item_price": 850
+                    },  {
+                        "id": 20,
+                        "item_name": "Left Clavicle AP",
+                        "item_price": 650
+                    },  {
+                        "id": 21,
+                        "item_name": "Left Clavicle B/V",
+                        "item_price": 850
+                    },  {
+                        "id": 22,
+                        "item_name": "Left Humerus B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 23,
+                        "item_name": "Left Index Finger",
+                        "item_price": 650
+                    },  {
+                        "id": 24,
+                        "item_name": "Left S.C Joints",
+                        "item_price": 850
+                    },  {
+                        "id": 25,
+                        "item_name": "Left Scapula AP",
+                        "item_price": 650
+                    },  {
+                        "id": 26,
+                        "item_name": "Left Scapula B/V",
+                        "item_price": 850
+                    },  {
+                        "id": 27,
+                        "item_name": "Left Small Finger",
+                        "item_price": 650
+                    },  {
+                        "id": 28,
+                        "item_name": "Lt. Ankle Mortise View",
+                        "item_price": 650
+                    },  {
+                        "id": 29,
+                        "item_name": "Lt. Ankle B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 30,
+                        "item_name": "Lt. Heel B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 31,
+                        "item_name": "Mcu With RGU with Medicine",
+                        "item_price": 3750
+                    },  {
+                        "id": 32,
+                        "item_name": "Neck Lateral View",
+                        "item_price": 650
+                    },  {
+                        "id": 33,
+                        "item_name": "OPG",
+                        "item_price": 500
+                    },  {
+                        "id": 34,
+                        "item_name": "Right A.C joints",
+                        "item_price": 850
+                    },  {
+                        "id": 35,
+                        "item_name": "Right Clavicle AP",
+                        "item_price": 650
+                    },  {
+                        "id": 36,
+                        "item_name": "Right Clavicle B/V",
+                        "item_price": 850
+                    },  {
+                        "id": 37,
+                        "item_name": "Right Humerus B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 38,
+                        "item_name": "Right S.C joints",
+                        "item_price": 850
+                    },  {
+                        "id": 39,
+                        "item_name": "Right Scapula AP",
+                        "item_price": 650
+                    },  {
+                        "id": 40,
+                        "item_name": "Right Scapula B/V",
+                        "item_price": 850
+                    },  {
+                        "id": 41,
+                        "item_name": "Right Small Finger",
+                        "item_price": 650
+                    },  {
+                        "id": 42,
+                        "item_name": "Right Index Finger",
+                        "item_price": 650
+                    },  {
+                        "id": 43,
+                        "item_name": "Rt.Ankle Joint B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 44,
+                        "item_name": "Rt Ankle Mortise View",
+                        "item_price": 650
+                    },  {
+                        "id": 45,
+                        "item_name": "Rt.Heel B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 46,
+                        "item_name": "SI Joint AP View",
+                        "item_price": 650
+                    },  {
+                        "id": 47,
+                        "item_name": "SI Joint Ferguson View",
+                        "item_price": 750
+                    },  {
+                        "id": 48,
+                        "item_name": "Skull B/V",
+                        "item_price": 1150
+                    },  {
+                        "id": 49,
+                        "item_name": "Skull A/P",
+                        "item_price": 650
+                    },  {
+                        "id": 50,
+                        "item_name": "Skull Lat.",
+                        "item_price": 650
+                    },  {
+                        "id": 51,
+                        "item_name": "X-RAY Rt.hell B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 52,
+                        "item_name": "X-RAY DORSAL SPINE B/V",
+                        "item_price": 950
+                    },  {
+                        "id": 53,
+                        "item_name": "X-RAY LT Shoulder AP",
+                        "item_price": 650
+                    },  {
+                        "id": 54,
+                        "item_name": "X-RAY Lt.Heel B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 55,
+                        "item_name": "X-RAY Mastoid Towns View",
+                        "item_price": 650
+                    },  {
+                        "id": 56,
+                        "item_name": "X-RAY Nasopharynxlat View",
+                        "item_price": 650
+                    },  {
+                        "id": 57,
+                        "item_name": "X-RAY RT Shoulder AP",
+                        "item_price": 650
+                    },  {
+                        "id": 58,
+                        "item_name": "X-RAY RT Shoulder B/V",
+                        "item_price": 850
+                    },  {
+                        "id": 59,
+                        "item_name": "X-RAY Whole Spine AP LAT View",
+                        "item_price": 2150
+                    },  {
+                        "id": 60,
+                        "item_name": "X-RAY Abdomen -Erect Posture",
+                        "item_price": 850
+                    },  {
+                        "id": 61,
+                        "item_name": "X-RAY Both Ankle Joints B/V",
+                        "item_price": 1150
+                    },  {
+                        "id": 62,
+                        "item_name": "X-RAY Both CalcaneumLat View",
+                        "item_price": 650
+                    },  {
+                        "id": 63,
+                        "item_name": "X-RAY Both Elbow Joints B/V",
+                        "item_price": 1150
+                    },  {
+                        "id": 64,
+                        "item_name": "X-RAY Both Foot B/V",
+                        "item_price": 1150
+                    },  {
+                        "id": 65,
+                        "item_name": "X-RAY Both Hip Joints B/V",
+                        "item_price": 1150
+                    },  {
+                        "id": 66,
+                        "item_name": "X-RAY Both knee joints AP , LAT & Skyline view",
+                        "item_price": 1950
+                    },  {
+                        "id": 67,
+                        "item_name": "X-RAY Both knee joints B/V",
+                        "item_price": 1350
+                    },  {
+                        "id": 68,
+                        "item_name": "X-RAY Both KneeSky Line View",
+                        "item_price": 1150
+                    },  {
+                        "id": 69,
+                        "item_name": "X-RAY Both Leg B/V",
+                        "item_price": 1350
+                    },  {
+                        "id": 70,
+                        "item_name": "X-RAY Both Mandible B/V",
+                        "item_price": 1150
+                    },  {
+                        "id": 71,
+                        "item_name": "X-RAY Both Shoulder Joints B/V",
+                        "item_price": 1550
+                    },  {
+                        "id": 72,
+                        "item_name": "X-RAY Both TM Joints B/V",
+                        "item_price": 1150
+                    },  {
+                        "id": 73,
+                        "item_name": "X-RAY Both Thigh AP View",
+                        "item_price": 850
+                    },  {
+                        "id": 74,
+                        "item_name": "X-RAY Both Wrist Joints B/V",
+                        "item_price": 1150
+                    },  {
+                        "id": 75,
+                        "item_name": "X-RAY Both C Spine B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 76,
+                        "item_name": "X-RAY Both C/S Spine Flex & Extend Lateral View Standing",
+                        "item_price": 1750
+                    },  {
+                        "id": 77,
+                        "item_name": "X-RAY CHEST P/A VIEW",
+                        "item_price": 600
+                    },  {
+                        "id": 78,
+                        "item_name": "X-RAY Cervical Spine Ap/LAT",
+                        "item_price": 850
+                    },  {
+                        "id": 79,
+                        "item_name": "X-RAY cerivical Spine B/V",
+                        "item_price": 850
+                    },  {
+                        "id": 80,
+                        "item_name": "X-RAY Cervical Spine Both Oblique View",
+                        "item_price": 850
+                    },  {
+                        "id": 81,
+                        "item_name": "X-RAY Chest Lateral View",
+                        "item_price": 600
+                    },  {
+                        "id": 82,
+                        "item_name": "X-RAY Coccyx Joints Ap & Lat View",
+                        "item_price": 650
+                    },  {
+                        "id": 83,
+                        "item_name": "X-RAY Dorsal Spine AP/Lat & Rt /Lt Oblique View",
+                        "item_price": 1750
+                    },  {
+                        "id": 84,
+                        "item_name": "X-RAY Dorso -lumber Spine B/V",
+                        "item_price": 950
+                    },  {
+                        "id": 85,
+                        "item_name": "X-RAY IVU",
+                        "item_price": 2650
+                    },  {
+                        "id": 86,
+                        "item_name": "X-RAY IVU with Medicine ",
+                        "item_price": 3650
+                    },  {
+                        "id": 87,
+                        "item_name": "X-RAY KUB",
+                        "item_price": 850
+                    },  {
+                        "id": 88,
+                        "item_name": "X-RAY KUB B/V",
+                        "item_price": 1350
+                    },  {
+                        "id": 89,
+                        "item_name": "X-RAY L Spine B/V ",
+                        "item_price": 900
+                    },  {
+                        "id": 90,
+                        "item_name": "X-RAY L/S Spine AP/Lat Flex & Extend Lateral View (Standing)",
+                        "item_price": 1750
+                    },  {
+                        "id": 91,
+                        "item_name": "X-RAY LT Knee B.V and Skyline view",
+                        "item_price": 1050
+                    },  {
+                        "id": 92,
+                        "item_name": "X-RAY LT Knee Joint View",
+                        "item_price": 750
+                    },  {
+                        "id": 93,
+                        "item_name": "X-RAY LT Shoulder B/V",
+                        "item_price": 850
+                    },  {
+                        "id": 94,
+                        "item_name": "X-RAY Lt Calcaneum B/V ",
+                        "item_price": 650
+                    },  {
+                        "id": 95,
+                        "item_name": "X-RAY Left Elbow Joints B/V ",
+                        "item_price": 650
+                    },  {
+                        "id": 96,
+                        "item_name": "X-RAY Left Foot B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 97,
+                        "item_name": "X-RAY Hip Joints B/V ",
+                        "item_price": 650
+                    },  {
+                        "id": 98,
+                        "item_name": "X-RAY Left Knee Skyline View",
+                        "item_price": 650
+                    },  {
+                        "id": 99,
+                        "item_name": "X-RAY Left Leg B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 100,
+                        "item_name": "X-RAY Left Mandible B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 101,
+                        "item_name": "X-RAY Left TM Joints B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 102,
+                        "item_name": "X-RAY Left Thigh B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 103,
+                        "item_name": "X-RAY LT Hand B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 104,
+                        "item_name": "X-RAY LT Wrist B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 105,
+                        "item_name": "X-RAY Lumber Spine AP / Lat & RT /LT Oblique",
+                        "item_price": 1750
+                    },  {
+                        "id": 106,
+                        "item_name": "X-RAY Lumbo- Dorsal Spine B/V",
+                        "item_price": 950
+                    },  {
+                        "id": 107,
+                        "item_name": "X-RAY MCU with RGU without Medicine ",
+                        "item_price": 2550
+                    },  {
+                        "id": 108,
+                        "item_name": "X-RAY Mastoid Strenvers View ",
+                        "item_price": 650
+                    },  {
+                        "id": 109,
+                        "item_name": "X-RAY OF Finger",
+                        "item_price": 750
+                    },  {
+                        "id": 110,
+                        "item_name": "X-RAY of Left Forearm B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 111,
+                        "item_name": "X-RAY of Neck B/V",
+                        "item_price": 850
+                    },  {
+                        "id": 112,
+                        "item_name": "X-RAY Right Forearm B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 113,
+                        "item_name": "X-RAY PNS B/V",
+                        "item_price": 1050
+                    },  {
+                        "id": 114,
+                        "item_name": "X-RAY Pelvis AP Frogleg View",
+                        "item_price": 1150
+                    },  {
+                        "id": 115,
+                        "item_name": "X-RAY Pelvis AP View",
+                        "item_price": 650
+                    },  {
+                        "id": 116,
+                        "item_name": "X-RAY Pelvis B/V ",
+                        "item_price": 1150
+                    },  {
+                        "id": 117,
+                        "item_name": "X-RAY Pelvis Including Both Hip AP View",
+                        "item_price": 650
+                    },  {
+                        "id": 118,
+                        "item_name": "X-RAY RT Knee B/V and Skyline View",
+                        "item_price": 1050
+                    },  {
+                        "id": 119,
+                        "item_name": "X-RAY RT Knee Joint B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 120,
+                        "item_name": "X-RAY Right Calcaneum B/V ",
+                        "item_price": 650
+                    },  {
+                        "id": 121,
+                        "item_name": "X-RAY Right Calcaneum Lat View",
+                        "item_price": 650
+                    },  {
+                        "id": 122,
+                        "item_name": "X-RAY Elbow Joints B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 123,
+                        "item_name": "X-RAY Foot B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 124,
+                        "item_name": "X-RAY Hip Joints B/V ",
+                        "item_price": 650
+                    },  {
+                        "id": 125,
+                        "item_name": "X-RAY Right knee Skyline View ",
+                        "item_price": 650
+                    },  {
+                        "id": 126,
+                        "item_name": "X-RAY RT Leg B/V ",
+                        "item_price": 750
+                    },  {
+                        "id": 127,
+                        "item_name": "X-RAY Right Mandible B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 128,
+                        "item_name": "X-RAY Right TM Joints B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 129,
+                        "item_name": "X-RAY Right Thigh B/V ",
+                        "item_price": 750
+                    },  {
+                        "id": 130,
+                        "item_name": "X-RAY RT. Arm B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 131,
+                        "item_name": "X-RAY RT Hand B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 132,
+                        "item_name": "X-RAY RT Wrist B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 133,
+                        "item_name": "X-RAY SI Joint Oblique View",
+                        "item_price": 650
+                    },  {
+                        "id": 134,
+                        "item_name": "X-RAY Sacrum B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 135,
+                        "item_name": "X-RAY Soft Tissue Nasopharynx L/V",
+                        "item_price": 650
+                    },  {
+                        "id": 136,
+                        "item_name": "X-RAY Soft Tissue Neck Lat. View",
+                        "item_price": 650
+                    },  {
+                        "id": 137,
+                        "item_name": "X-RAY Of Femur B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 138,
+                        "item_name": "X-RAY  Of Left Thumb B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 139,
+                        "item_name": "X-RAY of Right Femur B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 140,
+                        "item_name": "X-RAY Of Right Thumb B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 141,
+                        "item_name": "X-RAY upper Limb Left B/V (Child)",
+                        "item_price": 750
+                    },  {
+                        "id": 142,
+                        "item_name": "X-RAY Upper limb Right B/V (Child)",
+                        "item_price": 750
+                    },  {
+                        "id": 143,
+                        "item_name": "X-RAY L/S Spine B/V",
+                        "item_price": 900
+                    },  {
+                        "id": 144,
+                        "item_name": "X-RAY LT. Arm B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 145,
+                        "item_name": "X-RAY Of Left Great Toe B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 146,
+                        "item_name": "X-RAY Of Left Tibia Fibula B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 147,
+                        "item_name": "X-RAY Of Great toe B/V",
+                        "item_price": 650
+                    },  {
+                        "id": 148,
+                        "item_name": "X-RAY Of Right Tibia Fibula B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 149,
+                        "item_name": "X-RAY Upper Limb Left B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 150,
+                        "item_name": "X-RAY Upper limb Right B/V",
+                        "item_price": 750
+                    },  {
+                        "id": 151,
+                        "item_name": "X-RAY Of Orbit AP",
+                        "item_price": 650
+                    },  {
+                        "id": 152,
+                        "item_name": "X-RAY Of Orbit (Both View)",
+                        "item_price": 1150
+                    }
+                    
+                ]
+
+            }
+        ]
+    }
+}

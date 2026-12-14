@@ -1,0 +1,831 @@
+[
+    {
+        "id": 1,
+        "route": "fibro-scan",
+        "name": "Fibro Scan",
+        "short_desc": "Fibro liver scan is not accurate for patients who are obese or those who have excessive abdominal fluid. Examination with FibroScan also called transient elastography, is a non-invasive way to measure the stiffness of your liver.",
+        "deptNo": 1,
+        "img": "assets/images/FibroScan.jpg",
+        "icon": "assets/images/scans/icona.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "Fibro liver scan is not accurate for patients who are obese or those who have excessive abdominal fluid. Examination with FibroScan also called transient elastography, is a non-invasive way to measure the stiffness of your liver. FibroScan works by emitting a small pulse of energy, which may feel as a slight vibration on your skin. The FibroScan liver test results are also provided instantaneously after completing the process. This stiffness measure can be an important part of understanding your overall liver health. Your appointment doesn’t last more than half an hour. It is the most widely used non-invasive technique to stage liver fibrosis."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 2,
+                "order": 2,
+                "title": "FibroScan® liver test is useful for diagnosis of the following liver conditions:",
+                "img":"assets/images/FibroScan.jpg",
+                "content": [],
+                "list": [
+                    {
+                        "listItem": "Autoimmune Hepatitis"
+                    },
+                    {
+                        "listItem": "Primary Biliary Cirrhosis"
+                    },
+                    {
+                        "listItem": "Liver Cirrhosis"
+                    },
+                    {
+                        "listItem": "Hepatitis B"
+                    },
+                    {
+                        "listItem": "Hepatitis C"
+                    },
+                    {
+                        "listItem": "Wilson’s disease"
+                    },
+                    {
+                        "listItem": "NASH (non-alcoholic steatohepatitis)"
+                    },
+                    {
+                        "listItem": "Hemochromatosis"
+                    },
+                    {
+                        "listItem": "Alcoholic liver disease"
+                    },
+                    {
+                        "listItem": "Portal Hypertension assessment and its relation to liver transplantation success"
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 3,
+                "order": 3,
+                "title": "Who should go for it?",
+                "img":"",
+                "content": [],
+                "list": [
+                    {
+                        "listItem": "Overweight individuals"
+                    },
+                    {
+                        "listItem": "Patients with Hepatitis B/C"
+                    },
+                    {
+                        "listItem": "Patients with Fatty Liver"
+                    },
+                    {
+                        "listItem": "Patients with Diabetes"
+                    },
+                    {
+                        "listItem": "Patients with High Cholesterol"
+                    },
+                    {
+                        "listItem": "Smokers"
+                    },
+                    {
+                        "listItem": "Heavy alcohol drinker"
+                    },
+                    {
+                        "listItem": "Has family history of Hepatitis"
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 4,
+                "order": 4,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "At LABSCIENCE, we have the latest FibroScan® equipment to perform the test. If you are thinking, “where I will find a FibroScan® test near me”, schedule at LABSCIENCE with a consultation to discuss any liver ailments and the subsequent path of treatment for you."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "route": "ct-computed-tomography-scan",
+        "name": "CT (Computed Tomography) Scan",
+        "short_desc": "A computed tomography (CT) scan is a type of x-ray that creates 2- or 3-dimensional images of your body.",
+        "deptNo": 2,
+        "img": "assets/images/CTScan.jpg",
+        "icon": "assets/images/scans/iconb.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "A computed tomography (CT) scan is a type of x-ray that creates 2- or 3-dimensional images of your body. It is also known as a computed axial tomography (CAT) scan."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 2,
+                "order": 2,
+                "title": "",
+                "img": "assets/images/CTScan.jpg",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "CT scans can help a doctor clearly see different parts of your body, such as your:"
+                    }
+                ],
+                "list": [
+                    {
+                        "listItem": "bones"
+                    },
+                    {
+                        "listItem": "organs such as the brain"
+                    },
+                    {
+                        "listItem": "soft tissues"
+                    },
+                    {
+                        "listItem": "blood vessels"
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 3,
+                "order": 3,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "CT scans can help diagnose medical conditions such as an internal injury from an accident. Diagnosing a condition allows doctors to properly treat it."
+                    },
+                    {
+                        "img":"",
+                        "para": "When you have a CT scan, a doughnut-shaped machine moves in a circular motion around you. While it is moving, it takes x-rays of very thin 'slices' of your body."
+                    },
+                    {
+                        "img":"",
+                        "para": "A computer can then turn the x-ray images into 3-dimensional (3D) images. This means that a CT scan provides a view of the inside of your body from different angles."
+                    },
+                    {
+                        "img":"",
+                        "para": "CT scans provide more detail than an x-ray. Your doctor may order a CT scan instead of an x-ray to look at your soft body tissues. Soft tissues don't always show up on x-rays."
+                    },
+                    {
+                        "img":"",
+                        "para": "Because CT scans use multiple x-rays images, they also use a higher level of radiation"
+                    },
+                    {
+                        "img":"",
+                        "para": "CT scans provide detailed images of the inside of your body. A CT scan may be used to:"
+                    }
+                ],
+                "list": [
+                    {
+                        "listItem": "look at the structure and anatomy (shape) of parts of your body"
+                    },
+                    {
+                        "listItem": "diagnose and monitor different conditions such as a tumour or an infection"
+                    },
+                    {
+                        "listItem": "check for injuries after a serious accident"
+                    },
+                    {
+                        "listItem": "help plan treatment such as surgery or radiotherapy"
+                    },
+                    {
+                        "listItem": "help guide doctors doing a biopsy"
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 4,
+                "order": 4,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "Any part of your body can be scanned, such as your:"
+                    }
+                ],
+                "list": [
+                    {
+                        "listItem": "head"
+                    },
+                    {
+                        "listItem": "chest"
+                    },
+                    {
+                        "listItem": "abdomen"
+                    },
+                    {
+                        "listItem": "pelvis"
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 5,
+                "order": 5,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "Your dentist may also use a special type of CT scan, known as cone beam CT scan (CBCT)."
+                    },
+                    {
+                        "img":"",
+                        "para": "If an x-ray shows something that needs a closer look, a CT scan may be recommended to show more detail."
+                    },
+                    {
+                        "img":"",
+                        "para": "Before your CT scan appointment, the hospital or radiology practice will send you instructions."
+                    },
+                    {
+                        "img":"",
+                        "para": "You may need to have an injection of a special dye called contrast material. Contrast material is not radioactive. It helps blood vessels and some organs to appear in the scan. If you need contrast material for the CT scan, you may be asked to fast (not eat or drink) before your appointment."
+                    },
+                    {
+                        "img":"",
+                        "para": "During the scan, you will need to lie very still. If your child needs a CT scan, you can help them practise lying still at home, before their appointment."
+                    },
+                    {
+                        "img":"",
+                        "para": "CT scans are done differently depending on the person and the reason for the scan. Your CT scan may be different to someone else's."
+                    },
+                    {
+                        "img":"",
+                        "para": "Before the scan, you may be injected with contrast material to make the pictures clearer. You may experience some strange feelings from the contrast, like:"
+                    }
+                ],
+                "list": [
+                    {
+                        "listItem": "a metallic taste in your mouth"
+                    },
+                    {
+                        "listItem": "warm flushes"
+                    },
+                    {
+                        "listItem": "feeling like you have wet yourself"
+                    },
+                    {
+                        "listItem": "These feelings should only last for about 20 seconds."
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 6,
+                "order": 6,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "You'll usually lie on your back, on a flat bed that passes into the CT scanner. The scanner looks like a doughnut. It will rotate around a small section of your body as you pass through it."
+                    },
+                    {
+                        "img":"",
+                        "para": "While each scan is taken, you'll need to lie very still and breathe normally so that the images are clear. At certain points of the exam, you may be asked to:"
+                    }
+                ],
+                "list": [
+                    {
+                        "listItem": "breathe in"
+                    },
+                    {
+                        "listItem": "breathe out"
+                    },
+                    {
+                        "listItem": "hold your breath"
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 7,
+                "order": 7,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "A CT scan usually takes around 10 to 15 minutes."
+                    },
+                    {
+                        "img":"",
+                        "para": "You can usually go home soon after the scan. You can then talk about the results of your scan with your doctor."
+                    },
+                    {
+                        "img":"",
+                        "para": "Talk with your doctor beforehand about the possible risks and benefits of having a CT scan in your situation."
+                    },
+                    {
+                        "img":"",
+                        "para": "If you need contrast material for your CT scan, there is a small risk of having an allergic reaction. This may cause symptoms such as:"
+                    }
+                ],
+                "list": [
+                    {
+                        "listItem": "a rash"
+                    },
+                    {
+                        "listItem": "itchiness"
+                    },
+                    {
+                        "listItem": "nausea (feeling sick)"
+                    },
+                    {
+                        "listItem": "sweating"
+                    },
+                    {
+                        "listItem": "difficulty breathing"
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 8,
+                "order": 8,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "If you notice these symptoms when you are having your CT scan, let the nurse or imaging provider know."
+                    },
+                    {
+                        "img":"",
+                        "para": "If you know you have an allergy to contrast material, tell your doctor before getting another scan."
+                    },
+                    {
+                        "img":"",
+                        "para": "X-rays, which are used in CT-scans, are a type of radiation that has been linked to cancer."
+                    },
+                    {
+                        "img":"",
+                        "para": "CT scans produce more radiation than other types of imaging. If you have multiple CT scans, you may be at more risk."
+                    },
+                    {
+                        "img":"",
+                        "para": "Children are also more sensitive to radiation as their bodies are still developing."
+                    },
+                    {
+                        "img":"",
+                        "para": "To lessen these risks, CT scans should only be used when necessary."
+                    },
+                    {
+                        "img":"",
+                        "para": "If you are pregnant, or think you might be pregnant, talk to your doctor."
+                    },
+                    {
+                        "img":"",
+                        "para": "CT scans are best avoided in pregnancy. This is because there is a small risk that the radiation could harm your unborn baby."
+                    },
+                    {
+                        "img":"",
+                        "para": "If you have any questions about CT scans, it's okay to ask your doctor or medical imaging provider. You can ask them: "
+                    }
+                ],
+                "list": [
+                    {
+                        "listItem": "about the benefits and risks of the CT scan"
+                    },
+                    {
+                        "listItem": "how to prepare for a CT scan"
+                    },
+                    {
+                        "listItem": "what other imaging options could be used, such as an ultrasound"
+                    },
+                    {
+                        "listItem": "if you have any older scans that could provide the information needed"
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 9,
+                "order": 9,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "If your child needs a CT scan, check with the imaging provider that they will receive a 'kid-sized' radiation dose."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "route": "endoscopy-colonoscopy",
+        "name": "Endoscopy / Colonoscopy",
+        "short_desc": "Endoscopy test is a non-invasive procedure in which your gastrology doctor will use an endoscope to examine your digestive system.",
+        "deptNo": 3,
+        "img": "assets/images/Endoscopy.jpg",
+        "icon": "assets/images/scans/iconc.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "Endoscopy test is a non-invasive procedure in which your gastrology doctor will use an endoscope to examine your digestive system. The endoscope is a flexible tube with a camera at its end which sends picture on the TV monitor on which the doctor is inspecting your digestive tract."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 2,
+                "order": 2,
+                "title": "",
+                "img":"assets/images/Endoscopy.jpg",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "In a regular Esophagogastroduodenoscopy also known as Upper Endoscopy, the endoscope is inserted into your mouth through which it moves into the esophagus. It is used to get a clear view of esophagus along with stomach and small intestine. Fasting at least 8 hours before the process or as instructed by your gastroenterologist is mandatory for the procedure."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 3,
+                "order": 3,
+                "title": "",
+                "img": "",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "In cases of pediatric endoscopy, anesthesia might also be given so that the internal organs in children are accidentally not injured due to discomfort movements or if the procedure is too complex."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 4,
+                "order": 4,
+                "title": "assets/images/Colonoscopy.jpg",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "Before you undertake the endoscopy procedure, your doctor will explain all the steps and precautions along with possible after effects of the procedure to you. Sometimes, you will also be prescribed antibiotics to eliminate any risk of infection after the procedure. The procedure usually takes 1-2 hours."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 5,
+                "order": 5,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "At <strong>LABSCIENCE</strong>, we have the latest equipment to perform Endoscopy/Colonoscopy test. If you are thinking, “where I will find a <strong class='text-danger'>Core biopsy and fine needle aspiration (FNA)</strong> test near me”, schedule at <strong>LABSCIENCE</strong> with a consultation to discuss any Complex diseases and the subsequent path of treatment for you."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "route": "guided-core-biopsy-fnac",
+        "name": "Guided Core Biopsy / FNAC",
+        "short_desc": "Sometimes a small sample of breast cells or breast tissue may be taken to help make a diagnosis.",
+        "deptNo": 4,
+        "img": "",
+        "icon": "assets/images/scans/icond.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "Sometimes a small sample of breast cells or breast tissue may be taken to help make a diagnosis. This will usually be done using a core biopsy. Sometimes a fine needle aspiration (FNA) or another procedure, such as a punch biopsy, may be used. The sample is then sent to the laboratory where it is looked at under a microscope. A mammogram or ultrasound may be used as a guide to pinpoint the area before the sample is taken, particularly when it’s very small or cannot be felt."
+                    },
+                    {
+                        "img":"",
+                        "para": "If you’re taking aspirin or any anticoagulants (blood-thinning tablets), let the doctor know before having a core biopsy or an FNA. Having a core biopsy or an FNA doesn’t necessarily mean you have breast cancer."
+                    },
+                    {
+                        "img":"",
+                        "para": "A core biopsy uses a hollow needle to get a sample of breast tissue. Because tissue is taken rather than cells, it gives more detailed information. Several tissue samples may be taken at the same time. After local anaesthetic is given to numb the area, a small cut is made in the skin so that samples of tissue can be taken. Sometimes you’ll be asked to lie on your front while this is done."
+                    },
+                    {
+                        "img":"assets/images/Guided-Core-Biopsy-and-FNAC.jpg",
+                        "para": "If the area of concern can only be seen on a mammogram, you may have a stereotactic core biopsy. This is where a sample of tissue is taken using a needle biopsy device connected to a mammogram machine and linked to a computer. This helps locate the exact position of the area to be biopsied. Images of the breast are taken from two different angles to help guide the needle to the precise location."
+                    },
+                    {
+                        "img":"",
+                        "para": "You will be given a local anaesthetic and will be in a sitting position or lying down on a specialized examination couch. It may feel a little uncomfortable as the mammogram plates are pressed onto the breast throughout. Whichever way the core biopsy is done, a small dressing or plaster will usually be applied, and you’ll be asked to keep this on for a day or so afterwards. Sometimes very thin strips of adhesive tape are used to help the edges of the wound to close."
+                    },
+                    {
+                        "img":"",
+                        "para": "Once the local anaesthetic wears off, your breast may ache and may be bruised for the next few days or weeks. You can take pain relief if the area is tender or painful. You’ll be given more information about this before you leave the clinic."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 2,
+                "order": 2,
+                "title": "Fine needle aspiration (FNA)",
+                "img":"assets/images/Guided-Core-Biopsy-and-FNAC-2.jpg",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "FNA uses a fine needle and syringe to take a sample of cells. Occasionally, local anaesthetic is used first to numb the area. You may be asked to wear a plaster for a few hours over the site where the needle has been inserted."
+                    },
+                    {
+                        "img":"",
+                        "para": "At <strong>LABSCIENCE</strong>, we have the latest equipment to perform the <strong class='text-danger'>Core biopsy and fine needle aspiration (FNA)</strong> test. If you are thinking, “where I will find a <strong class='text-danger'>Core biopsy and fine needle aspiration (FNA)</strong> test near me”, schedule at LABSCIENCE with a consultation to discuss any Complex diseases and the subsequent path of treatment for you."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "route": "fiber-optic-laryngoscopy-fol",
+        "name": "Fiber Optic Laryngoscopy (FOL)",
+        "short_desc": "Fiberoptic Laryngoscopy is a diagnostic test that uses a thin tube with a light source and camera attached at its tip to help the doctor inspect your throat for problems.",
+        "deptNo": 5,
+        "img": "",
+        "icon": "assets/images/scans/icone.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "Fiberoptic Laryngoscopy is a diagnostic test that uses a thin tube with a light source and camera attached at its tip to help the doctor inspect your throat for problems. The procedure is performed to examine the back of the throat and vocal cords."
+                    },
+                    {
+                        "img":"",
+                        "para": "Laryngoscopy is indicated to help diagnose conditions from symptoms such as chronic cough, coughing blood, difficulty in swallowing, bad breath which does not subside, respiratory tract problems in smokers, persistent throat pain and voice problems such as weak voice, no voice or hoarseness which persists for more than 3 weeks. The procedure can also be used to extract a tissue sample or biopsy from the throat for further examination or to remove an object which is blocking the airway."
+                    },
+                    {
+                        "img":"assets/images/Fiber-Optic-Laryngoscopy-(FOL).jpg",
+                        "para": "You will be instructed not to eat anything 6 to 12 hours prior to the procedure. Fiberoptic laryngoscopy involves the use of a small flexible telescope passed through the nose and into the throat. Your throat and back of your nose is first numbed with a spray to make you comfortable and reduce your gag reflex. The tube is slowly passed through the nose and throat as your doctor examines structures and obtains pictures with the camera. The entire procedure takes only a few minutes."
+                    },
+                    {
+                        "img":"",
+                        "para": "Following the procedure, you will usually be discharged home the same day. Your throat may be sore and you may have some difficulty swallowing, but you will be able to resume your usual diet and activities."
+                    },
+                    {
+                        "img":"",
+                        "para": "Fiberoptic laryngoscopy is generally a safe technique, but may rarely be associated with risks and complications such as injuries to the nose, mouth or throat, vocal cord spasms, nose bleeds, infections or adverse reaction to the anesthetic agent"
+                    }
+                ],
+                "list": [],
+                "link": ""
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "route": "urea-breath-test-ubt",
+        "name": "Urea Breath Test (UBT)",
+        "short_desc": "Urea breath test detects the presence of a bacterium, Helicobacter pylori (H. pylori), in the stomach.",
+        "deptNo": 6,
+        "img": "assets/images/Urea-Breath-Test-(UBT)-2.jpg",
+        "icon": "assets/images/scans/iconf.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "What is urea breath test?",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "Urea breath test detects the presence of a bacterium, Helicobacter pylori (H. pylori), in the stomach. H. pylori is the main cause of inflammation and ulcers in both the stomach and duodenum (the first part of the small intestine)."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 2,
+                "order": 2,
+                "title": "Why would I need a urea breath test?",
+                "img":"assets/images/Urea-Breath-Test-(UBT).jpg",
+                "content": [],
+                "list": [
+                    {
+                        "listItem": "On the day of your test, you need to stop eating and drinking 3 to 4 hours before the scheduled test time. You may only have sips of water up to four hours before the test"
+                    },
+                    {
+                        "listItem": "You should not take any antibiotics for at least four weeks before the test. If you had to, make sure to inform your doctor first as the test might be postponed."
+                    },
+                    {
+                        "listItem": "You need to stop proton pump inhibitors, such as Esomeprazole (Nexium®), Rabeprazole (Pariet®), Omeprazole (Gastrimut®), etc. for at least three weeks before the test."
+                    },
+                    {
+                        "listItem": "Check with your doctor if you need to stop or adjust the dose of any of your medications before the test."
+                    },
+                    {
+                        "listItem": "If you take medications, you can take them on the day of the test with a small sip of water four hours before the scheduled test time."
+                    },
+                    {
+                        "listItem": "Make sure to inform your doctor if you are or might be pregnant."
+                    },
+                    {
+                        "listItem": "Be at the Medical Center at least 30 minutes before the scheduled test time"
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 3,
+                "order": 3,
+                "title": "How is a urea breath test done?",
+                "img":"assets/images/Urea-Breath-Test-(UBT)-2.jpg",
+                "content": [],
+                "list": [
+                    {
+                        "listItem": "The nurse will give you a tablet containing urea (a chemical containing nitrogen and carbon) to swallow with a cup of water. If you have H. pylori, it will produce urease, an enzyme that breaks down the urea into carbon dioxide and ammonia. The carbon dioxide will be absorbed by your stomach and then excreted from your lungs when you breathe."
+                    },
+                    {
+                        "listItem": "After 20 minutes, the nurse will ask you to blow into a small plastic balloon for around five minutes. When the indicator of the balloon becomes yellowish, he/she will ask you to stop blowing. "
+                    },
+                    {
+                        "listItem": "The balloon will then be inserted into a reading machine to analyze the exhaled breaths."
+                    },
+                    {
+                        "listItem": "Urea breath test is generally safe, painless, and takes around 30 minutes to finish."
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 4,
+                "order": 4,
+                "title": "What happens after a urea breath test?",
+                "img":"",
+                "content": [],
+                "list": [
+                    {
+                        "listItem": "The results of the urea breath test will be available within 1 Hour after the end of the test."
+                    },
+                    {
+                        "listItem": "Your doctor will discuss the results and treatment plan with you on your appointment."
+                    },
+                    {
+                        "listItem": " You may leave immediately after the urea breath test and resume your regular diet unless otherwise indicated by your doctor."
+                    }
+                ],
+                "link": ""
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "route": "hbv-dna-hcv-rna",
+        "name": "HBV DNA / HCV RNA",
+        "short_desc": "Hepatitis B virus is one of the most common cause of chronic liver disease worldwide. HBV is a DNA virus that is transmitted primarily through blood exposure and sexual contact, and from mothers to their children.",
+        "deptNo": 7,
+        "img": "assets/images/HBV-DNA.jpg",
+        "icon": "assets/images/scans/icong.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "Hepatitis B - DNA Viral Load",
+                "img":"",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "Hepatitis B virus is one of the most common cause of chronic liver disease worldwide. HBV is a DNA virus that is transmitted primarily through blood exposure and sexual contact, and from mothers to their children."
+                    },
+                    {
+                        "img":"",
+                        "para": "This test quantifies HBV DNA in the blood of the patient HBV DNA quantification is useful before starting treatment and thereafter to monitor treatment response"
+                    },
+                    {
+                        "img":"assets/images/HBV-DNA.jpg",
+                        "para": "Hepatitis B Virus (HBV) is a virus that causes liver infections in humans. The HBV DNA Viral load is a blood test that measures the amount of hepatitis B virus DNA in the blood or plasma. The viral load in the collected blood sample is probed with a nucleic acid sequence complementary to the viral DNA. TaqMan RT-PCR is a fluorescence-based detection where the intensity of light emitted varies depending on the presence of the viral DNA in the blood and its amount. Therefore, the intensity of light emitted is a direct measure of the viral load in the collected blood sample. "
+                    },
+                    {
+                        "img":"",
+                        "para": "Who should do the HBV DNA Viral load Taqman RT-PCR test?"
+                    },
+                    {
+                        "img":"",
+                        "para": "You may be asked to take the HBV DNA TaqMan RT-PCR if you have been experiencing the following symptoms:"
+                    },
+                    {
+                        "img":"",
+                        "para": "Loss of appetite - one of the early symptoms of liver disease or infection is loss of appetite or reduced hunger."
+                    },
+                    {
+                        "img":"",
+                        "para": "Abdominal pain - pain in the abdomen may progress from mild discomfort to excruciating pain depending on your body type and medical history."
+                    },
+                    {
+                        "img":"",
+                        "para": "Dark urine - since the liver is the prime organ for detoxification, infection or disease could impair its functions, resulting in urine discolouration"
+                    },
+                    {
+                        "img":"",
+                        "para": "Fever - temperature changes result from the immune system recognising a foreign body."
+                    },
+                    {
+                        "img":"",
+                        "para": "Joint pain - one of the characteristic symptoms of HBV infection is joint pain."
+                    },
+                    {
+                        "img":"",
+                        "para": "Nausea and vomiting - paired with the loss of appetite, nausea, and vomiting can weaken you."
+                    },
+                    {
+                        "img":"",
+                        "para": "Weakness and fatigue - as a result of poor appetite."
+                    },
+                    {
+                        "img":"",
+                        "para": "Yellowing of the eyes (whites) and the skin - also called jaundice- could mean that you require immediate medical attention."
+                    },
+                    {
+                        "img":"",
+                        "para": "Even in the absence of these symptoms, if you had contact with an infected person, are born to someone who has HBV infection, had sex with an infected person, shared an unknown needle, or traveled to regions with a high prevalence of HBV infection, it is suggested that you consult with or visit medical practitioners and get tested at the earliest."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 2,
+                "order": 2,
+                "title": "HCV RNA Viral Load",
+                "img":"assets/images/HCV-RNA.jpg",
+                "content": [
+                    {
+                        "img":"",
+                        "para": "HCV infection is one of the most common causes of chronic liver disease, accounting for 60-70% of all chronic hepatitis."
+                    },
+                    {
+                        "img":"",
+                        "para": "Acute HCV infection is often asymptomatic, or associated with non-specific symptoms, and usually goes undiagnosed. However, 60% to 85% of patients develop chronic infection, which is associated with increased risk of cirrhosis, end-stage liver disease, and hepatocellular carcinoma"
+                    },
+                    {
+                        "img":"",
+                        "para": "Detection and quantitation of HCV RNA is an important component of diagnosis and treatment monitoring"
+                    },
+                    {
+                        "img":"",
+                        "para": "Hepatitis C Virus infection is one of the most common causes of chronic liver disease, accounting for 60 to 70% of all chronic hepatitis. Hepatitis C virus (HCV), a positivestrand RNA virus, is still a major health problem worldwide."
+                    },
+                    {
+                        "img":"",
+                        "para": "It frequently leads to chronic infection contributing to liver cirrhosis and hepatocellular carcinoma. Based on HCV genotype, antiviral therapy is successful in approximately 50 to 70% of infected patients"
+                    },
+                    {
+                        "img":"",
+                        "para": "The HCV RNA PCR test is conducted through a process called polymerase chain reaction (PCR). There are two approaches to this process: qualitative and quantitative. The qualitative test just confirms the detection of the virus whether it is present or absent. On the other hand, the quantitative test gives the amount of virus present in the serum or plasma."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            }
+        ]
+    }
+]

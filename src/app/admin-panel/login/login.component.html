@@ -1,0 +1,84 @@
+<div class="body-login" style="background-image: url('images/appointment-bg.jpg');">
+  <div class="overlay">
+    <div class="container-fluid ">
+      <div class="row p-md-5">
+        <div class="col-md-4 offset-md-4 mt-5">
+          <div class="pl-md-5 pr-md-5 pb-md-3 pt-md-4 login-div">
+            <!--<h3 class="text-center text-underline"><b>Member</b> Sign In</h3>-->
+  
+  
+  
+            <div class="logo-login-div">
+              <a routerLink="/">
+                <img class="logo-login" src="images/ibf/ibf-hospital-logo.png" alt="logo" style="width: 100%; height: auto;">
+              </a>
+  
+            </div>
+  
+            <div class="errorMes">{{errorMgs}}</div>
+  
+            <h2 class="sigb-h2">SIGN IN</h2>
+            <form class="form-horizontal form-signin" [formGroup]="form" (ngSubmit)="onSubmit()">
+  
+              <div *ngIf="isFieldInvalid('userName')">
+                <small id="userName" class="form-text text-muted authError">Please enter an user name.</small>
+              </div>
+              <div class="input-group mb-3">
+                <input type="test" name="user" class="form-control" placeholder="User Name" (click)="clearErrorMg()"
+                  formControlName="userName" style="height: 41px !important;" required>
+                <div class="input-group-append">
+                  <div class="input-group-text"> <span class="fa-regular fa-user"></span> </div>
+                </div>
+              </div>
+  
+  
+              <div *ngIf="isFieldInvalid('password')">
+                <small id="password" class="form-text text-muted authError">Please enter password.</small>
+              </div>
+              <div class="input-group mb-1">
+                <input type="{{ passwordFieldType }}" class="form-control" (click)="clearErrorMg()" name="password"
+                       placeholder="Password" formControlName="password" required style="height: 41px !important;" id="login-pass">
+                <div class="input-group-append">
+                    <div class="input-group-text" (click)="togglePasswordVisibility()">
+                            <span [class]="passwordVisibilityIcon"></span>
+                    </div>
+                </div>
+            </div>
+              <!-- <div class="input-group mb-1">
+                <input type="password" class="form-control" (click)="clearErrorMg()" name="password"
+                  placeholder="Password" formControlName="password" required style="height: 41px !important;"
+                  id="login-pass">
+                <div class="input-group-append">
+                  <div class="input-group-text">
+                    <div id="pass-view"> <span class="fa-solid fa-key"></span> </div>
+                  </div>
+                </div>
+              </div> -->
+              <p class="text-right for-pass" style="font-size:14px"><a style="color:grey;">Forgot Password ?</a></p>
+
+              <div class="text-center mt-2 mb-4">
+  
+                <button type="submit" [disabled]="isLoading" class="btn btn-hero btn-lg make-app-blcok">
+  
+                  <i class="fa fa-spinner fa-spin" *ngIf="isLoading"></i>
+                  Login &nbsp;
+                  <span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </span>
+                </button>
+
+              </div>
+
+           
+
+              <hr>
+              <p style="color:grey;text-align:center;" class="m-0 p-1 mb-2">Go back to home page?</p>
+              <p class="text-center for-create"><a routerLink="/">Home Page</a></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>

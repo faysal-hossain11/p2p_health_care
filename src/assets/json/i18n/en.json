@@ -1,0 +1,58 @@
+{
+  "header": {
+    "toggleDarkModeAria": "Toggle dark mode",
+    "language": "English",
+    "menu": "Menu",
+    "nav": {
+      "home": "Home",
+      "services": {
+        "label": "Services",
+        "heading": "Our Services",
+        "diagnostic": "Diagnostic Services",
+        "healthPackages": "Health Packages",
+        "homeService": "Home Service",
+        "corporate": "Corporate Enrollment",
+        "symptomChecker": "Symptom Checker",
+        "nightLab": "Night Lab",
+        "bookTest": "Book a Test",
+        "downloadReport": "Download Report",
+        "community": "Health Community",
+        "career": "Career & Training"
+      },
+      "about": {
+        "label": "About Us",
+        "heading": "About Us",
+        "aboutUs": "About Us",
+        "mediaArchive": "Media Archive"
+      },
+      "healthInsight": "Health Insight",
+      "contact": {
+        "label": "Contact",
+        "contact": "Contact",
+        "feedback": "Customer Feedback"
+      }
+    },
+    "actions": {
+      "bookReport": {
+        "label": "Book Test / Report",
+        "bookTest": "Book a Test",
+        "downloadReport": "Download Report"
+      },
+      "account": {
+        "label": "Register / Sign In",
+        "register": "Register",
+        "signIn": "Sign In"
+      }
+    }
+  },
+  "footer": {
+    "contactInfo": "Contact Info",
+    "pitch": "P2P Health Care PLC — Where Precision Meets Perfection.",
+    "followUs": "Follow Us",
+    "downloadApp": "Download our app",
+    "scanHint": "Scan with your phone camera",
+    "copyright": "© {{year}} P2P Health Care PLC. All rights reserved",
+    "ownership": "All content, images and information on this website are the property of P2P Health Care PLC. 👁 Total visitors: 2,923",
+    "totalVisitors": "Total visitors"
+  }
+}

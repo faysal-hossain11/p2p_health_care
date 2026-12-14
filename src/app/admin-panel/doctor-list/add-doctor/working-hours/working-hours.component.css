@@ -1,0 +1,58 @@
+.form-area label.form-label {
+    margin-bottom: 0px;
+    color: #013833;
+}
+.mb-3 {
+    margin-bottom: 8px !important;
+}
+.date-group .date-group-input{
+    border: 1px solid #009688;
+    max-width: 45%!important;
+    padding: 14px 0!important;
+}
+.date-group .date-group-span{
+    border-top: 1px solid #009688;
+    border-bottom: 1px solid #009688;
+    background-color: #009688;
+    color: #fff;
+    width: 10%!important;
+    text-align: center;
+    padding: 3px 0;
+    height: 30px;
+}
+.date-group .b-r23{
+    border-radius: 0 25px 25px 0;
+}
+
+.date-group .date-group-input{
+    border: 1px solid #009688;
+    max-width: 45%!important;
+    padding: 14px 0!important; height: 36px;
+}
+
+.date-group .b-r14{
+    border-radius: 25px 0 0 25px;
+}
+
+.date-group .date-group-span{
+    border-bottom: 1px solid #009688;
+    background-color: #009688;
+    color: #fff;
+    width: 10%!important;
+    text-align: center;
+    padding:4px 3px;
+    height: 36px !important;
+    display: inline-block;
+    top: -1px;
+    position: relative;
+}
+.bg-gray {
+    background: #f3fafd;
+    border: solid 1px #efeeee;
+    padding-bottom: 14px;
+    /* border-radius: 0px; */
+}
+td.reportingTime.reportingTimeHr {
+    margin-bottom: 12px !important;
+    padding-bottom: 11px;
+}

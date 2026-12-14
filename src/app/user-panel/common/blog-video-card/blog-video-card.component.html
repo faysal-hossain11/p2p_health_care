@@ -1,0 +1,52 @@
+<div class="card blog-card border-0 group transition-all duration-500 overflow-hidden flex flex-col h-100">
+
+    <div class="blog-thumbnail-area position-relative d-flex align-items-center justify-content-center overflow-hidden">
+
+        <!-- Self-hosted video: muted preview, click to play in big player -->
+        <div *ngIf="blog.hasVideo && !isYoutube"
+             class="video-thumb-wrapper position-relative cursor-pointer w-100 h-100"
+             (click)="onCardClick()">
+
+            <video #cardVideo
+                   class="icon-img"
+                   muted
+                   loop
+                   playsinline
+                   preload="auto"
+                   crossorigin="anonymous"
+                   (mouseenter)="playPreview($event)"
+                   (mouseleave)="pausePreview($event)">
+                <source [src]="videoThumbnailUrl" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <div class="play-button-overlay position-absolute top-50 start-50 translate-middle">
+                <i class="bi bi-play-circle-fill" style="font-size: 3rem; color: #fff;"></i>
+            </div>
+        </div>
+
+        <!-- YouTube video: thumbnail with play button, click to play in big player -->
+        <div *ngIf="blog.hasVideo && isYoutube"
+             class="youtube-thumb-wrapper position-relative cursor-pointer w-100 h-100"
+             (click)="onCardClick()">
+            <img [src]="youtubeThumbnailUrl" class="icon-img w-100 h-100" [alt]="blog.blogTitle">
+            <div class="play-button-overlay position-absolute top-50 start-50 translate-middle">
+                <i class="bi bi-play-circle-fill" style="font-size: 3rem; color: #fff;"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="p-3">
+        <div class="text-muted-meta d-inline-flex align-items-center gap-1 mb-2 publish-date">
+            <i class="bi bi-calendar3"></i>
+            <span>{{ blog.publishDate }}</span>
+        </div>
+
+        <h3 class="text-lg font-bold blog-title mb-0">
+            <a [routerLink]="['/blog', blog.slug]" class="text-decoration-none text-dark">
+                {{ blog.blogTitle }}
+            </a>
+        </h3>
+    </div>
+</div>

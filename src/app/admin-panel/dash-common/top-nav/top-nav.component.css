@@ -1,0 +1,13 @@
+.dropdown-item.active,
+.dropdown-item:active{
+    color: var(--primary-color);
+    text-decoration: none;
+    background-color: transparent;
+}
+.username{
+    font-size: var(--fs-14);
+}
+
+.navbar {
+    font-size: var(--fs-14);
+}

@@ -1,0 +1,51 @@
+<div class="auth-page">
+  <div class="auth-card">
+
+    <a routerLink="/" class="auth-logo">
+      <img src="assets/images/logo.png" alt="P2P Health Care PLC">
+    </a>
+
+    <h1 class="auth-title">Create Account</h1>
+    <p class="auth-subtitle">Create a new account</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+      <div class="field">
+        <input formControlName="fullName" type="text" class="auth-input" placeholder="Full Name" autocomplete="name">
+        <small *ngIf="isFieldInvalid('fullName')" class="field-error">Please enter your full name.</small>
+      </div>
+
+      <div class="field">
+        <input formControlName="email" type="email" class="auth-input" placeholder="Email" autocomplete="email">
+        <small *ngIf="isFieldInvalid('email')" class="field-error">Please enter a valid email address.</small>
+      </div>
+
+      <div class="field">
+        <input formControlName="phone" type="tel" class="auth-input" placeholder="Phone Number" autocomplete="tel">
+        <small *ngIf="isFieldInvalid('phone')" class="field-error">Please enter a valid phone number.</small>
+      </div>
+
+      <div class="field">
+        <div class="input-wrap">
+          <input formControlName="password" [type]="isPasswordVisible ? 'text' : 'password'"
+                 class="auth-input has-toggle" placeholder="Password" autocomplete="new-password">
+          <button type="button" class="toggle-pw" (click)="togglePw()"
+                  [attr.aria-label]="isPasswordVisible ? 'Hide password' : 'Show password'">
+            <i [class]="isPasswordVisible ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+        <small *ngIf="isFieldInvalid('password')" class="field-error">Password must be at least 6 characters.</small>
+      </div>
+
+      <button type="submit" class="auth-btn" [disabled]="isLoading">
+        <span>{{ isLoading ? 'Signing Up...' : 'Sign Up' }}</span>
+        <i class="bi bi-arrow-right"></i>
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account? <a routerLink="/login">Sign In</a>
+    </p>
+
+  </div>
+</div>

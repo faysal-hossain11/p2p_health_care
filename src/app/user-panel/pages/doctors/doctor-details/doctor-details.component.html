@@ -1,0 +1,188 @@
+<app-subpages-header [pageTitle]="'Doctor Details'" [breadcrumLabel]="'Doctor Name'"
+    [bgImg]="'assets/images/slider3.jpg'">
+</app-subpages-header>
+
+<div class="clearfix"></div>
+
+
+<div class="all-wrapper">
+
+    <div class="container py-5" *ngIf="doctorInfo">
+
+        <!-- doctors card heading -->
+        <div class="row mb-3 justify-content-center">
+            <div class="col-lg-4 d-flex align-items-stretch mb-2" data-aos="fade-right" data-aos-duration="1100">
+                <!-- <img src="assets/images/dc.jpg" alt="" class="img-fluid img-thumbnail object-fit-cover flex-grow-1 rounded-4" style="min-height: 380px;"> -->
+
+                <img loading="lazy" class="img-fluid img-thumbnail object-fit-cover flex-grow-1 rounded-4"
+                    *ngIf="doctorInfo.doctorPhoto" [src]="'data:image/jpeg;base64,' + doctorInfo.doctorPhoto"
+                    [alt]="doctorInfo.doctorName" style="min-height: 380px; background-color: #f8f8f8;" />
+                <img loading="lazy" class="img-fluid img-thumbnail object-fit-cover flex-grow-1 rounded-4"
+                    *ngIf="!doctorInfo.doctorPhoto && doctorInfo.gender == 'M'" src="assets/images/avr.png"
+                    alt="Doctors Image" style="min-height: 380px; background-color: #f8f8f8;" />
+                <img loading="lazy" class="img-fluid img-thumbnail object-fit-cover flex-grow-1 rounded-4"
+                    *ngIf="!doctorInfo.doctorPhoto && doctorInfo.gender == 'F'"
+                    src="assets/images/profile-placeholder-male.jpg" alt="Doctors Image"
+                    style="min-height: 380px; background-color: #f8f8f8;" />
+            </div>
+            <div class="col-lg-8 d-flex flex-column align-items-stretch mb-2" data-aos="fade-left"
+                data-aos-duration="1100">
+                <div class="contact-card w-100 card flex-grow-1 rounded-4 ">
+                    <div class="card-header border-0 bg-transparent p-0 align-items-start">
+                        <div class="w-100">
+                            <h3 class="fw-bold card-title">{{doctorInfo.doctorName}}</h3>
+                            <p class=" text-primary mb-0 weight-500 card-subtitle">{{doctorInfo.docDegree}}</p>
+                        </div>
+
+                        <!-- <div class="social-icons d-flex flex-nowrap">
+                            <button class="btn btn-sm rounded-circle sc-btn"><i class="fab fa-facebook-f"></i></button>
+                            <button class="btn btn-sm rounded-circle sc-btn"><i class="fab fa-twitter"></i></button>
+                            <button class="btn btn-sm rounded-circle sc-btn"><i class="fab fa-instagram"></i></button>
+                            <button class="btn btn-sm rounded-circle sc-btn"><i class="fab fa-linkedin-in"></i></button>
+                        </div> -->
+
+
+                    </div>
+
+                    <div class="card-body">
+                        <div class="info-row">
+                            <div class="icon-wrapper">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <p class="weight-500 text-primary">
+                                <span class="text-dark-gray">Department: </span> {{doctorInfo.specializationName}}
+                            </p>
+                        </div>
+                        <div class="info-row">
+                            <div class="icon-wrapper">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <p class="weight-500">
+                                <span class="text-dark-gray">Consultation Fee: </span> {{doctorInfo.opdConsultationFee
+                                || '0'}} (TK)
+                            </p>
+                        </div>
+
+                        <div class="info-row align-items-start">
+                            <div class="icon-wrapper">
+                                <i class="far fa-clock"></i>
+                            </div>
+                            <div class="consulting-time w-100">
+                                <p class="weight-500">
+                                    <span class="text-dark-gray">Consultation Day & Time: </span>
+                                </p>
+                                <!-- <span *ngFor="let schedule of scheduleStatusList">{{schedule.scheduleDayRange}} - <strong>({{schedule.scheduleTime}})</strong> </span> -->
+                                <ul class="list-group w-100 mt-2 list-group-numbered">
+                                    <!-- <li class="list-group-item"><span class="weight-600" >Sat~Fri</span> - ( 08:00 AM - 02:00 PM)</li>
+                                    <li class="list-group-item"><span class="weight-600">Sat~Fri</span> - ( 02:30 PM - 10:00 PM)</li>
+                                    <li class="list-group-item"><span class="weight-600">Sat~Thu</span> - ( 02:30 PM - 11:59 PM)</li> -->
+
+                                    <li class="list-group-item" *ngFor="let schedule of scheduleStatusList">
+                                        <span class="weight-600">{{schedule.scheduleDayRange}}</span> -
+                                        ({{schedule.scheduleTime}})
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- <p class="weight-500">
+                                Phone: +011 3253 4567
+                            </p> -->
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer border-0 bg-transparent p-0 ">
+                        <div
+                            class="d-flex justify-content-md-between jusitify-content-center align-items-md-end align-items-center mt-2 flex-md-row flex-column">
+                            <p class="weight-600 text-dark-gray mb-md-0 mb-2">
+                                <span class="text-dark-gray">Consultation Fee: </span> {{doctorInfo.opdConsultationFee
+                                || '0'}} (TK)
+                            </p>
+
+                            <button type="button" class="brand-btn brand-btn-info px-3 fs-14"
+                                (click)="bookAppointment(doctorNo)" role="button">
+                                Book An Appointment
+                                <i class="fas fa-arrow-right ms-1"></i>
+                            </button>
+
+                            <!-- <a href="#" class="btn brand-btn mt-0 mb-2 mb-md-0 shadow-none me-md-0"
+                                target="_blank"
+                                [attr.href]="urls ? urls[4].href + doctorNo : '#'"
+                                role="button">
+                                    Book An Appointment
+                                    <i class="fas fa-arrow-right ms-1"></i>
+                            </a> -->
+
+                            <!-- <div class="social-icons">
+                                <button class="btn btn-sm rounded-circle sc-btn"><i class="fab fa-facebook-f"></i></button>
+                                <button class="btn btn-sm rounded-circle sc-btn"><i class="fab fa-twitter"></i></button>
+                                <button class="btn btn-sm rounded-circle sc-btn"><i class="fab fa-instagram"></i></button>
+                                <button class="btn btn-sm rounded-circle sc-btn"><i class="fab fa-linkedin-in"></i></button>
+                            </div> -->
+                        </div>
+                    </div>
+
+
+
+
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class="row" *ngIf="doctorInfo.doctorPortfolio" data-aos="fade-up" data-aos-duration="1400">
+            <div class="col-lg-12 offset-lg-0">
+                <div class="qualification-card card rounded-4 mb-4">
+                    <div class="card-body">
+                        <div class="card-title">
+                            Qualifications
+                        </div>
+
+                        <div class="p-2">
+                            <div class="doctor_description" [innerHtml]="doctorInfo.doctorPortfolio "></div>
+                        </div>
+
+
+                        <!-- <div>
+                            <div class="section-title">Education</div>
+                            <div class="section-content">Ludwig Maximilian University of Munich, 1998</div>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div>
+                            <div class="section-title">Degree</div>
+                            <div class="section-content">MBBS, FCPS, BMBS, MBChC, MBBCh, MD in Cardiology</div>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div>
+                            <div class="section-title">Work History</div>
+                            <div class="section-content">
+                                University of Würzburg, Cardiology, 2004<br>
+                                UCSF, Cardiology, 2005<br>
+                                UCSF, Heart Transplant, 2018
+                            </div>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div>
+                            <div class="section-title">Work Days</div>
+                            <div class="section-content">
+                                Wednesday: 9 AM - 9 PM<br>
+                                Thursday: 10 AM - 09 PM<br>
+                                Friday: 12 PM - 09 PM
+                            </div>
+                        </div> -->
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>

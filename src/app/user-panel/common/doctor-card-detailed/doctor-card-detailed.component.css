@@ -1,0 +1,89 @@
+.doctor-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-height: 250px;
+    background-color: var(--primary-subtle-color);
+    /* background-color: rgba(var(--primary-color-rgb), 0.2); */
+}
+
+.doctor-image {
+    min-height: 180px;
+    object-fit: cover;
+}
+
+.heart-icon{
+    font-size: var(--fs-22);
+}
+
+.doctor-degree{
+    font-size: 0.75rem;
+}
+
+.doctor-department,
+.doctor-fee{
+    font-size: 0.75rem;
+}
+
+.doctor-department i,
+.doctor-fee i{
+    font-size: 1rem;
+}
+
+
+
+/* Floating View Details Overlay */
+.view-details-link {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    z-index: 2;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.view-details-link:hover { color: #e2e8f0; }
+
+figure::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0; top: 50%;
+    background: linear-gradient(transparent, rgba(var(--primary-color-rgb), 1));
+    border-radius: 0 0 8px 8px;
+}
+
+/* Specific Appointment Button Style */
+.btn-appointment {
+    background-color: transparent;
+    border: 1.5px solid var(--primary-color);
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.btn-appointment:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.schedule-day,
+.schedule-time{
+    font-size: 0.75rem;
+}
+
+.schedule-part {
+    position: relative;
+}
+
+.info-list i {
+    width: 15px;
+    color: var(--primary-color);
+}
+
+@media (max-width: 768px){
+    .border-start{
+        border-left: 0px !important;
+    }
+}

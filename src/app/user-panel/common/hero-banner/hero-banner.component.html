@@ -1,0 +1,45 @@
+<section class="hero-section position-relative min-vh-85 overflow-hidden">
+    <ngx-slick-carousel class="carousel h-100" #slickModal="slick-carousel" [config]="slideConfig">
+
+        <div ngxSlickItem *ngFor="let slide of slides" class="hero-slide-item position-relative">
+
+            <img [src]="slide.img" class="hero-bg-img" [alt]="slide.title">
+
+            <div class="gradient-overlay-left"></div>
+            <div class="gradient-overlay-top"></div>
+
+            <div class="hero-content-wrapper d-flex align-items-end h-100">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 col-md-6 col-lg-5 text-white slider-text-shadow">
+
+                            <h1 class="display-4 fw-400 mb-4 text-healthcare-coral text-capitalize slide-title" >
+                                {{ slide.title }}
+                            </h1>
+
+                            <p class="fs-5 text-white-90 mb-4 max-w-xl fw-normal lh-lg slide-desc" >
+                                {{ slide.desc }}
+                            </p>
+
+                            <div class="d-flex align-items-center gap-3 pt-2">
+                                <div class="hotline-icon-box d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-telephone fs-5 text-secondary"></i>
+                                </div>
+                                <div>
+                                    <p class="mb-0 text-xs text-secondary tracking-wide">Hotline</p>
+                                    <a href="tel:+09643 80 80 80"
+                                        class="text-secondary text-decoration-none fs-5 fw-400 hover-secondary">
+                                        09643 80 80 80
+                                    </a>
+                                    <p class="area-location">Chattogram, Bangladesh</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </ngx-slick-carousel>
+</section>

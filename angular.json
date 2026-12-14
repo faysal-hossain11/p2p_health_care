@@ -1,0 +1,181 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "p2p-healthcare": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "standalone": false
+        },
+        "@schematics/angular:directive": {
+          "standalone": false
+        },
+        "@schematics/angular:pipe": {
+          "standalone": false
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/p2p-healthcare",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "allowedCommonJsDependencies": [
+              "moment",
+              "jquery"
+            ],
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets",
+							{ "glob": "**/*", "input": "node_modules/tinymce", "output": "/tinymce/" }
+            ],
+            "styles": [
+              "./node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "./node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+              "./node_modules/bootstrap-icons/font/bootstrap-icons.min.css",
+              "./node_modules/slick-carousel/slick/slick.scss",
+              "./node_modules/slick-carousel/slick/slick-theme.scss",
+              "./node_modules/@ng-select/ng-select/themes/ant.design.theme.css",
+              "./node_modules/ngx-toastr/toastr.css",
+              "./node_modules/ngx-bootstrap/datepicker/bs-datepicker.css",
+              "./node_modules/@ng-select/ng-select/themes/default.theme.css",
+              "./node_modules/datatables.net-dt/css/dataTables.dataTables.min.css",
+              "./node_modules/datatables.net-select-dt/css/select.dataTables.css",
+              "./node_modules/datatables.net-buttons-dt/css/buttons.dataTables.css",
+              "src/assets/css/animate.min.css",
+              "src/assets/css/tinymce/skins/ui/oxide/skin.min.css",
+              "src/assets/css/tinymce/skins/ui/oxide/content.min.css",
+              "src/assets/css/tinymce/skins/ui/oxide/content.inline.min.css",
+              "./node_modules/lightbox2/dist/css/lightbox.min.css",
+              "src/assets/css/variables.css",
+              "src/styles.css",
+              "src/dashboard.css"
+            ],
+            "scripts": [
+              "./node_modules/jquery/dist/jquery.min.js",
+              "./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
+              "./node_modules/slick-carousel/slick/slick.min.js",
+              "./node_modules/popper.js/dist/umd/popper.min.js",
+              "./node_modules/datatables.net/js/dataTables.min.js",
+              "./node_modules/datatables.net-select/js/dataTables.select.js",
+              "./node_modules/datatables.net-rowgroup/js/dataTables.rowGroup.min.js",
+              "./node_modules/datatables-treegrid/dataTables.treeGrid.js",
+              "./node_modules/datatables.net-buttons/js/dataTables.buttons.js",
+              "./node_modules/datatables.net-buttons/js/buttons.html5.js",
+              "./node_modules/datatables.net-buttons/js/buttons.print.js",
+              "./node_modules/datatables.net-buttons/js/buttons.colVis.js",
+              "./node_modules/tinymce/tinymce.min.js",
+              "./node_modules/tinymce/themes/silver/theme.js",
+              "./node_modules/tinymce/plugins/lists/plugin.min.js",
+              "./node_modules/tinymce/plugins/table/plugin.min.js",
+              "./node_modules/tinymce/plugins/searchreplace/plugin.min.js",
+              "./node_modules/tinymce/plugins/insertdatetime/plugin.min.js",
+              "./node_modules/tinymce/plugins/advlist/plugin.min.js",
+              "./node_modules/tinymce/plugins/autolink/plugin.min.js",
+              "./node_modules/tinymce/plugins/visualblocks/plugin.min.js",
+              "./node_modules/tinymce/plugins/visualchars/plugin.min.js",
+              "./node_modules/tinymce/plugins/fullscreen/plugin.min.js",
+              "./node_modules/tinymce/plugins/image/plugin.min.js",
+              "./node_modules/tinymce/plugins/link/plugin.min.js",
+              "./node_modules/tinymce/plugins/hr/plugin.min.js",
+              "./node_modules/tinymce/plugins/pagebreak/plugin.min.js",
+              "./node_modules/tinymce/plugins/nonbreaking/plugin.min.js",
+              "./node_modules/tinymce/plugins/anchor/plugin.min.js",
+              "./node_modules/tinymce/plugins/toc/plugin.min.js",
+              "./node_modules/tinymce/plugins/wordcount/plugin.min.js",
+              "./node_modules/tinymce/plugins/imagetools/plugin.min.js",
+              "./node_modules/tinymce/plugins/textpattern/plugin.min.js",
+              "./node_modules/tinymce/plugins/code/plugin.min.js",
+              "./node_modules/tinymce/plugins/print/plugin.min.js",
+              "./node_modules/tinymce/plugins/charmap/plugin.min.js",
+              "./node_modules/tinymce/plugins/preview/plugin.min.js",
+              "./node_modules/tinymce/plugins/spellchecker/plugin.min.js",
+              "./node_modules/tinymce/plugins/directionality/plugin.min.js",
+              "./node_modules/tinymce/plugins/tabfocus/plugin.min.js",
+              "./node_modules/tinymce/plugins/paste/plugin.min.js",
+              "./node_modules/tinymce-line-height-plugin/lineheight/plugin.js",
+              "./node_modules/jszip/dist/jszip.js",
+              "./node_modules/lightbox2/dist/js/lightbox.min.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "3MB",
+                  "maximumError": "3MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "3MB",
+                  "maximumError": "3MB"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "p2p-healthcare:build:production"
+            },
+            "development": {
+              "buildTarget": "p2p-healthcare:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "tsconfig.spec.json",
+            "assets": [
+              "src/favicon.ico",
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "."
+              }
+            ],
+            "styles": [
+              "src/styles.css"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    }
+  }
+}

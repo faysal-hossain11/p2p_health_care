@@ -1,0 +1,29 @@
+<div class="glass-investigation-card">
+  
+  <!-- Top Row: Icon & Moon -->
+  <div class="card-header-area">
+    <div class="icon-box">
+      <i class="bi" [ngClass]="data.iconClass"></i>
+    </div>
+    <div class="moon-icon">
+      <i class="bi bi-moon"></i>
+    </div>
+  </div>
+
+  <!-- Title & Subtitle -->
+  <h3 class="card-title">{{ data.title }}</h3>
+  <p class="card-subtitle">{{ data.subtitle }}</p>
+
+  <!-- Description -->
+  <p class="card-description">{{ data.description }}</p>
+
+  <!-- Bottom Alert Area -->
+  <div class="card-footer-alert">
+    <hr class="alert-divider">
+    <div class="alert-content">
+      <i class="bi bi-shield-check alert-icon"></i>
+      <p class="alert-text">{{ data.alertText }}</p>
+    </div>
+  </div>
+
+</div>

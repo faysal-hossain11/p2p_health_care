@@ -1,0 +1,21 @@
+<div class="card dept-card-container border-0 bg-transparent" [class.small-dept-card]="isSmallCard" [routerLink]="['/deparments', ]">
+    <div class="dept-content-wrapper">
+        <div class="dept-icon-box">
+            <div class="icon-bg">
+                <i class="bi" [ngClass]="displayIcon"></i>
+            </div>
+        </div>
+
+        <div class="dept-text-content">
+            <h3 class="dept-title">{{ displayTitle }}</h3>
+            <p class="dept-description">{{ displayshortDescription }}</p>
+        </div>
+
+        <div class="dept-image-box">
+            <img [src]="displayImage" [alt]="displayTitle" class="dept-img">
+        </div>
+    </div>
+
+
+    <div class="dept-footer-line"></div>
+</div>

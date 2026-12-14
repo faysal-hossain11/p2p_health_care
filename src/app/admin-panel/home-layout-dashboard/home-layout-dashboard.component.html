@@ -1,0 +1,36 @@
+<!-- <div class="container-fluid p-0">
+    <div class="row g-0" style=" min-height: 100vh">
+      <nav class="col-2 bg-light bg-left" [class.sideCollapse]="isToggle">
+        <app-left-sidebar [isToggle]="isToggle"></app-left-sidebar>
+      </nav>
+      <main class="col-10 flex-grow-1">
+        <app-top-nav (toggleVal)="sidebarToggle($event)"></app-top-nav>
+        <div class="container-fluid p-4">
+          <router-outlet></router-outlet>
+        </div>
+        <app-dash-footer></app-dash-footer>
+      </main>
+    </div>
+   
+  </div> -->
+
+
+
+  <div class="wrapper dashboard">
+    <nav id="sidebar" class="sidebar" [class.collapsed]="isToggle">
+      <app-left-sidebar [isToggle]="isToggle"></app-left-sidebar>
+    </nav>
+
+    <div class="main">
+      <app-top-nav (toggleVal)="sidebarToggle($event)"></app-top-nav>
+    
+
+      <main class="content">
+        <router-outlet></router-outlet>
+      </main>
+
+      <app-dash-footer></app-dash-footer>
+    </div>
+
+    
+  </div>

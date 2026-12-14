@@ -1,0 +1,197 @@
+<div class="modal-content">
+    <div class="modal-header bg-light border-bottom-0 justify-content-between">
+        <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+        <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close"
+            (click)="blogModalRef.hide()">
+            <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="modal-body">
+        <div class="modal-top-form-area pb-0 pt-2">
+            <div class="col-md-12">
+                <div class="row form-area">
+
+                    <div class="col-12">
+                        <div class="row form-area">
+                            <div class="col-md-9">
+                                <div class="mb-3">
+                                    <label for="blogTitle" class="form-label mb-1">Blog Title</label>
+                                    <input type="text" class="form-control" id="blogTitle"
+                                        [(ngModel)]="blogObject.blogTitle" placeholder="" #nameInput="ngModel"
+                                        (ngModelChange)="blogObject.slug = slugify($event)" required minlength="3">
+                                    <div *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched)"
+                                        class="text-danger">
+                                        <div *ngIf="nameInput.errors?.['required']">Blog Title is required.</div>
+                                        <div *ngIf="nameInput.errors?.['minlength']">Blog Title must be at least 3
+                                            characters.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="order" class="form-label mb-1">Order No</label>
+                                    <input class="form-control" type="number" [(ngModel)]="blogObject.order" id="order">
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <div class="form-group">
+                                    <label for="slug" class="form-label mb-1">Slug / Link</label>
+                                    <input class="form-control" type="text" [(ngModel)]="blogObject.slug" id="slug"
+                                        readonly />
+                                </div>
+                            </div>
+
+                            <!-- Media & Category Settings -->
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="category" class="form-label mb-1">Category</label>
+                                    <input type="text" class="form-control" id="category" [(ngModel)]="blogObject.category"
+                                        placeholder="e.g. Diabetes, Thyroid">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <div class="mb-3">
+                                    <label for="mediaType" class="form-label mb-1">Media Type</label>
+                                    <select class="form-control" id="mediaType" [(ngModel)]="blogObject.mediaType">
+                                        <option value="photo">Image</option>
+                                        <option value="video">Video</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-9 mb-4" *ngIf="blogObject.mediaType === 'photo'">
+                                <label for="photo" class="form-label mb-1">Photo</label>
+                                <div class="company-pic">
+                                    <div class="com-pi-inner">
+                                        <img *ngIf="!blogObject.photo" src="assets/images/hematoloy.jpg" alt="logo">
+                                        <img *ngIf="blogObject.photo" [src]="blogObject.photo">
+                                    </div>
+                                    <button class="upload-image btn btn-info">
+                                        <span>Upload Image</span>
+                                        <input type="file" class="form-control" id="" placeholder="">
+                                        <input (change)="fileChangeEvent($event)" accept=".png,.jpeg,.webp,.jpg" type="file"
+                                            class="form-control" id="" placeholder="" />
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-9 mb-3" *ngIf="blogObject.mediaType === 'video'">
+                                <div *ngIf="!blogObject.isYoutube" class="mb-3">
+                                    <label for="Department" class="form-label">Video</label><br>
+                                    <input (change)="videoChangeEvent($event)" accept="video/*" type="file"
+                                        class="position-absolute w-100 h-100" name="myfile" value="uplaod"
+                                        style="height: 30px!important; background:#b1b7cb; width: 320px!important;" />
+                                </div>
+                            </div>
+
+                            <!-- Conditionally show video URL and isYoutube checkbox if mediaType is video -->
+                            <div class="col-md-9" *ngIf="blogObject.isYoutube === 1">
+                                <div class="mb-3">
+                                    <label for="video" class="form-label mb-1">Video Link / URL</label>
+                                    <input type="text" class="form-control" id="video" [(ngModel)]="blogObject.video"
+                                        placeholder="e.g. https://www.youtube.com/watch?v=...">
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 align-self-end mb-3" *ngIf="blogObject.mediaType === 'video'">
+                                <div class="form-check pb-2">
+                                    <input class="form-check-input" type="checkbox" [ngModel]="blogObject.isYoutube === 1"
+                                        (ngModelChange)="blogObject.isYoutube = $event ? 1 : 0" id="isYoutube">
+                                    <label class="form-check-label" for="isYoutube">
+                                        Is Youtube?
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Image Alt Text input, show if mediaType is image -->
+                            <div class="col-md-12" *ngIf="blogObject.mediaType === 'photo'">
+                                <div class="mb-3">
+                                    <label for="imageAltText" class="form-label mb-1">Image Alt Text</label>
+                                    <input type="text" class="form-control" id="imageAltText"
+                                        [(ngModel)]="blogObject.imageAltText"
+                                        placeholder="e.g. Healthcare image description">
+                                </div>
+                            </div>
+
+                            <!-- SEO Parameters Section Header -->
+                            <div class="col-md-12 mt-3 mb-2 border-top pt-3">
+                                <h5 class="fw-bold" style="color: #013833;">SEO Settings</h5>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="metaTitle" class="form-label mb-1">Meta Title</label>
+                                    <input type="text" class="form-control" id="metaTitle"
+                                        [(ngModel)]="blogObject.metaTitle" placeholder="Meta title for search engines">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="metaKeywords" class="form-label mb-1">Meta Keywords</label>
+                                    <input type="text" class="form-control" id="metaKeywords"
+                                        [(ngModel)]="blogObject.metaKeywords" placeholder="Keywords separated by commas">
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="metaDescription" class="form-label mb-1">Meta Description</label>
+                                    <textarea class="form-control" id="metaDescription" rows="2"
+                                        [(ngModel)]="blogObject.metaDescription"
+                                        placeholder="Meta description for search engines"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="Details" class="form-label">Short Description</label>
+                            <textarea class="form-control" id="Details" rows="3"
+                                [(ngModel)]="blogObject.shortDesc"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div>
+                            <label for="Details" class="form-label">Description</label>
+                            <editor [init]="dischargeTinyMceSettings" [(ngModel)]="blogObject.description">
+                            </editor>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-md-12 pt-0 pb-0">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="start-date" class="form-label">Publish Date:</label>
+                        <input class="form-control" type="date" id="start-date" name="start-date"
+                            [(ngModel)]="blogObject.publishDate">
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" [ngModel]="blogObject.isActive === 1"
+                                (ngModelChange)="blogObject.isActive = $event ? 1 : 0" id="activeStatus">
+                            <label class="form-check-label" for="activeStatus">
+                                Active Status
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer bg-light footer-custom border-top-0">
+        <button type="button" class="btn btn-outline-danger border-0 me-3 fw-bold px-4" (click)="blogModalRef.hide()">Close</button>
+        <button type="button" class="btn btn-primary save-btn" (click)="onSave()">Save</button>
+    </div>
+</div>

@@ -1,0 +1,388 @@
+.online-appointment-wrapper {
+  padding-bottom: 80px;
+}
+
+.online-appointment-wrapper.modal-mode {
+  padding-bottom: 0;
+}
+
+.online-appointment-wrapper.modal-mode .container {
+  margin-top: 0 !important;
+  padding-top: 0.5rem !important;
+  max-width: 100% !important;
+}
+
+.online-appointment-wrapper.modal-mode .patient-info-online-app {
+  box-shadow: none;
+  border-color: #e9eef4;
+}
+
+.patient-info-online-app {
+  background: #fff;
+  border: 1px solid #e9eef4;
+  border-radius: 14px;
+  padding: 1.75rem 1.5rem 2.25rem;
+  box-shadow: var(--box-shadow-1);
+}
+
+.patient-info-online-app h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: 0.04em;
+}
+
+.patient-info-online-app .form-group {
+  margin-bottom: 1.15rem;
+}
+
+.patient-info-online-app .form-group label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  margin-bottom: 0.4rem;
+}
+
+.patient-info-online-app .form-group .form-control,
+.patient-info-online-app textarea.form-control,
+.patient-info-online-app ng-select.form-control {
+  border: 1.5px solid #e0e5ec;
+  border-radius: 0.65rem;
+  font-size: 0.9rem;
+  color: var(--black-color-2);
+  min-height: 40.5px;
+}
+
+.patient-info-online-app .form-control:focus,
+.patient-info-online-app textarea.form-control:focus {
+  border-color: var(--active-color);
+  box-shadow: 0 0 0 0.2rem rgba(48, 107, 149, 0.15);
+}
+
+.patient-info-online-app .form-control[disabled],
+.patient-info-online-app textarea.form-control[disabled] {
+  background: #f5f7fa;
+  color: var(--text-gray-lite);
+  cursor: not-allowed;
+}
+
+.patient-info-online-app textarea.textareaCustom {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-group table {
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+}
+
+.form-group table td {
+  width: 33.333%;
+  padding-right: 8px;
+}
+
+.form-group table td:last-child {
+  padding-right: 0;
+}
+
+.invalid-input.form-control,
+.invalid-input.ng-select {
+  border-color: #dc3545 !important;
+}
+
+.invalid-text {
+  color: #dc3545;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin: 0.3rem 0 0;
+}
+
+.clear-btn-docbooking {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--primary-color);
+  border: 0;
+  border-radius: 0.5rem;
+  color: #fff;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  z-index: 2;
+}
+
+.bg-checkout {
+  padding-top: 0.25rem;
+}
+
+.doctor-checkout-block table {
+  width: 100%;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.doctor-checkout-block table th {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  /* color: var(--text-gray-lite); */
+  color: #5d5a5a;
+  font-weight: 600;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid #c7cdd4;
+}
+
+.doctor-checkout-block table td {
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid #f1f4f8;
+  vertical-align: top;
+}
+
+.doctor-checkout-block .product-total {
+  text-align: right;
+}
+
+.doctor-checkout-block table tbody td:last-child,
+.doctor-checkout-block table tfoot td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.doctor-checkout-block .product-name {
+  font-weight: 600;
+  color: var(--black-color-2);
+}
+
+.doctor-checkout-block table tfoot th {
+  border: 0;
+  padding-top: 0.9rem;
+  color: var(--black-color-2);
+  font-size: 0.95rem;
+}
+
+.doctor-checkout-block table tfoot td {
+  border: 0;
+  padding-top: 0.9rem;
+  color: var(--primary-color);
+  font-size: 1rem;
+}
+
+.variation {
+  margin: 0.35rem 0 0;
+}
+
+.variation dt {
+  font-size: 0.82rem;
+  font-weight: 400;
+  /* color: var(--text-gray-lite); */
+  color: #5d5a5a;
+  margin-bottom: 0.25rem;
+  line-height: 1.5;
+}
+
+.variation dt label {
+  font-weight: 600;
+  color: var(--black-color-3);
+  margin-right: 0.25rem;
+}
+
+.pay-mode-online-block {
+  border-top: 1px dashed #e0e5ec;
+  padding-top: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.pay-mode-online-block .list-group,
+.pay-mode-online-block .list-inline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lebelBg {
+  /* background: var(--bg-gray-soft) !important; */
+  background: #ededed !important;
+  color: var(--primary-color);
+  font-weight: 600;
+  border-color: #e0e5ec !important;
+}
+
+.input-group-prepend,
+.input-group-text {
+  border-radius: 0.65rem 0 0 0.65rem !important;
+  border: 1.5px solid #e0e5ec;
+}
+
+.payment-title-footer p {
+  font-size: 0.80rem;
+  color: var(--text-gray-lite);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.payment-title-footer p a {
+  color: var(--primary-color);
+}
+
+.captcha-area {
+  margin: 1rem 0 0.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-placeholder {
+  width: 100%;
+  display: inline-block;
+  margin: 0.5rem auto 0;
+  background: linear-gradient(135deg, var(--primary-color), var(--active-color));
+  border: 0;
+  border-radius: 2rem;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.7rem 1.25rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(39, 83, 105, 0.25);
+  transition: filter 0.25s ease;
+}
+
+.btn-placeholder:hover:not(:disabled) {
+  color: #fff;
+  filter: brightness(1.1);
+}
+
+.btn-placeholder:disabled {
+  background: var(--primary-color-opacity-2);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.loaderIcon {
+  display: inline-block;
+  animation: rotateIcon 1s linear infinite;
+  margin-right: 0.35rem;
+}
+
+@keyframes rotateIcon {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.brac-doctor-checkout .card {
+  border: 1px solid #e9eef4;
+  border-radius: 14px;
+  box-shadow: var(--box-shadow-1);
+}
+
+.brac-doctor-checkout .card-title {
+  color: var(--primary-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+}
+
+.brac-doctor-checkout .divider {
+  border-top: 1px dashed #d7dee6;
+  opacity: 1;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.brac-doctor-checkout .doctor-deg,
+.brac-doctor-checkout .doctor-specialization {
+  color: var(--text-gray-lite);
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.brac-doctor-checkout .appoint-date,
+.brac-doctor-checkout .serial {
+  color: var(--black-color-3);
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.brac-doctor-checkout .appoint-date label,
+.brac-doctor-checkout .serial label {
+  font-weight: 600;
+  color: var(--black-color-2);
+  margin-right: 0.25rem;
+}
+
+.brac-doctor-checkout .consult-fee {
+  color: var(--primary-color);
+}
+
+.brac-doctor-checkout .input-group-text {
+  background: var(--bg-gray-soft);
+  color: var(--primary-color);
+  border: 1.5px solid #e0e5ec;
+  border-radius: 0.65rem 0 0 0.65rem !important;
+}
+
+::ng-deep .app-doctor-checkout-block ng-select.form-control.ng-select,
+:host ::ng-deep ng-select.form-control.ng-select {
+  border: 1.5px solid #e0e5ec;
+  border-radius: 0.65rem;
+  padding: 0;
+  min-height: 47.5px;
+}
+
+:host ::ng-deep ng-select.form-control.ng-select .ng-select-container {
+  min-height: 100% !important;
+  border: 0;
+  border-radius: 0.65rem;
+}
+
+:host ::ng-deep ng-select.form-control.ng-select .ng-select-container .ng-value-container .ng-placeholder,
+:host ::ng-deep ng-select.form-control.ng-select .ng-select-container .ng-value-container .ng-value {
+  font-size: 0.9rem;
+}
+
+:host ::ng-deep ng-select.form-control.ng-select .ng-select-container .ng-input {
+  padding-left: 0.85rem;
+}
+
+:host ::ng-deep ng-select.form-control.ng-select.ng-select-single .ng-select-container {
+  height: auto;
+}
+
+:host ::ng-deep ng-select.form-control.ng-select.ng-select-focused .ng-select-container,
+:host ::ng-deep ng-select.form-control.ng-select:focus {
+  outline: 0;
+}
+
+:host ::ng-deep ng-select.form-control.invalid-input.ng-select {
+  border-color: #dc3545;
+}
+
+:host ::ng-deep ng-select.form-control.ng-select[disabled="true"] .ng-select-container {
+  background: #f5f7fa;
+  color: var(--text-gray-lite);
+}
+
+@media (max-width: 767px) {
+  .online-appointment-wrapper .container {
+    padding-top: 1.5rem !important;
+    margin-top: 0 !important;
+  }
+
+  .patient-info-online-app {
+    padding: 1.25rem 1rem 1.75rem;
+  }
+
+  .bg-checkout {
+    padding-top: 1.5rem !important;
+  }
+}
+
+.checkout.patient-info-online-app{
+  background-color: #f3f9ff;
+}
+
+
+::ng-deep app-doctor-checkout .ng-select .ng-arrow-wrapper{
+    height: 21px;
+}

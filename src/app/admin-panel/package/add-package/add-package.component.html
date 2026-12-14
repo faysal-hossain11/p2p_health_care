@@ -1,0 +1,88 @@
+<div class="modal-content">
+    <div class="modal-header border-bottom-0 d-flex justify-content-between align-items-center">
+        <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+        <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close"
+            (click)="packageModalRef.hide()">
+            <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="modal-body">
+        <div class="modal-top-form-area pb-0 pt-2">
+            <div class="col-md-12">
+                <div class="row form-area">
+
+                    
+                        <div class="col-md-9">
+                            <div class="mb-3">
+                                <label for="packageName" class="form-label mb-1">Package Name</label>
+                                <input type="text" class="form-control" id="packageName"
+                                    [(ngModel)]="packageObject.packageName" placeholder="Package Name"
+                                    #nameInput="ngModel" required minlength="3">
+                                <div *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched)"
+                                    class="text-danger">
+                                    <div *ngIf="nameInput.errors?.['required']">Name is required.</div>
+                                    <div *ngIf="nameInput.errors?.['minlength']">Name must be at least 3 characters.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="order" class="form-label mb-1">Order No</label>
+                                <input class="form-control" type="number" [(ngModel)]="packageObject.order" id="order">
+                            </div>
+                        </div>
+
+                    
+
+                    <div class="col-md-9 mb-3">
+                        <div>
+                            <label for="Details" class="form-label">Package Price</label>
+                            <input class="form-control" type="number" [(ngModel)]="packageObject.packagePrice" id="packagePrice">
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="testCount" class="form-label mb-1">Test Count</label>
+                                <input class="form-control" type="number" [(ngModel)]="packageObject.testCount" id="testCount">
+                            </div>
+                        </div>
+
+                    <div class="col-md-12 mb-3">
+                        <div>
+                            <label for="Details" class="form-label">Package Items</label>
+                            <editor [init]="dischargeTinyMceSettings" [(ngModel)]="packageObject.packageItems">
+                            </editor>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-check d-flex align-items-center">
+                            <input class="form-check-input" type="checkbox" [(ngModel)]="packageObject.isActive"
+                                id="isActive">
+                            <label class="form-check-label ms-2" for="isActive">
+                                Active Status
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check d-flex align-items-center">
+                            <input class="form-check-input" type="checkbox" [(ngModel)]="packageObject.isPopular"
+                                id="isPopular">
+                            <label class="form-check-label ms-2" for="isPopular">
+                                Is Popular?
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer footer-custom border-top-0">
+        <button type="button" class="btn btn-outline-danger border-0 me-3 fw-bold px-4" (click)="packageModalRef.hide()">Close</button>
+        <button type="button" class="btn btn-primary save-btn" (click)="onSave()">Save</button>
+    </div>
+</div>

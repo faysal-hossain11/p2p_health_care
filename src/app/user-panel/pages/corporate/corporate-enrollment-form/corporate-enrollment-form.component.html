@@ -1,0 +1,193 @@
+
+  <div class="container-xl container-fluid mb-4">
+    
+    <!-- Main Form Container -->
+    <div class="form-container-card">
+      <form (ngSubmit)="onSubmit()">
+        
+        <!-- ==========================================
+             1. ORGANIZATION DETAILS
+        =========================================== -->
+        <fieldset class="custom-fieldset">
+          <legend>
+            <i class="bi bi-building me-2"></i> Organization details
+          </legend>
+          
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Organization name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control custom-input" name="orgName" [(ngModel)]="formData.orgName" required>
+            </div>
+            
+            <div class="col-12">
+              <label class="form-label">Type of organization</label>
+              <select class="form-select custom-input" name="orgType" [(ngModel)]="formData.orgType">
+                <option value="" disabled selected>Select</option>
+                <option value="corporate">Corporate</option>
+                <option value="hospital">Hospital / Clinic</option>
+                <option value="factory">Factory / Industrial</option>
+                <option value="ngo">NGO</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Address (optional)</label>
+              <input type="text" class="form-control custom-input" name="address" [(ngModel)]="formData.address">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ==========================================
+             2. CONTACT
+        =========================================== -->
+        <fieldset class="custom-fieldset">
+          <legend>
+            <i class="bi bi-person me-2"></i> Contact
+          </legend>
+          
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label">Contact person <span class="text-danger">*</span></label>
+              <input type="text" class="form-control custom-input" name="contactPerson" [(ngModel)]="formData.contactPerson" required>
+            </div>
+            
+            <div class="col-12 col-md-6">
+              <label class="form-label">Mobile number <span class="text-danger">*</span></label>
+              <input type="tel" class="form-control custom-input" name="mobile" [(ngModel)]="formData.mobile" required>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Email (optional)</label>
+              <input type="email" class="form-control custom-input" name="email" [(ngModel)]="formData.email">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ==========================================
+             3. STAFF DETAILS
+        =========================================== -->
+        <fieldset class="custom-fieldset">
+          <legend>
+            <i class="bi bi-people me-2"></i> Staff details
+          </legend>
+          
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Total number of staff</label>
+              <select class="form-select custom-input" name="totalStaff" [(ngModel)]="formData.totalStaff">
+                <option value="" disabled selected>Select</option>
+                <option value="1-50">1 - 50</option>
+                <option value="51-100">51 - 100</option>
+                <option value="101-500">101 - 500</option>
+                <option value="500+">500+</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label">Male staff (count)</label>
+              <input type="number" class="form-control custom-input" name="maleStaff" [(ngModel)]="formData.maleStaff">
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label">Female staff (count)</label>
+              <input type="number" class="form-control custom-input" name="femaleStaff" [(ngModel)]="formData.femaleStaff">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Average age of staff</label>
+              <select class="form-select custom-input" name="avgAge" [(ngModel)]="formData.avgAge">
+                <option value="" disabled selected>Select</option>
+                <option value="18-25">18 - 25</option>
+                <option value="26-35">26 - 35</option>
+                <option value="36-45">36 - 45</option>
+                <option value="45+">45+</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ==========================================
+             4. YOUR NEEDS
+        =========================================== -->
+        <fieldset class="custom-fieldset">
+          <legend>Your needs</legend>
+          
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Which tests do you need? (optional)</label>
+              <textarea class="form-control custom-input" rows="2" name="testsNeeded" [(ngModel)]="formData.testsNeeded" placeholder="e.g. annual checkup, blood tests, ECG..."></textarea>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label">Preferred date (optional)</label>
+              <input type="date" class="form-control custom-input" name="preferredDate" [(ngModel)]="formData.preferredDate">
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label">How did you hear about us?</label>
+              <select class="form-select custom-input" name="heardAboutUs" [(ngModel)]="formData.heardAboutUs">
+                <option value="" disabled selected>Select</option>
+                <option value="social">Social Media</option>
+                <option value="referral">Referral</option>
+                <option value="doctor">Doctor</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Anything else? (optional)</label>
+              <textarea class="form-control custom-input" rows="3" name="anythingElse" [(ngModel)]="formData.anythingElse"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ==========================================
+             5. SCHEDULE A MEETING
+        =========================================== -->
+        <fieldset class="custom-fieldset">
+          <legend>
+            <i class="bi bi-camera-video me-2"></i> Schedule a meeting (optional)
+          </legend>
+          
+          <p class="legend-helper-text">You can fix a meeting with our team to discuss the details.</p>
+          
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <label class="form-label">Meeting date</label>
+              <input type="date" class="form-control custom-input" name="meetingDate" [(ngModel)]="formData.meetingDate">
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label">Convenient time</label>
+              <select class="form-select custom-input" name="convenientTime" [(ngModel)]="formData.convenientTime">
+                <option value="" disabled selected>Select</option>
+                <option value="morning">Morning (9 AM - 12 PM)</option>
+                <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                <option value="evening">Evening (4 PM - 6 PM)</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label">Meeting type</label>
+              <select class="form-select custom-input" name="meetingType" [(ngModel)]="formData.meetingType">
+                <option value="" disabled selected>Select</option>
+                <option value="online">Online (Zoom/Meet)</option>
+                <option value="in-person">In-person at office</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ==========================================
+             SUBMIT BUTTON
+        =========================================== -->
+        <div class="mt-4">
+          <button type="submit" class="btn submit-btn w-100" [disabled]="submitting">
+            <i class="bi bi-send me-2"></i> {{ submitting ? 'Submitting...' : 'Send application' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>

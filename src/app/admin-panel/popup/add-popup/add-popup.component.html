@@ -1,0 +1,84 @@
+<div class="modal-content">
+    <div class="modal-header bg-light border-bottom-0 justify-content-between">
+        <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+        <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close"
+            (click)="popupModalRef.hide()">
+            <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="modal-body">
+        <div class="modal-top-form-area pb-0 pt-2">
+            <div class="col-md-12 p-4 pb-2">
+
+                <div class="row form-area">
+
+                    <!-- <div class="col-md-9">
+                        <div class="mb-3">
+                            <label for="DoctorName" class="form-label mb-1">Banner Title</label>
+                            <input type="text" class="form-control" id="exampleFormControlInput1"
+                                [(ngModel)]="popupObject.bannerTitle" placeholder="">
+                        </div>
+                    </div> -->
+
+                    <!-- <div class="col-md-3">
+                        <div class="form-group">
+
+                            <label for="bannerOrder" class="form-label mb-1">Order No</label>
+                            <input class="form-control" type="number" [(ngModel)]="popupObject.order" id="bannerOrder">
+                            
+                        </div>
+                    </div> -->
+
+                </div>
+
+            </div>
+
+            <div class="col-md-12 p-4 pt-0 pb-0">
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="form-check-label mb-1">
+                            Upload Banner Image (1920w * 700h) <sup class="text-danger">*</sup>
+                        </label>
+                        <div class="company-pic" style="box-shadow: 0px 0px 3px #c9c3c3;">
+                            <div class="com-pi-inner border-0 h-100">
+                                <img *ngIf="!popupObject.photo" src="assets/images/avr.png" style="width: 100%;" alt="logo">
+                                <img *ngIf="popupObject.photo" style="width: 100%" [src]="popupObject.photo">
+                            </div>
+                        </div>
+
+                        <button class="upload-image btn btn-info mt-3 mb-2" style="width: 200px;">
+                            <span>Upload Image</span>
+                            <!-- <input type="file" class="form-control" id="" placeholder=""> -->
+                            <!-- <input (change)="fileChangeEvent($event)" accept=".png,.jpeg,.webp,.jpg" type="file" class="form-control" id="" placeholder="" [(ngModel)]="popupObject.photo" /> -->
+                            <input
+                                (change)="fileChangeEvent($event)"
+                                accept=".png,.jpeg,.webp,.jpg"
+                                type="file"
+                                class="form-control"
+                                #fileInput
+                                placeholder=""
+                            />
+                        </button>
+                    </div>
+
+                    
+
+                    <div class="col-md-3 mt-2">
+                        <div class="form-check" style="cursor: pointer;">
+                            <input class="form-check-input" type="checkbox" [(ngModel)]="popupObject.isActive"
+                                id="activeStatus">
+                            <label class="form-check-label" for="activeStatus">
+                                Active Status
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="modal-footer bg-light footer-custom border-top-0">
+        <button type="button" class="btn btn-primary" (click)="onSave()" [disabled]="popupObject.photo == null">Save</button>
+        <button type="button" class="btn btn-danger" (click)="popupModalRef.hide()">Close</button>
+    </div>
+</div>

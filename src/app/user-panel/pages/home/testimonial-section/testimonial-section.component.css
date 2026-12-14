@@ -1,0 +1,40 @@
+::ng-deep app-testimonial-section .slick-slide{
+    box-shadow: none;
+}
+
+::ng-deep app-testimonial-section .slick-slider .slick-arrow {
+    z-index: 200;
+    background-color: var(--primary-color);
+    height: 40px;
+    width: 40px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    border-radius: 50%;
+}
+
+::ng-deep app-testimonial-section .slick-slider .slick-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    opacity: 0.2;
+    transition: 0.25s;
+}
+
+::ng-deep app-testimonial-section .slick-slider .slick-btn:hover{
+    opacity: 1;
+}
+
+::ng-deep app-testimonial-section .slick-slider .slick-btn.prev-slide {
+    position: absolute;
+    top: 50%;
+    left: 0px;
+    transform: translateY(-50%);
+}
+
+::ng-deep app-testimonial-section .slick-slider .slick-btn.next-slide {
+    position: absolute;
+    top: 50%;
+    right: 0px;
+    transform: translateY(-50%);
+}

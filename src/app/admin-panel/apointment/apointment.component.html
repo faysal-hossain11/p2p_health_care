@@ -1,0 +1,24 @@
+<div class="all-wrapper-dashboard">
+  <h2 class="all-title-dashboard">Apointment</h2>
+  <div class="row flex-column flex-lg-row block-dashboard pt-5">
+    <div class="table-responsive">
+      <div class="doctor-filter">
+        <label for="specialityName">Doctor Name: </label>
+        <!-- <input class="w-full" type="search" [(ngModel)]="docName" (ngModelChange)="searchByDocName()"> -->
+        <!-- <ng-select class="ng-select-doc-appointment w-100" [hideSelected]="true" notFoundText="No Doctor Found"
+          bindLabel="specialityName" bindValue="id" placeholder="Search Doctor Name">
+
+          <ng-option *ngFor="let doctor of doctorList" [value]="doctor.doctorName">
+            {{ doctor.doctorName }}
+          </ng-option>
+
+        </ng-select> -->
+
+        <ng-select class="ng-select-doc-appointment w-100" [items]="doctorList" bindLabel="doctorName" bindValue="id"
+          (change)="onSelectedDoctor($event)"  placeholder="Select Doctor Name">
+        </ng-select>
+      </div>
+      <table #appointTable class="row-border hover"></table>
+    </div>
+  </div>
+</div>

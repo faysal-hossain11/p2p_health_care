@@ -1,0 +1,178 @@
+<div class="modal-content">
+    <div class="modal-header bg-light border-bottom-0 justify-content-between">
+        <h4 class="modal-title" id="branchModalLabel">{{title}}</h4>
+        <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close"
+            (click)="branchModalRef.hide()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <div class="modal-top-form-area pb-0 pt-2">
+            <div class="col-md-12 p-4 pb-2">
+                <div class="row form-area">
+                    
+
+                    <div class="col-md-9">
+                            <div class="mb-3">
+                                <label for="serviceName" class="form-label mb-1">Branch Name</label>
+                                <input type="text" class="form-control" id="exampleFormControlInput1"
+                                    [(ngModel)]="branchObject.branchName" placeholder="" #nameInput="ngModel"
+                                    (ngModelChange)="branchObject.slug = slugify($event)" required minlength="3">
+                                <div *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched)"
+                                    class="text-danger">
+                                    <div *ngIf="nameInput.errors?.['required']">Name is required.</div>
+                                    <div *ngIf="nameInput.errors?.['minlength']">Name must be at least 3 characters.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="order" class="form-label mb-1">Order No</label>
+                                <input class="form-control" type="number" [(ngModel)]="branchObject.order" id="order">
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="slug" class="form-label mb-1">Slug / Link</label>
+                                <input class="form-control" type="text" [(ngModel)]="branchObject.slug" id="slug"
+                                    readonly />
+                            </div>
+                        </div>
+
+
+
+
+
+
+                    <!-- <div class="col-md-8">
+                        <div class="mb-3">
+                            <label for="branchName" class="form-label mb-1">Branch Name <sup class="text-danger">*</sup></label>
+                            <input type="text" class="form-control" id="branchName"
+                                [(ngModel)]="branchObject.branchName" placeholder="e.g. Chattogram Office">
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="branchOrder" class="form-label mb-1">Order No</label>
+                            <input class="form-control" type="number" [(ngModel)]="branchObject.order" id="branchOrder">
+                        </div>
+                    </div> -->
+
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="companyName" class="form-label mb-1">Company Name</label>
+                            <input type="text" class="form-control" id="companyName"
+                                [(ngModel)]="branchObject.companyName" placeholder="Lab Science Diagnostics">
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="address" class="form-label mb-1">Full Address</label>
+                            <textarea class="form-control" id="address" rows="2"
+                                [(ngModel)]="branchObject.address" placeholder="Enter full address..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="city" class="form-label mb-1">City</label>
+                            <input type="text" class="form-control" id="city" [(ngModel)]="branchObject.city">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="email" class="form-label mb-1">Email</label>
+                            <input type="email" class="form-control" id="email" [(ngModel)]="branchObject.email">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="managerName" class="form-label mb-1">Manager/MPO Name</label>
+                            <input type="text" class="form-control" id="managerName" [(ngModel)]="branchObject.managerName">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="designation" class="form-label mb-1">Designation</label>
+                            <input type="text" class="form-control" id="designation" [(ngModel)]="branchObject.designation" placeholder="e.g. Manager">
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="phoneNumbers" class="form-label mb-1">Phone Numbers</label>
+                            <input type="text" class="form-control" id="phoneNumbers" 
+                                [(ngModel)]="branchObject.phoneNumbers" placeholder="e.g. 01896..., 01896...">
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="mapLink" class="form-label mb-1">Google Map Embed Link</label>
+                            <input type="text" class="form-control" id="mapLink" [(ngModel)]="branchObject.mapLink">
+                        </div>
+                    </div>
+
+                    <!-- <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="aboutInfo" class="form-label mb-1">About Branch / Description</label>
+                            <textarea class="form-control" id="aboutInfo" rows="3"
+                                [(ngModel)]="branchObject.aboutInfo" placeholder="Write something about this branch..."></textarea>
+                        </div>
+                    </div> -->
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="Details" class="form-label">Description</label>
+                            <editor [init]="dischargeTinyMceSettings" [(ngModel)]="branchObject.description">
+                            </editor>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-check-label mb-1">Upload Branch Image <sup class="text-danger">*</sup></label>
+                        <div class="branch-pic" style="box-shadow: 0px 0px 3px #c9c3c3; width: 100%; height: 200px; overflow: hidden; background: #f8f9fa; border-radius: 4px;">
+                            <div class="com-pi-inner border-0 h-100 d-flex justify-content-center align-items-center">
+                                <img *ngIf="!branchObject.photo" src="assets/images/avr.png" alt="default" style="max-height: 100px; opacity: 0.5;">
+                                <img *ngIf="branchObject.photo" [src]="branchObject.photo" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-info mt-3 mb-2 w-100" style="position: relative; overflow: hidden;">
+                            <i class="fas fa-upload mr-1"></i> Choose Image
+                            <input 
+                                type="file" 
+                                (change)="fileChangeEvent($event)" 
+                                accept=".png,.jpeg,.webp,.jpg" 
+                                style="position: absolute; opacity: 0; right: 0; top: 0; width: 100%; height: 100%; cursor: pointer;"
+                            />
+                        </button>
+                    </div>
+
+                    <div class="col-md-12 mt-2">
+                        <div class="custom-control custom-switch" style="cursor: pointer;">
+                            <input type="checkbox" class="custom-control-input" id="activeStatus" 
+                                [checked]="branchObject.isActive == 1"
+                                (change)="branchObject.isActive = $any($event.target).checked ? 1 : 0">
+                            <label class="custom-control-label" for="activeStatus ">Active Status</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer bg-light border-top-0">
+        <button type="button" class="btn btn-danger mr-auto" (click)="branchModalRef.hide()">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="onSave()" 
+            [disabled]="!branchObject.branchName || !branchObject.photo">
+            <i class="fas fa-save mr-1"></i> {{ isEdit ? 'Update Branch' : 'Save Branch' }}
+        </button>
+    </div>
+</div>

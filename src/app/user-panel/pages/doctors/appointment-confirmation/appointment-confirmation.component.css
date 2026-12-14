@@ -1,0 +1,136 @@
+.appointment-confirmation-page {
+  padding: 3rem 0;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmation-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.confirmation-header {
+  padding: 2.5rem 2rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, #0b7a75, #0a5f5b);
+  color: #fff;
+}
+
+.confirmation-check {
+  font-size: 3rem;
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #fff;
+}
+
+.confirmation-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.confirmation-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.confirmation-body {
+  padding: 1.5rem 2rem 1rem;
+}
+
+.confi-modal-info-area {
+  background: #f8f9fa;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.confir-info-modal,
+.label-app-with {
+  display: block;
+}
+
+.patient-name-conf-modal {
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+.sapn-doc-name-con {
+  display: block;
+  font-weight: 600;
+  color: #0b7a75;
+}
+
+.span-successfully {
+  display: block;
+  margin-top: 0.5rem;
+  color: #198754;
+  font-weight: 600;
+}
+
+.serial-title-confi {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.serial-title-confi h6 {
+  margin: 0 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+
+.serial-title-confi p {
+  margin: 0;
+  font-weight: 700;
+  color: #0b7a75;
+}
+
+.icon-date-time {
+  color: #0b7a75;
+}
+
+.sapn-time-con {
+  margin-left: 1rem;
+}
+
+.span-consultation {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.confirmation-footer {
+  padding: 1rem 2rem 2rem;
+  text-align: center;
+}
+
+.confirmation-note {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-bottom: 1.25rem;
+}
+
+.btn-token-taken {
+  background: #0b7a75;
+  border-color: #0b7a75;
+  color: #fff;
+  padding: 0.65rem 3rem;
+  border-radius: 2rem;
+  font-weight: 600;
+}
+
+.btn-token-taken:hover,
+.btn-token-taken:focus {
+  background: #0a5f5b;
+  border-color: #0a5f5b;
+  color: #fff;
+}

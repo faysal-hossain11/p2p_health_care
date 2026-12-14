@@ -1,0 +1,266 @@
+:host {
+    display: block;
+}
+
+.join-section,
+.community-section {
+    background-color: transparent;
+}
+
+.community-section {
+    padding: var(--gap-2) 0;
+}
+
+.format-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* ================= CARD COLORS (sampled from the design) ================= */
+.theme-blue {
+    --c-from: var(--accent-color);
+    --c-to: #0d6790;
+    --c-text: #0d5d82;
+    --c-rgb: 0, 179, 240;
+}
+
+.theme-green {
+    --c-from: #3bb07a;
+    --c-to: #21694e;
+    --c-text: #1d5d46;
+    --c-rgb: 59, 176, 122;
+}
+
+.theme-coral {
+    --c-from: var(--secondary-color);
+    --c-to: #5c2a1a;
+    --c-text: var(--on-secondary-color);
+    --c-rgb: var(--secondary-color-rgb);
+}
+
+/* ================= CARD ================= */
+.format-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 24px 22px;
+    overflow: hidden;
+    border-radius: var(--radius-15);
+    border: 1px solid rgba(var(--c-rgb), .5);
+    background: linear-gradient(135deg, rgba(var(--c-rgb), .12) 0%, rgba(236, 233, 230, .7) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
+    box-shadow: 0 6px 20px rgba(15, 25, 36, .06);
+    transition: transform .3s cubic-bezier(.25, .8, .25, 1), box-shadow .3s ease, border-color .3s ease;
+}
+
+/* top color bar */
+.format-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--c-from), var(--c-to));
+}
+
+/* hover: lift + colored glow (the coral card in your screenshot is in this state) */
+.format-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--c-rgb), .8);
+    box-shadow: 0 16px 34px rgba(var(--c-rgb), .28);
+}
+
+.format-card.is-link {
+    cursor: pointer;
+}
+
+.card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--c-from), var(--c-to));
+    color: #fff;
+    font-size: 22px;
+    box-shadow: 0 6px 14px rgba(var(--c-rgb), .3);
+}
+
+.card-title {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: var(--fw-500);
+    color: var(--c-text);
+}
+
+.card-text {
+    margin: 0 0 20px;
+    font-size: var(--fs-14);
+    line-height: 1.65;
+    color: var(--dark-color);
+}
+
+/* divider + tags pinned to the bottom so all three cards line up */
+.card-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(15, 25, 36, .14);
+    font-size: 13.5px;
+    color: var(--c-text);
+}
+
+.tag+.tag::before {
+    content: "·";
+    margin: 0 6px;
+}
+
+/* stretched link (only when a route is set) */
+.card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+}
+
+.card-link:focus-visible {
+    outline: 2px solid var(--c-text);
+    outline-offset: -3px;
+}
+
+/* ================= DISCLAIMER ================= */
+.disclaimer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 28px 0 0;
+    font-size: var(--fs-14);
+    text-align: center;
+    color: var(--dark-color);
+}
+
+.disclaimer .bi {
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--info-color);
+}
+
+/* ================= DARK MODE (no dark screenshot: my guess) ================= */
+:host-context(.dark-mode) .format-card {
+    background:
+        linear-gradient(135deg, rgba(var(--c-rgb), .16) 0%, rgba(255, 255, 255, .03) 100%),
+        rgba(15, 26, 36, .6);
+    border-color: rgba(var(--c-rgb), .4);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+}
+
+:host-context(.dark-mode) .format-card:hover {
+    border-color: rgba(var(--c-rgb), .75);
+    box-shadow: 0 16px 34px rgba(var(--c-rgb), .25);
+}
+
+:host-context(.dark-mode) .card-title,
+:host-context(.dark-mode) .card-foot {
+    color: color-mix(in srgb, var(--c-from) 70%, #fff);
+}
+
+:host-context(.dark-mode) .card-foot {
+    border-top-color: rgba(255, 255, 255, .12);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 991.98px) {
+    .format-grid {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
+    .disclaimer {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .format-card {
+        transition: none;
+    }
+
+    .format-card:hover {
+        transform: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Left Column Title & Icon */
+.podcast-info-area .title-all {
+    font-size: var(--fs-28);
+    color: var(--dark-color);
+}
+
+.podcast-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Topic Cards - Light Mode */
+.topic-card {
+    background-color: rgba(252, 235, 230, 0.7);
+    border: 1px solid rgba(var(--secondary-color-rgb), 0.25);
+    color: var(--dark-color);
+    transition: all 0.2s ease-in-out;
+}
+
+.topic-card:hover {
+    border-color: var(--secondary-color);
+    transform: translateY(-1px);
+}
+
+.topic-card.active {
+    background-color: rgba(var(--secondary-color-rgb), 0.15);
+    border-color: var(--secondary-color);
+}
+
+/* Dark Mode Overrides */
+:host-context(.dark-mode) .topic-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+:host-context(.dark-mode) .topic-card:hover {
+    border-color: rgba(var(--primary-color-rgb), 0.4);
+}
+
+:host-context(.dark-mode) .topic-card.active {
+    background-color: rgba(var(--primary-color-rgb), 0.15);
+    border-color: var(--primary-color);
+}
+
+/* Utilities */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+
+
+/* :host-context(.dark-mode) .topic-card {
+
+} */

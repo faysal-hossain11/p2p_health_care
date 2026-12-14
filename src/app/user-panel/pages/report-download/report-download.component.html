@@ -1,0 +1,131 @@
+<div class="py-5 min-vh-100">
+  <div class="container px-3">
+    <div class="mx-auto" style="max-width: 580px;">
+      
+      <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10 text-success mb-3" style="width: 64px; height: 64px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        </div>
+        <h1 class="h2 fw-bold text-body-emphasis mb-2">Find Report</h1>
+        <p class="muted-text-color small">View the report by verifying the OTP with your phone number.</p>
+      </div>
+
+      <div class="d-flex align-items-center justify-content-center gap-2 mb-4">
+        <div class="d-flex align-items-center gap-2">
+          <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold transition"
+               [ngClass]="step >= 1 ? 'bg-info text-white' : 'bg-secondary-subtle muted-text-color'"
+               style="width: 32px; height: 32px; font-size: 14px;">
+            1
+          </div>
+          <span class="small fw-medium muted-text-color d-none d-sm-inline">Phone number</span>
+          <div class="transition" [ngClass]="step >= 2 ? 'bg-info' : 'bg-secondary-subtle'" style="width: 32px; height: 2px;"></div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold transition"
+               [ngClass]="step >= 2 ? 'bg-info text-white' : 'bg-secondary-subtle muted-text-color'"
+               style="width: 32px; height: 32px; font-size: 14px;">
+            2
+          </div>
+          <span class="small fw-medium muted-text-color d-none d-sm-inline">OTP</span>
+          <div class="bg-secondary-subtle" style="width: 32px; height: 2px;"></div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold bg-secondary-subtle muted-text-color"
+               style="width: 32px; height: 32px; font-size: 14px;">
+            3
+          </div>
+          <span class="small fw-medium muted-text-color d-none d-sm-inline">Report</span>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4 bg-body">
+        <div class="card-body p-4 p-md-5">
+          
+          <form *ngIf="step === 1" [formGroup]="phoneForm" (ngSubmit)="sendOtp()">
+            <h2 class="h6 fw-bold text-dark mb-3">Enter your phone number.</h2>
+            <div class="d-flex flex-column flex-sm-row gap-3">
+              <div class="position-relative flex-grow-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="position-absolute start-0 top-50 translate-middle-y ms-3 muted-text-color"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <input
+                  type="tel"
+                  formControlName="phoneNumber"
+                  (input)="validateNumberInput($event, 'phone')"
+                  maxLength="11"
+                  class="form-control ps-5 input-custom-height bg-transparent"
+                  placeholder="01XXXXXXXXX"
+                  style="border-radius: var(--radius-10)"
+                />
+              </div>
+              <button
+                type="submit"
+                [disabled]="phoneForm.invalid"
+                class="brand-btn brand-btn-info px-3 fs-14"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                Send OTP
+              </button>
+            </div>
+            <p class="muted-text-color tracking-wide xsmall-text mt-3 mb-0">A 6-digit OTP will be sent to your number.</p>
+          </form>
+
+          <div *ngIf="step === 2">
+            <button
+              type="button"
+              (click)="goBack()"
+              class="btn btn-link text-decoration-none muted-text-color p-0 mb-3 d-flex align-items-center gap-1.5 small fw-medium transition"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              Go Back
+            </button>
+            
+            <h2 class="h6 fw-bold text-body mb-1">Provide OTP Code</h2>
+            <p class="muted-text-color small mb-4">
+              <span class="font-monospace text-body-emphasis fw-semibold">
+                {{ phoneForm.get('phoneNumber')?.value }}
+              </span> OTP has sent to this number
+            </p>
+
+            <form [formGroup]="otpForm" (ngSubmit)="verifyOtp()">
+              <div class="d-flex flex-column flex-sm-row gap-3">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength="6"
+                  placeholder="000000"
+                  formControlName="otpCode"
+                  (input)="validateNumberInput($event, 'otp')"
+                  class="form-control text-center fs-4 fw-bold font-monospace otp-tracking-input input-custom-height bg-transparent"
+                />
+                <button
+                  type="submit"
+                  [disabled]="otpForm.invalid"
+                  class="btn btn-success d-inline-flex align-items-center justify-content-center gap-2 input-custom-height px-4 fw-medium shadow-sm"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  Verify
+                </button>
+              </div>
+            </form>
+
+            <div class="d-flex align-items-center justify-content-between mt-4 pt-3 border-top border-light-subtle">
+              <p class="muted-text-color xsmall-text mb-0">Didn't get an OTP?</p>
+              <button
+                type="button"
+                [disabled]="isTimerActive"
+                (click)="resendOtp()"
+                class="btn btn-link text-decoration-none text-success fw-semibold p-0 xsmall-text shadow-none"
+                [class.text-muted]="isTimerActive"
+              >
+                {{ isTimerActive ? 'Send Again (' + timerValue + 's)' : 'Send Again' }}
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

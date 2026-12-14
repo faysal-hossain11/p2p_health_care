@@ -1,0 +1,141 @@
+<form class="ng-pristine ng-valid" (ngSubmit)="f.form.valid && onSaveSchedule(f)" name="form" #f="ngForm" novalidate>
+    <fieldset class="border p-2 pt-4" style="background: #F5F5F5;">
+        <legend class="w-auto legend-title">Shift Detail</legend>
+        <div class="row">
+            <div class="col-md-6 row">
+                <div class="col-4 pt-1 pr-0 text-end">
+                    <label for="shiftType">Shift Type: </label>
+                </div>
+                <div class="col-8">
+
+                    <ng-select class="mb-1" 
+                        *ngIf="shiftList?.length > 0"
+                        name="shift" 
+                        [items]="shiftList" 
+                        bindLabel="shiftName" 
+                        bindValue="shiftNo"
+                        (ngModelChange)="onChangeShift($event)" 
+                        [ngModel]="doctorScheduleModel.shiftNo"
+                    ></ng-select>
+
+                </div>
+            </div>
+            <div class="col-md-6 text-center pl-3 colorTime">{{scheduleTime}}</div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 row align-items-center mb-2">
+                <div class="col-4 pt-1 pr-0 text-end">
+                    <label for="StartDate" class="text-end form-label">Start Date: </label>
+                </div>
+                <div class="col-8">
+                    <input type="text" required placeholder="Start Date" class="form-control datepicker"
+                        name="startDate" bsDatepicker [minDate]="startDate" [(ngModel)]="doctorScheduleModel.startDate"
+                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" />
+
+                    <!-- <input type="text" required placeholder="Start Date" class="form-control datepicker"
+                        name="startDate" bsDatepicker [minDate]="startDate" [(ngModel)]="doctorScheduleModel.startDate"
+                        (ngModelChange)="onStartDateChange()" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                        autocomplete="off" /> -->
+                </div>
+
+                <div class="col-4 pt-1 pr-0 text-end">
+                    <label for="StartTime form-label">Start Time: </label>
+                </div>
+                <div class="col-8">
+
+                    <timepicker [(ngModel)]="doctorScheduleModel.stime" name="stime" placeholder="HH:MM ...">
+                    </timepicker>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 row align-items-center mb-2">
+                <div class="col-4 pt-1 pr-0 text-right">
+                    <label for="shiftType">End Date: </label>
+                </div>
+                <div class="col-8">
+                    <!-- <input type="text" required placeholder="End Date" class="form-control datepicker" name="endDate"
+                        bsDatepicker [minDate]="startDate" [(ngModel)]="doctorScheduleModel.endDate"
+                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" /> -->
+                    <input type="text" required placeholder="End Date" class="form-control datepicker" name="endDate"
+                        bsDatepicker [minDate]="startDate" [maxDate]="maxEndDate"
+                        [(ngModel)]="doctorScheduleModel.endDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                        autocomplete="off" />
+
+                </div>
+                <div class="col-4 pt-1 pr-0 text-right">
+                    <label for="shiftType form-label">End Time: </label>
+                </div>
+                <div class="col-8">
+                    <timepicker [(ngModel)]="doctorScheduleModel.etime" name="etime" placeholder="HH:MM ...">
+                    </timepicker>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="border p-2 pt-4 mt-4">
+        <legend class="w-auto legend-title mb-0">Other Breakdown</legend>
+
+        <div class="row g-3">
+            <!-- <div class="col-md-4">
+            <div class="breakdown">
+                <label for="duration" class="text-right font-14px">Avg. Duration:</label>
+                <input type="text" 
+                    class="form-control" 
+                    [(ngModel)]="doctorScheduleModel.avgDurationMin" 
+                    name="avgDurationMin">
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="breakdown">
+                <label for="avgLoad" class="text-right font-14px">Avg. Load:</label>
+                <input type="text" 
+                    class="form-control" 
+                    [(ngModel)]="doctorScheduleModel.avgLoadPerDay" 
+                    name="avgLoadPerDay">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="breakdown">
+                <label for="blockLoad" class="text-right font-14px">Block Load:</label>
+                <input type="text" 
+                    class="form-control" 
+                    [(ngModel)]="doctorScheduleModel.blockLoad" 
+                    name="blockLoad">
+            </div>
+        </div> -->
+
+            <div class="col-12 px-1 mt-4">
+                <div class="calendarFooter border border-bottom-0 row">
+                    <div class="col-12 my-3 d-flex align-items-center justify-content-center ">
+                        <label for="weekdays" class="pr-0 text-right"><strong
+                                class="weekS">Weekdays:</strong>&nbsp;</label>
+
+                        <div class="form-check form-check-inline ml-2" *ngFor="let n of names">
+                            <input type="checkbox" [(ngModel)]="n.selected" name="names"
+                                (change)="checkIfAllSelected();" class="form-check-input" [id]="n.name">
+                            <label class="form-check-label" [attr.for]="n.name">{{n.name}}</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input type="checkbox" [(ngModel)]="selectedAll" name="selectedAll" (change)="selectAll();"
+                                id="selectAll" />
+                            <label class="form-check-label" for="selectAll">All</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </fieldset>
+    <div class="modal-footer footer-custom border-top-0">
+        <!-- <button type="button" class="btn btn-primary" (click)="onSave()">Save</button>
+    <button type="button" class="btn btn-danger">Close</button> -->
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-danger" (click)="doctbsModalRef.hide()">Close</button>
+    </div>
+
+</form>

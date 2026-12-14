@@ -1,0 +1,25 @@
+<div class="all-wrapper-dashboard">
+  <h2 class="all-title-dashboard">Doctors List</h2>
+  <div class="crud-area">
+    <button class="btn btn-info" (click)="addDoctorModal()"><i class="fa-solid fa-square-plus"></i></button>
+    <button class="btn btn-warning" (click)="editDoctorModal()"><i class="fa-solid fa-pen-to-square"></i></button>
+    <button class="btn btn-danger" (click)="deleteDoctor()"><i class="fa-solid fa-trash"></i></button>
+  </div>
+  <div class="row flex-column flex-lg-row block-dashboard pt-5">
+    <table id="doctors-table" class="row-border hover">
+
+      <div class="doctor-filter">
+        <label for="department">Department: </label>
+        <!-- <input class="w-full" type="search"> -->
+        <ng-select class="ng-select-doc-appointment w-100" [hideSelected]="true" notFoundText="No specialization Found"
+          bindLabel="department" bindValue="id" name="department" [clearable]="false" placeholder="Select Department">
+          <ng-option *ngFor="let department of departmentList" [value]="department.deptName">
+            {{ department.deptName }}
+          </ng-option>
+        </ng-select>
+      </div>
+
+    </table>
+  </div>
+
+</div>

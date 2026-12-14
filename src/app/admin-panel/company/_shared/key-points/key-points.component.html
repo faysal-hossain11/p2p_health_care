@@ -1,0 +1,206 @@
+<div class="all-wrapper-dashboard">
+	<div class="row flex-column flex-lg-row block-dashboard">
+		<div class="col-12">
+			<form #visionKeyPointsForm="ngForm" (ngSubmit)="onKeyPointsSave()">
+				<div class="card">
+					<div class="card-header border-bottom d-flex justify-content-between align-items-center">
+						<h3 class="h3 fw-bold mb-0">Key Points</h3>
+
+					</div>
+
+					<div class="card-body">
+						<div class="row">
+							<div class="col-md-4 rounded border py-3">
+
+								<div class="mb-3 key-point-image-upload">
+									<label class="form-label">Image</label>
+									<div class="company-pic" [class.green-border]="keyObject.photo">
+										<div class="com-pi-inner">
+											<img *ngIf="!keyObject.photo" src="assets/images/img-placeholder.png" alt="Image preview">
+											<img *ngIf="keyObject.photo" [src]="keyObject.photo" alt="Key point image preview">
+
+											<div class="com-image-wrapper">
+												<label class="image-dropzone" (dragover)="onImageDragOver($event)"
+													(drop)="onImageDrop($event)">
+													<div class="dropzone-content">
+														<div class="dropzone-title">Drag & Drop Image</div>
+														<div class="dropzone-subtitle">or click to upload</div>
+													</div>
+													<input #keyPointFileInput type="file" class="dropzone-input"
+														(change)="fileChangeEvent($event)" accept="image/jpeg,image/png">
+												</label>
+											</div>
+										</div>
+									</div>
+									<button *ngIf="keyObject.photo" type="button" class="btn btn-sm btn-outline-danger mt-2"
+										(click)="resetKeyPointImage()">Remove Image</button>
+								</div>
+
+								<div class="row">
+									<div class="col-12">
+										<div class="icon-area mb-3 p-3 border-bottom">
+											<label class="form-label">Add Icon <span class="text-danger">*</span></label>
+
+											<div class="mb-2 d-flex align-items-center">
+												<div class="key-icon icon-preview p-2 me-3"
+													style="font-size: 30px; min-width: 50px; text-align: center;">
+													<i [class]="keyObject.icon"></i>
+												</div>
+												<input type="text" class="form-control" name="icon" #keyicon="ngModel"
+													[(ngModel)]="keyObject.icon" required (input)="extractIconClass($event)"
+													placeholder="Paste icon code or class (e.g. fa-solid fa-house)">
+											</div>
+											<small class="text-danger small d-block text-end"
+												*ngIf="keyicon.invalid && (keyicon.dirty || keyicon.touched)">
+												Icon is required.
+											</small>
+											<small class="text-muted">Paste your icon tag (e.g. &lt;i class="fa-solid
+												fa-house"&gt;&lt;/i&gt;)</small>
+										</div>
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="col-md-10">
+										<div class="mb-3">
+											<label for="lookupTitle" class="form-label">Title</label>
+											<input type="text" name="keyTitle"
+												class="form-control form-control-sm rounded" id="keyTitle"
+												[(ngModel)]="keyObject.keyTitle" placeholder="Enter the title">
+										</div>
+									</div>
+
+									<div class="col-md-2">
+										<div class="mb-3">
+											<label class="form-label">Order No</label>
+											<input type="number" name="orderNo" steps="1" min="0"
+												class="form-control form-control-sm rounded" [(ngModel)]="keyObject.orderNo"
+												placeholder="">
+										</div>
+									</div>
+
+									<div class="col-md-12">
+										<div class="mb-3">
+											<label class="form-label">Short Description</label>
+											<textarea name="shortDescription" [(ngModel)]="keyObject.shortDescription"
+												class="w-100 form-control form-control-sm"
+												rows="2"></textarea>
+											<!-- <div class="text-danger small mt-1"
+												*ngIf="keyPointShortDesc.invalid && (keyPointShortDesc.dirty || keyPointShortDesc.touched)">
+												Short Description is required.
+											</div> -->
+										</div>
+									</div>
+
+								</div>
+
+								<div class="row align-items-end">
+									<div class="col-md-8">
+										<div class="form-check form-switch">
+											<input class="form-check-input mt-1" name="activeStatus"
+												[(ngModel)]="keyObject.activeStatus" type="checkbox" role="switch"
+												id="switchCheckChecked" style="font-size: 16px;">
+											<label class="form-check-label" for="switchCheckChecked">Active
+												Status</label>
+										</div>
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="col-12 d-flex align-items-center justify-content-end">
+
+										<button type="button" class="btn btn-outline-warning me-3" style="min-width: 120px;" (click)="makeFormEmpty()">
+											<i class="fa-solid fa-arrow-rotate-left"></i> Clear Form </button>
+
+
+										<button type="submit" class="btn btn-primary" style="min-width: 150px"
+											[disabled]="visionKeyPointsForm.invalid">
+											<i class="fa-solid fa-floppy-disk"></i>
+											Save Changes
+										</button>
+									</div>
+								</div>
+
+							</div>
+
+
+
+
+							<div class="col-md-8">
+								<div class="card border">
+									<div class="card-header px-3 bg-light">
+										<h5 class="card-title fw-bold mb-0">Key Points List</h5>
+									</div>
+									<table class="table table-striped keypoint-table">
+										<thead>
+											<tr>
+												<th class="text-center" style="width:40px;">SL</th>
+												<th class="text-center" style="width:80px;">Icon</th>
+												<th class="text-center" style="width:90px;">Photo</th>
+												<th style="width:180px;">Title</th>
+												<th>Short Description</th>
+												<th class="text-center" style="width:60px;">Order</th>
+												<th class="text-center" style="width:80px;">Status</th>
+												<th class="text-center" style="width:120px;">Actions</th>
+											</tr>
+										</thead>
+										
+										<tr *ngIf="!keyObjectGrid || keyObjectGrid.length == 0">
+											<td colspan="8" class="text-center">No Data Found</td>
+										</tr>
+										@if(keyObjectGrid && keyObjectGrid.length > 0){
+											<tbody>
+												@for (keypoints of keyObjectGrid; let i = $index; track keypoints.id; ) {
+													<tr>
+														<td class="text-center">{{i + 1}}</td>
+														<td class="text-center">
+															<!-- <div class="key-icon icon-preview p-2 me-3" style="font-size: 30px; min-width: 50px; text-align: center;"> -->
+															<i [class]="keypoints.icon"></i>
+															<!-- </div> -->
+														</td>
+														<td class="text-center">
+															<img *ngIf="keypoints.photo" [src]="keypoints.photo"
+																alt="Key point" class="keypoint-photo">
+															<span *ngIf="!keypoints.photo" class="text-muted">—</span>
+														</td>
+														<td>{{keypoints.keyTitle}}</td>
+														<td>{{keypoints.shortDescription}}</td>
+														<td class="text-center">{{keypoints.orderNo}}</td>
+														<td class="status text-center">
+															@if(keypoints.activeStatus){
+																<span class="active">Active</span>
+															}
+															@else {
+																<span class="inactive">Inactive </span>
+															}
+														</td>
+														<td class="table-action text-center">
+
+															<a class="icon-link icon-link-hover p-1 me-1" (click)="$event.preventDefault(); keyPointEdit(keypoints.id)"
+																style="--bs-icon-link-transform: translate3d(0, -.125rem, 0);" href="#">
+																<i class="bi bi-pen-fill"></i>
+															</a>
+
+															<a class="icon-link icon-link-hover p-1" (click)="$event.preventDefault(); keyPointRemove(keypoints.id)"
+																style="--bs-icon-link-transform: translate3d(0, -.125rem, 0);" href="#">
+																<i class="bi bi-trash-fill"></i>
+															</a>
+
+														</td>
+													</tr>
+												}
+											</tbody>
+										}
+									</table>
+								</div>
+
+
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

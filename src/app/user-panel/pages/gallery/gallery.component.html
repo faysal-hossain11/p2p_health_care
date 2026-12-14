@@ -1,0 +1,119 @@
+<app-subpages-header [breadcrumb]="'Media Archive'" [title]="'Media Archive'"
+    [description]="'Photos of our lab, branches and events'"
+    [bgImage]="'assets/images/headers/media-archive.jpg'"></app-subpages-header>
+
+<app-section-layout [title]="'Gallery'" [subtitle]="''"
+    [applyGlassBgEffect]="false">
+    <section id="gallery" class="section">
+        <div class="container-xl container-fluid">
+
+            <!-- <div class="text-center mb-5">
+            <div
+                class="inline-badge bg-primary-subtle text-primary d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1 text-xs fw-medium mb-3">
+                <i class="bi bi-image"></i>
+                <span>Gallery</span>
+            </div>
+            <h2 class="fw-500 heading-dark text-2xl text-md-3xl text-lg-4xl">
+                Image Gallery
+            </h2>
+        </div> -->
+
+            <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center mb-5">
+                @for (item of photoGallery; track $index) {
+                <div class="col" *ngIf="item.activeStatus">
+                    <a [href]="item.photo" data-lightbox="roadtrip" class="text-decoration-none d-block">
+                        <div
+                            class="position-relative gallery-card overflow-hidden rounded-4 border-0 shadow-sm cursor-pointer">
+                            <img [src]="item.photo" [alt]="item.mediaTitle"
+                                class="w-100 object-cover gallery-img transition-all" loading="lazy">
+                            <div
+                                class="absolute-overlay position-absolute bottom-0 start-0 end-0 d-flex align-items-end px-4 pb-3">
+                                <p class="text-white text-sm fw-medium mb-0 tracking-wide gallery-title">
+                                    {{ item.mediaTitle }}
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                }
+            </div>
+        </div>
+    </section>
+</app-section-layout>
+
+<section id="gallery" class="section bg-light-subtle">
+    <div class="container-xl container-fluid mb-3 mb-lg-4">
+
+        <div class="text-center mb-5">
+            <div
+                class="inline-badge bg-primary-subtle text-primary d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1 text-xs fw-medium mb-3">
+                <i class="bi bi-camera-reels"></i>
+                <span>Gallery</span>
+            </div>
+            <h2 class="fw-500 heading-dark text-2xl text-md-3xl text-lg-4xl">
+                Video Gallery
+            </h2>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+            @for (item of videoGallery; track $index) {
+            <div class="col" *ngIf="item.activeStatus">
+
+                <div class="position-relative gallery-card overflow-hidden rounded-4 border-0 shadow-sm cursor-pointer"
+                    (click)="openVideo(item)">
+
+                    @if (item.isYoutube) {
+                    <div class="youtube-thumb-wrapper position-relative cursor-pointer w-100 h-100">
+                        <img [src]="getYoutubeThumbnail(item.video)" [alt]="item.mediaTitle"
+                            class="w-100 object-cover gallery-img transition-all" loading="lazy">
+                        <div class="play-button-overlay position-absolute top-50 start-50 translate-middle">
+                            <i class="bi bi-play-circle-fill" style="font-size: 3rem; color: #fff;"></i>
+                        </div>
+                    </div>
+                    } @else {
+                    <div class="video-thumb-wrapper position-relative cursor-pointer w-100 h-100">
+                        <video #cardVideo class="icon-img" muted loop playsinline preload="auto" crossorigin="anonymous"
+                            (mouseenter)="playPreview($event)" (mouseleave)="pausePreview($event)">
+                            <source [src]="getVideoUrl(item.video)" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="play-button-overlay position-absolute top-50 start-50 translate-middle">
+                            <i class="bi bi-play-circle-fill" style="font-size: 3rem; color: #fff;"></i>
+                        </div>
+                    </div>
+                    }
+
+                    <div class="absolute-overlay position-absolute bottom-0 start-0 end-0 d-flex align-items-end p-4">
+                        <p class="text-white text-sm fw-medium mb-0 tracking-wide gallery-title">
+                            {{ item.mediaTitle }}
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+            }
+        </div>
+
+        <!-- Video Play Modal -->
+        <div class="video-modal-backdrop position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+            *ngIf="isModalOpen" (click)="closeVideo()" style="background: rgba(0,0,0,0.85); z-index: 1050;">
+
+            <div class="video-modal-content position-relative" style="width: 90%; max-width: 900px;"
+                (click)="$event.stopPropagation()">
+
+                <button type="button" class="btn-close btn-close-white position-absolute" style="top: -40px; right: 0;"
+                    (click)="closeVideo()" aria-label="Close"></button>
+
+                <div class="ratio ratio-16x9">
+                    <iframe *ngIf="selectedItem?.isYoutube" [src]="selectedEmbedUrl" frameborder="0"
+                        allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+                    <video *ngIf="!selectedItem?.isYoutube" [src]="selectedVideoUrl" controls autoplay
+                        crossorigin="anonymous" style="width:100%; height:100%;"></video>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>

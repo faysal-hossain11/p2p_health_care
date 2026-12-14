@@ -1,0 +1,41 @@
+<div class="col-md-12 p-4">
+  <div class="row form-area">
+    <div class="col-md-12">
+      <div class="mb-3">
+        <label for="DoctorName" class="form-label">Special Achievement</label>
+        <textarea class="form-control" id="" rows="2" [(ngModel)]="detailsInfo.achivement"></textarea>
+      </div>
+    </div>
+    <div class="col-md-12">
+      <div class="mb-3">
+        <label for="DoctorName" class="form-label">Success Story</label>
+        <textarea class="form-control" id="" rows="2" [(ngModel)]="detailsInfo.successStory"></textarea>
+      </div>
+    </div>
+    <div class="col-md-12">
+      <div class="mb-3">
+        <label for="DoctorName" class="form-label">Training/Conference</label>
+        <textarea class="form-control" id="" rows="2" [(ngModel)]="detailsInfo.trainingConference"> </textarea>
+      </div>
+    </div>
+    <div class="col-md-12">
+      <div class="mb-3">
+        <label for="DoctorName" class="form-label">Research & Publication</label>
+        <textarea class="form-control" id="" rows="2" [(ngModel)]="detailsInfo.researchPublication"></textarea>
+      </div>
+    </div>
+
+    <div class="col-md-12">
+      <div>
+        <label for="Address" class="form-label">Others</label>
+        <editor [init]="dischargeTinyMceSettings" [(ngModel)]="detailsInfo.others"></editor>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer footer-custom border-top-0">
+    <button type="button" class="btn btn-primary" (click)="onSave()">Save</button>
+    <button type="button" class="btn btn-danger" (click)="doctbsModalRef.hide()">Close</button>
+  </div>
+
+</div>

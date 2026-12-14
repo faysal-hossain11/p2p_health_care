@@ -1,0 +1,94 @@
+<app-subpages-header 
+    [breadcrumb]="'Our Services'"
+    [title]="'Our Services'"
+    [description]="'Complete Diagnostic Services with Cutting-Edge Technology'"
+    [bgImage]="'assets/images/headers/services-hero.webp'"
+>
+
+    <div class="d-flex mt-3">
+        <span class="badge rounded-pill chip chip-default">{{services.length}} Departments</span>
+        
+        <span class="badge rounded-pill chip chip-default">48+ Tests</span>
+    </div>
+</app-subpages-header>
+
+
+<div class="container ">
+    <div class="search-container">
+        <div class="search-item input-box">
+            <div class="input-group-custom">
+                <i class="bi bi-search search-icon"></i>
+                <input type="text" placeholder="Search here..." class="card-bg-white" [(ngModel)]="searchQuery"/>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- services -->
+<div class="section">
+
+    <div class="service-list-section">
+        <div class="container-xl container-fluid">
+            <div class="row g-4">
+                <ng-container *ngFor="let service of filteredServices; let i = index">
+                    <div class="col-12 col-lg-6" *ngIf="service.isActive">
+                        <app-diagnostic-card
+                            [data]="{
+                                title: service.title,
+                                description: service.desc,
+                                icon: service.icon,
+                                image: service.photo,
+                                items: service.items,
+                                slug: service.slug
+                            }"
+                            [expanded]="i === 0"
+                        ></app-diagnostic-card>
+                    </div>
+                </ng-container>
+
+                <div class="col-12 text-center py-5" *ngIf="filteredServices.length === 0">
+                    <p class="muted-text-color mb-0">No services found matching "{{ searchQuery }}".</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<section class="section night-lab-promo border-top border-secondary-subtle" aria-labelledby="night-lab-promo-title">
+    <div class="container-xl container-fluid">
+        <div class="night-lab-promo-content">
+            <img
+                class="night-lab-promo-image"
+                src="assets/images/headers/night-lab-hero.jpg"
+                alt="Nighttime diagnostic services with CT equipment and healthcare staff"
+                loading="lazy"
+            >
+            <div class="night-lab-promo-copy">
+                <p class="night-lab-promo-hours mb-2">11 PM — 7 AM</p>
+                <h2 id="night-lab-promo-title" class="night-lab-promo-title mb-3">Night Lab</h2>
+                <p class="night-lab-promo-description mb-3">
+                    Overnight diagnostic support with CT, ECG, pathology tests, X-ray and ultrasound.
+                </p>
+                <a class="btn night-lab-promo-button" routerLink="/night-lab">Explore Night Lab</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="section border-top border-secondary-subtle">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="section-title fw-400 fs-4">Can't find the test you need?</h2>
+                <p class="section-description muted-text-color mb-4">Call our hotline, we're here to help</p>
+                <a [href]="'tel:'+companyData.hotline" class="btn brand-btn brand-btn-info lh-base inline-flex align-items-center justify-content-center gap-2 px-4 py-2 fw-medium transition-all shadow-sm" >
+                    <i class="bi bi-telephone cta-phone-icon me-1"></i>
+                    <span>Book a Test</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

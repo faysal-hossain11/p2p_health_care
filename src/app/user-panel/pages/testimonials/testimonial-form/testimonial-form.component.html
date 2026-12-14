@@ -1,0 +1,92 @@
+<div class="review-shell">
+
+    <header class="review-head">
+        <h2 class="review-title">
+            <i class="bi bi-hand-thumbs-up"></i>
+            <span>Tell us about your experience</span>
+        </h2>
+        <p class="review-subtitle">
+            Whether it went well or not so well, your feedback helps us improve our care.
+        </p>
+    </header>
+
+    <form class="review-card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <h3 class="card-title">Share your experience</h3>
+        <p class="card-subtitle">
+            Tell us what went well — add your name and phone number so we can reach you.
+        </p>
+
+        <!-- everything locks while the request is running -->
+        <fieldset class="form-body" [disabled]="submitting">
+
+            <!-- name + phone -->
+            <div class="field-row">
+                <div class="field">
+                    <label class="field-label" for="rv-name">Name <span class="req" aria-hidden="true">*</span></label>
+                    <input id="rv-name" type="text" class="field-control" formControlName="name" maxlength="100"
+                        autocomplete="name" placeholder="Your name" aria-required="true"
+                        [class.is-invalid]="invalid('name')" [attr.aria-invalid]="invalid('name')"
+                        [attr.aria-describedby]="invalid('name') ? 'rv-name-error' : null">
+                    <p class="field-error" id="rv-name-error" role="alert" *ngIf="invalid('name')">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <span>Please enter your name.</span>
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="rv-phone">Phone number (optional)</label>
+                    <input id="rv-phone" type="tel" inputmode="tel" class="field-control" formControlName="phone"
+                        maxlength="14" autocomplete="tel" placeholder="01XXXXXXXXX"
+                        [class.is-invalid]="invalid('phone')" [attr.aria-invalid]="invalid('phone')"
+                        [attr.aria-describedby]="invalid('phone') ? 'rv-phone-error' : null">
+                    <p class="field-error" id="rv-phone-error" role="alert" *ngIf="invalid('phone')">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <span>Enter a valid mobile number, e.g. 01XXXXXXXXX.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- rating -->
+            <div class="field">
+                <span class="field-label" id="rv-rating-label">Rating</span>
+                <div class="stars" role="radiogroup" aria-labelledby="rv-rating-label" (mouseleave)="hover = 0"
+                    (keydown)="onStarKey($event)">
+                    <button *ngFor="let s of stars" type="button" class="star-btn" role="radio" [attr.data-star]="s"
+                        [attr.aria-checked]="rating === s"
+                        [attr.tabindex]="rating === s || (rating === 0 && s === 1) ? 0 : -1"
+                        [attr.aria-label]="s + ' out of 5'" (click)="setRating(s)" (mouseenter)="hover = s">
+                        <i class="bi" [ngClass]="s <= (hover || rating) ? 'bi-star-fill' : 'bi-star'"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- review text -->
+            <div class="field">
+                <label class="field-label" for="rv-review">Your review <span class="req"
+                        aria-hidden="true">*</span></label>
+                <textarea id="rv-review" class="field-control" rows="4" formControlName="review"
+                    placeholder="What did you like about our service?" aria-required="true" [attr.maxlength]="maxReview"
+                    [class.is-invalid]="invalid('review')" [attr.aria-invalid]="invalid('review')"
+                    [attr.aria-describedby]="invalid('review') ? 'rv-review-error' : null"></textarea>
+                <div class="field-foot">
+                    <p class="field-error" id="rv-review-error" role="alert" *ngIf="invalid('review')">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <span>Please write your review.</span>
+                    </p>
+                    <span class="char-count" [class.near]="reviewLength >= maxReview * 0.9 && reviewLength < maxReview"
+                        [class.at-limit]="reviewLength >= maxReview">
+                        {{ reviewLength }}/{{ maxReview }}
+                    </span>
+                </div>
+            </div>
+
+        </fieldset>
+
+        <button type="submit" class="brand-btn brand-btn-info submit-btn" [disabled]="submitting">
+            <span *ngIf="submitting" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+            <i *ngIf="!submitting" class="bi bi-send"></i>
+            <span>{{ submitting ? 'Submitting…' : 'Submit review' }}</span>
+        </button>
+    </form>
+
+</div>

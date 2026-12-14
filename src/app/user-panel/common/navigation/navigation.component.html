@@ -1,0 +1,110 @@
+<header class="navbar-glass border-bottom border-gray-200">
+    <div class="container d-flex align-items-center justify-content-between h-80px">
+
+        <a href="/" class="d-flex align-items-center text-decoration-none">
+            <img src="assets/images/logo.png" alt="P2P Health Care PLC" class="nav-logo">
+        </a>
+
+        <nav class="d-none d-lg-flex flex-1 justify-content-center position-relative">
+            <ul class="d-flex list-unstyled mb-0 gap-2 align-items-center">
+                <li>
+                    <a href="/" class="nav-link-custom active">Home</a>
+                </li>
+
+                <li>
+                    <button class="nav-link-custom d-flex align-items-center gap-1 border-0"
+                        (click)="toggleMenu('services', $event)" [class.text-dark]="activeMenu === 'services'">
+                        Services
+                        <i class="bi bi-chevron-down chevron-icon" [class.rotate]="activeMenu === 'services'"></i>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="nav-link-custom d-flex align-items-center gap-1 border-0"
+                        (click)="toggleMenu('contact', $event)" [class.text-dark]="activeMenu === 'contact'">
+                        Contact
+                        <i class="bi bi-chevron-down chevron-icon" [class.rotate]="activeMenu === 'contact'"></i>
+                    </button>
+                </li>
+
+                <li>
+                    <a href="/blogs" class="nav-link-custom">Blogs and videos</a>
+                </li>
+            </ul>
+
+            <div class="custom-dropdown-menu shadow-sm" *ngIf="activeMenu === 'services'"
+                (click)="$event.stopPropagation()">
+                <h6 class="dropdown-header text-muted mb-3 fs-14 fw-500">আমাদের সেবাসমূহ</h6>
+
+                <div class="d-flex flex-column gap-2">
+                    <a href="#" class="dropdown-item-custom">
+                        <div class="icon-box">
+                            <i class="bi bi-flask"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 text-dark fw-600 fs-16">সেবাসমূহ</h6>
+                            <p class="mb-0 text-muted fs-14">সকল ডায়াগনস্টিক সেবা</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="dropdown-item-custom">
+                        <div class="icon-box">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 text-dark fw-600 fs-16">হেলথ প্যাকেজ</h6>
+                            <p class="mb-0 text-muted fs-14">সাশ্রয়ী হেলথ প্যাকেজ</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="dropdown-item-custom">
+                        <div class="icon-box">
+                            <i class="bi bi-clipboard2-pulse"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 text-dark fw-600 fs-16">ডাক্তার</h6>
+                            <p class="mb-0 text-muted fs-14">বিশেষজ্ঞ ডাক্তারবৃন্দ</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="dropdown-item-custom">
+                        <div class="icon-box">
+                            <i class="bi bi-activity"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 text-dark fw-600 fs-16">সিম্পটম চেকার</h6>
+                            <p class="mb-0 text-muted fs-14">AI দিয়ে লক্ষণ বিশ্লেষণ</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="d-none d-lg-flex align-items-center gap-2">
+            <a href="/report" class="btn btn-action-outline d-flex align-items-center gap-2">
+                <i class="bi bi-file-earmark-arrow-down"></i>
+                <span>Download report</span>
+            </a>
+
+            <a href="/book"
+                class="brand-btn brand-btn-info rounded d-flex align-items-center justify-content-center text-capitalize"
+                style="padding: 8px 16px; font-size: 14px;">
+                Book a test
+            </a>
+
+            <button class="btn btn-icon d-flex align-items-center justify-content-center">
+                <i class="bi bi-bell fs-5"></i>
+            </button>
+
+            <button class="btn btn-action-outline d-flex align-items-center gap-2">
+                <i class="bi bi-person"></i>
+                <span class="text-truncate" style="max-width: 120px;">Website Develo...</span>
+            </button>
+        </div>
+
+        <button class="btn btn-icon d-lg-none d-flex align-items-center justify-content-center">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+
+    </div>
+</header>

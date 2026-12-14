@@ -1,0 +1,88 @@
+.selectedColor {
+    color: #fff !important;
+    background-color: #25a788 !important;
+}
+
+.table-custom-all th {
+    background-color: #2342a1 !important;
+    color: #fff !important;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+.table-custom-all td {
+    padding: 3px 10px;
+    font-size: 14px;
+}
+
+
+::ng-deep #companyInfoTable .description{
+    max-height: 50px;
+    overflow: hidden;
+    display: block;
+}
+
+
+::ng-deep #companyInfoTable .desc-container .read-more-btn{
+    margin-left: auto;
+    display: block;
+    padding: 2px 1px;
+    box-shadow: none!important;
+    color: #0d6efd!important;
+    text-align: right;
+}
+
+::ng-deep #companyInfoTable tr.selected td .desc-container .description{
+    max-height: 100%;
+    overflow: visible;
+}
+
+
+
+
+::ng-deep #companyInfoTable td.title,
+::ng-deep #companyInfoTable td.short-desc,
+::ng-deep #companyInfoTable td.desc span{
+    background-color: transparent!important;
+    font-size: 14px!important;
+    color: #5E6E82!important;
+}
+
+::ng-deep #companyInfoTable tr.selected td.title,
+::ng-deep #companyInfoTable tr.selected td.short-desc,
+::ng-deep #companyInfoTable tr.selected td.desc span{
+    color: #ffffff!important;
+}
+
+::ng-deep #companyInfoTable tr td.status .active{
+    display: block;
+    padding: 4px 5px;
+    color: #00894F;
+    background-color: #D9F8EB;
+    border-radius: 50px;
+    width: 70px;
+    font-size: 14px;
+    line-height: 19px;
+    margin: 0 auto;
+}
+::ng-deep #companyInfoTable tr td.status .inactive{
+    display: block;
+    padding: 4px 5px;
+    color: #AC5A2B;
+    background-color: #FDE6D8;
+    border-radius: 50px;
+    width: 70px;
+    font-size: 14px;
+    line-height: 19px;
+    margin: 0 auto;
+}
+
+
+/* ::ng-deep #companyInfoTable .read-more-btn {
+    margin-left: auto;
+    display: block;
+    padding: 2px 1px;
+    box-shadow: none!important;
+    color: #0d6efd!important;
+    text-align: right;
+} */

@@ -1,0 +1,14 @@
+<div class="all-wrapper-dashboard">
+    <h2 class="all-title-dashboard">Company Info</h2>
+    <div class="crud-area">
+        <button class="btn btn-info" (click)="addCompanyInfoModal()"><i class="fa-solid fa-square-plus"></i></button>
+
+        <button class="btn btn-warning" (click)="editCompanyInfoModal()"><i
+                class="fa-solid fa-pen-to-square"></i></button>
+        <button class="btn btn-danger" (click)="deleteCompanyInfo()"><i class="fa-solid fa-trash"></i></button>
+
+    </div>
+    <div class="row flex-column flex-lg-row block-dashboard pt-5">
+        <table id="companyInfoTable" class="row-border hover"></table>
+    </div>
+</div>

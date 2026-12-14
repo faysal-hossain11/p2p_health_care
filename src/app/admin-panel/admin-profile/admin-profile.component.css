@@ -1,0 +1,94 @@
+.card{
+    /* overflow: hidden; */
+    /* min-height: 600px; */
+    min-height: 520px;
+    background-color: #F9FAFD;
+    overflow: hidden;
+}
+
+.card-header,
+#pills-tab{
+    background-color: #FFFFFF;
+}
+
+.file-input {
+    display: inline-block;
+    text-align: left;
+    background: #fff;
+    padding: 16px;
+    width: 450px;
+    position: relative;
+    border-radius: 3px;
+}
+  
+.file-input > [type='file'] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 10;
+    cursor: pointer;
+}
+  
+.file-input > .button {
+    display: inline-block;
+    cursor: pointer;
+    background: #eee;
+    padding: 8px 16px;
+    border-radius: 2px;
+    margin-right: 8px;
+}
+  
+.file-input:hover > .button {
+    background: dodgerblue;
+    color: white;
+}
+  
+.file-input > .label {
+    color: #333;
+    white-space: nowrap;
+    opacity: .3;
+}
+  
+.file-input.-chosen > .label {
+    opacity: 1;
+}
+
+input:focus{
+    box-shadow: none;
+}
+
+
+#edit-profile .col-form-label{
+    font-size: 15px;
+    font-weight: 600;
+}
+#edit-profile sup{
+    color: red;
+}
+
+
+
+#pills-tab .nav-item button{
+    font-size: 14px;
+    padding: 8px 16px;
+    color: #252525;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show>.nav-link{
+    color: #949494;
+    /* background-color: #F2F2F2; */
+    /* background-color: #00526F; */
+    /* border-radius: 5px!important; */
+    background-color: #dddddd;
+    border-radius: 0px!important;
+}
+
+.crud-area{
+    text-align: right;
+}
+.crud-area .btn{
+    margin-left: 10px;
+}

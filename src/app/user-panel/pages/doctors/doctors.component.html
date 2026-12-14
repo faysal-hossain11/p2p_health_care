@@ -1,0 +1,141 @@
+<section class="subpage-header">
+    <div class="container-xl container-fluid h-100">
+        <app-page-intro-module
+            [alignment]="'center'"
+            [labelIcon]="'bi bi-person-square'"
+            [label]="'Our Doctors'"
+            [title]="'Expert Doctors'"
+            [subtitle]="'Book an appointment with our experienced doctors'"
+        ></app-page-intro-module>
+
+        <div class="search-container">
+            <div class="search-item input-box d-flex">
+                <div class="input-group-custom flex-grow-1">
+                    <button type="button" class="search-submit" (click)="searchDoctors()"
+                        aria-label="Search doctors">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                    </button>
+                    <input
+                        type="text"
+                        placeholder="Search here..."
+                        aria-label="Search doctors by name or specialization"
+                        class="card-bg-white me-2"
+                        [(ngModel)]="searchVal"
+                        (ngModelChange)="onSearchInputChange($event)"
+                        (keydown.enter)="searchDoctors()"
+                    />
+                </div>
+
+                <ng-select
+                    [items]="specializations"
+                    bindLabel="specializationName"
+                    bindValue="id"
+                    [(ngModel)]="selectedSpecialization"
+                    (change)="onSpecializationChange()"
+                    [clearable]="true"
+                    [searchable]="true"
+                    [clearSearch]="true"
+                    placeholder="Specialization"
+                    [ariaLabel]="'Filter doctors by specialization'"
+                    class="spec-select"
+                ></ng-select>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section doctor-list-section">
+    <div class="container-xl container-fluid">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h2 fw-bold text-primary mb-0">Doctor Consultation</h2>
+            <p class="fw-bold mb-0" *ngIf="!isLoading && pagination.totalItems">
+                Showing {{ starNo + 1 }} to {{ getPageEnd() }} of {{ pagination.totalItems }} entries
+            </p>
+        </div>
+
+        <div class="text-center py-5" *ngIf="isLoading">
+            <i class="fas fa-spinner fa-spin fa-2x text-primary" aria-hidden="true"></i>
+            <p class="muted-text-color mt-3 mb-0">Loading doctors...</p>
+        </div>
+
+        <div
+            class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-3 row-cols-xxl-4 justify-content-center"
+            *ngIf="!isLoading && doctors.length"
+        >
+            <div class="col mb-4" *ngFor="let doctor of doctors">
+                <app-doctor-card-mini [doctor]="doctor"></app-doctor-card-mini>
+            </div>
+        </div>
+
+        <div class="text-center py-5" *ngIf="!isLoading && !doctors.length" role="status">
+            <div class="mb-3">
+                <i class="fa-solid fa-user-doctor fa-3x text-muted" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-muted mb-2">No doctors found</h4>
+            <p class="muted-text-color mb-3" *ngIf="hasActiveFilter">
+                No doctor matches the current search and specialization filter.
+            </p>
+            <p class="muted-text-color mb-0" *ngIf="!hasActiveFilter">
+                Doctors are not available right now, please try again later.
+            </p>
+            <button type="button" class="btn brand-btn rounded-pill px-4 mt-3" *ngIf="hasActiveFilter"
+                (click)="clearFilters()">
+                Clear filters
+            </button>
+        </div>
+
+        <div class="doctor-pagination" *ngIf="totalPages > 1">
+            <div class="pagination-summary">
+                <span class="pagination-summary-label">Page</span>
+                <strong>{{ pagination.currentPage }}</strong>
+                <span>of {{ totalPages }}</span>
+            </div>
+
+            <nav aria-label="Doctor pages">
+                <ul class="pagination doctor-pagination-list mb-0">
+                    <li class="page-item" [class.disabled]="pagination.currentPage === 1">
+                    <button
+                        type="button"
+                        class="page-link pagination-action"
+                        [disabled]="pagination.currentPage === 1"
+                        aria-label="Go to previous page"
+                        (click)="pagePrev()"
+                    >
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                        <span class="pagination-action-text">Previous</span>
+                    </button>
+                    </li>
+
+                    <li
+                        class="page-item"
+                        *ngFor="let page of getPageArray()"
+                        [class.active]="pagination.currentPage === page"
+                    >
+                        <button
+                            *ngIf="page !== '.....'"
+                            type="button"
+                            class="page-link pagination-number"
+                            [attr.aria-label]="'Go to page ' + page"
+                            [attr.aria-current]="pagination.currentPage === page ? 'page' : null"
+                            (click)="goToPage(page)"
+                        >{{ page }}</button>
+                        <span *ngIf="page === '.....'" class="page-link pagination-ellipsis" aria-hidden="true">&hellip;</span>
+                    </li>
+
+                    <li class="page-item" [class.disabled]="pagination.currentPage === totalPages">
+                        <button
+                            type="button"
+                            class="page-link pagination-action"
+                            [disabled]="pagination.currentPage === totalPages"
+                            aria-label="Go to next page"
+                            (click)="pageNext()"
+                        >
+                            <span class="pagination-action-text">Next</span>
+                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</section>

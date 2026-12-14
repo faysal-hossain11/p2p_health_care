@@ -1,0 +1,118 @@
+<div class="modal-content">
+    <div class="modal-header bg-light border-bottom-0 justify-content-between">
+        <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+        <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close"
+            (click)="careerModalRef.hide()">
+            <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="modal-body">
+        <div class="modal-top-form-area pb-0 pt-2">
+            <div class="col-md-12 p-4">
+                <div class="row form-area">
+
+                    <!-- <div class="col-md-12">
+                        <div class="mb-4">
+                            <label for="e-tender-id" class="form-label">Career ID</label>
+                            <input type="text" class="form-control" id="e-tender-id" placeholder=""
+                                [(ngModel)]="careerObject.careerId">
+                        </div>
+                    </div> -->
+
+                    <div class="row form-area">
+                        <div class="col-md-9">
+                            <div class="mb-3">
+                                <label for="careerTitle" class="form-label mb-1">Career Title</label>
+                                <input type="text" class="form-control" id="exampleFormControlInput1"
+                                    [(ngModel)]="careerObject.careerTitle" placeholder="" #nameInput="ngModel"
+                                    (ngModelChange)="careerObject.slug = slugify($event)" required minlength="3">
+                                <div *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched)"
+                                    class="text-danger">
+                                    <div *ngIf="nameInput.errors?.['required']">Name is required.</div>
+                                    <div *ngIf="nameInput.errors?.['minlength']">Name must be at least 3 characters.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="order" class="form-label mb-1">Order No</label>
+                                <input class="form-control" type="number" [(ngModel)]="careerObject.order" id="order">
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="slug" class="form-label mb-1">Slug / Link</label>
+                                <input class="form-control" type="text" [(ngModel)]="careerObject.slug" id="slug"
+                                    readonly />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="mb-4">
+                            <label for="shortDescription" class="form-label">Short Description</label>
+                            <textarea class="form-control" id="shortDescription" rows="3"
+                                [(ngModel)]="careerObject.shortDesc"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 ">
+                        <div class="mb-4">
+                            <label for="lookupDescription" class="form-label">Description</label>
+                            <editor [init]="dischargeTinyMceSettings" [(ngModel)]="careerObject.description"> </editor>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 d-flex gap-2 mb-4">
+                        <div class="col-md-6">
+                            <div class="">
+                                <label for="e-tender-date" class="form-label text-left">Deadline</label>
+                                <input type="date" class="form-control" id="e-tender-date"
+                                    [(ngModel)]="careerObject.deadline">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="">
+                                <label for="e-tender-date" class="form-label">Address</label>
+                                <input type="text" class="form-control" id="e-tender-date" [(ngModel)]="careerObject.address">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 d-flex gap-2 mb-4">
+                        <div class="col-md-6">
+                            <div class="">
+                                <label for="e-tender-date" class="form-label text-left">Job Type</label>
+                                <input type="text" class="form-control" id="e-tender-date"
+                                    [(ngModel)]="careerObject.jobType">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="">
+                                <label for="e-tender-date" class="form-label">Department</label>
+                                <input type="text" class="form-control" id="e-tender-date"
+                                    [(ngModel)]="careerObject.department">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="flexCheckDefault"
+                                [(ngModel)]="careerObject.isActive">
+                            <label class="form-check-label" for="flexCheckDefault">
+                                Active Status
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer footer-custom border-top-0">
+        <button type="button" class="btn btn-primary" (click)="onSave()">Save</button>
+        <button type="button" class="btn btn-danger" (click)="careerModalRef.hide()">Close</button>
+    </div>
+</div>

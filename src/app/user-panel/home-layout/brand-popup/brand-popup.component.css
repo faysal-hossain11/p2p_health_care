@@ -1,0 +1,50 @@
+.popup .btn-close {
+    position: absolute;
+    top: -28px;
+    right: -28px;
+    height: 30px;
+    width: 30px;
+    background-color: white;
+    color: black;
+    background: #e4c65b;
+    opacity: 1;
+    border-radius: 50%;
+    border: 1px solid darkred;
+    transition: 0.25s;
+    font-size: 20px;
+    color: darkred;
+
+}
+
+.popup .btn-close:hover {
+    transform: scale(1.2);
+}
+
+.doctor-careg {
+    width: 800px;
+    height: 600px;
+}
+
+.doctor-careg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+@media screen and(max-width: 576px) {
+    .doctor-careg {
+        height: 300px !important;
+    }
+
+    .modal-body {
+        height: 400px !important;
+    }
+
+    .doctor-careg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+}

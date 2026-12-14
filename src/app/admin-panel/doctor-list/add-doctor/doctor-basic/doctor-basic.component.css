@@ -1,0 +1,68 @@
+.form-area label.form-label {
+    margin-bottom: 0px;
+    color: #013833;
+}
+.mb-3 {
+    margin-bottom: 13px !important;
+}
+.pl-borderr-2{
+    padding-left: 32px !important;
+    border-radius: 6px;
+}
+.upload-pic {
+    float: left;
+}
+.label-pic-custom{
+    float: left;
+}
+.upload-pic {
+    width: 170px;
+    height: 140px;
+    border: solid #c9c9c9;
+   float: left;
+    margin-left: 10px;
+    padding: 4px;background: #fff;
+    position: relative;    overflow: hidden;
+}
+img.img-profile-up {
+    width: 100%;
+    height:134px;
+    position: absolute;
+    object-fit: contain;
+    top:0px; left: 0;
+
+}
+.form-label{
+    font-weight: bold;
+}
+.row.bg-gray {
+
+    padding: 3px;
+    margin-bottom: 6px;
+    box-shadow: 0px 0px 26px #fdf7f7;
+    background: #e3e4e5;
+}
+.upload-pic button {
+    position: relative;
+    border-radius: 100px;
+    padding: 2px 20px;
+    border: solid 2px #fff;
+    box-shadow: 0px 0px 3px #beb7b7;
+    left: 50px;
+    top: 101px;
+    font-size: 13px;
+}
+.upload-pic input {
+    position: absolute;
+    left: 0px;
+    width: 100%;
+    height: 48px;
+    border: solid;
+    top: 0px; opacity: 0;
+}
+
+.required-field{
+    color: red;
+    vertical-align: super
+
+}

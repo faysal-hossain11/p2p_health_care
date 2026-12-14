@@ -1,0 +1,149 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+.corporate-program-card {
+    position: relative;
+    height: 100%;
+    min-height: 180px;
+    padding: 28px;
+    overflow: hidden;
+    border: 1px solid #d0d7df;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(34, 48, 62, 0.04);
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease,
+        background-color 220ms ease;
+}
+
+.corporate-program-card.media-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 100px;
+}
+
+.corporate-program-card.media-card .corporate-program-icon {
+    display: flex;
+    width: 70px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.corporate-program-card::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 34%;
+    height: 3px;
+    background: #aab2bd;
+    content: "";
+    transition: width 260ms ease, background-color 220ms ease;
+}
+
+
+.corporate-program-card:hover,
+.corporate-program-card:focus-within {
+    transform: translateY(-4px);
+    border-color: #b6c0cb;
+    box-shadow: 0 14px 28px rgba(34, 48, 62, 0.16);
+}
+
+.corporate-program-card:hover::before,
+.corporate-program-card:focus-within::before {
+    width: 100%;
+    background: #b6c0cb;
+}
+
+.corporate-program-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border: 1px solid #d2d8e0;
+    border-radius: 12px;
+    background: #e7ebf0;
+    color: #384657;
+    font-size: 22px;
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        color 220ms ease,
+        transform 220ms ease;
+}
+
+.corporate-program-card:hover .corporate-program-icon{
+    background: #394656;
+    color: #e4e4e4;
+}
+
+.corporate-program-title {
+    margin: 0 0 9px;
+    color: #252c35;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.corporate-program-description {
+    margin: 0;
+    color: #667181;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+:host-context(.dark-mode) .corporate-program-card {
+    border-color: #354352;
+    background: #202328;
+}
+
+:host-context(.dark-mode) .corporate-program-title {
+    color: #f0f3f6;
+}
+
+:host-context(.dark-mode) .corporate-program-description {
+    color: #b9c4cf;
+}
+
+:host-context(.dark-mode) .corporate-program-icon {
+    border-color: #394958;
+    background: #273644;
+    color: #e2e8ef;
+}
+
+:host-context(.dark-mode) .featured .corporate-program-icon,
+:host-context(.dark-mode) .corporate-program-card:hover .corporate-program-icon,
+:host-context(.dark-mode) .corporate-program-card:focus-within .corporate-program-icon {
+    border-color: #394657;
+    background: #394657;
+    color: #fff;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .corporate-program-card,
+    .corporate-program-card::before,
+    .corporate-program-icon {
+        transition: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .corporate-program-card {
+        min-height: 170px;
+        padding: 22px;
+    }
+
+    .corporate-program-icon {
+        margin-bottom: 16px;
+    }
+}

@@ -1,0 +1,169 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+.health-package-card {
+    display: flex;
+    height: 100%;
+    min-height: 440px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(220, 229, 232, 0.9);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #f1f3f4 0%, #e8e7e8 55%, #f0dfdc 100%);
+    box-shadow: 0 5px 16px rgba(34, 64, 77, 0.12);
+    transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.package-image-wrap {
+    position: relative;
+    flex: 0 0 192px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #dce9ec, #f3e8e5);
+}
+
+.package-image-wrap::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 25%;
+    background: linear-gradient(transparent, rgba(20, 42, 52, 0.24));
+    content: "";
+    pointer-events: none;
+}
+
+.package-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gender-badge {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    background-color: #1473dc;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.gender-badge.gender-female {
+    background-color: #e72e76;
+}
+
+.package-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 24px 24px 23px;
+}
+
+.package-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(224, 207, 202, 0.75);
+    color: #607082;
+    font-size: 13px;
+}
+
+.package-code {
+    color: #247cad;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.test-count {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.package-title {
+    margin: 20px 0 10px;
+    color: #263746;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.package-eligibility {
+    min-height: 21px;
+    margin: 0 0 19px;
+    color: #617488;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.package-details-button {
+    display: flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    padding: 9px 16px;
+    border-radius: 10px;
+    background-color: #ef8063;
+    color: #623e35;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all linear .3s;
+}
+
+.package-details-button:hover {
+    transform: translateY(-1px);
+    background-color: #e97154;
+    color: #fff;
+}
+
+.health-package-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(34, 64, 77, 0.18);
+}
+
+:host-context(.dark-mode) .health-package-card {
+    border-color: #273744;
+    background: linear-gradient(145deg, #182630, #1d2b35 60%, #302a2b);
+}
+
+:host-context(.dark-mode) .package-title {
+    color: #edf4f7;
+}
+
+:host-context(.dark-mode) .package-meta,
+:host-context(.dark-mode) .package-eligibility {
+    color: #b7c5cf;
+}
+
+:host-context(.dark-mode) .package-meta {
+    border-bottom-color: rgba(195, 210, 218, 0.18);
+}
+
+@media (max-width: 575.98px) {
+    .health-package-card {
+        min-height: 420px;
+    }
+
+    .package-image-wrap {
+        flex-basis: 180px;
+    }
+
+    .package-content {
+        padding: 20px;
+    }
+
+    .package-title {
+        font-size: 17px;
+    }
+}

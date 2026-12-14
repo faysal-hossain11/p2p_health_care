@@ -1,0 +1,56 @@
+<div class="page-wrapper">
+	<div class="auth-card">
+		<!-- LEFT -->
+		<div class="left-panel"
+			[style.background]="'linear-gradient(to bottom, rgba(60, 30, 100, 0.55) 0%, rgba(20, 10, 50, 0.82) 100%), url(\'assets/images/p2p-building.webp\') center/cover no-repeat'">
+
+			<div class="left-topbar">
+				<button class="back-btn" routerLink="/">Back to website &nbsp;→</button>
+			</div>
+
+			<div class="logo-center-wrapper">
+				<img src="assets/images/logo-white.png" alt="P2P Healthcare Logo" class="logo-img">
+			</div>
+
+			<div class="left-bottom">
+				<p class="tagline">P2P Health Care PLC. <br>Where Precision meets Perfection.</p>
+			</div>
+		</div>
+
+		<!-- RIGHT -->
+		<div class="right-panel">
+			<form [formGroup]="form" (ngSubmit)="onSubmit()">
+				<h1 class="form-title text-center mb-3">Sign in to Admin Panel</h1>
+
+				<div class="mb-3 d-flex flex-column">
+					<div class="input-icon-wrapper">
+						<i class="bi bi-envelope"></i>
+						<input formControlName="userName" name="user" type="text" class="form-control custom-input" placeholder="User Name" required/>
+					</div>
+					
+					<div *ngIf="isFieldInvalid('userName')">
+						<small id="userName" class="form-text text-warning authError ">Please enter a correct username.</small>
+					</div>
+				</div>
+				
+
+				<div class="password-wrapper mb-3">
+					<div class="input-icon-wrapper">
+						<i class="bi bi-lock"></i>
+						<input formControlName="password" [type]="isPasswordVisible ? 'text' : 'password'" name="password" class="custom-input" placeholder="Password" required/>
+						
+						<button class="toggle-pw" (click)="togglePw()" type="button">
+							<i [class]="isPasswordVisible ? 'bi bi-eye' : 'bi bi-eye-slash'"></i>
+						</button>
+					</div>
+					<div *ngIf="isFieldInvalid('password')">
+               	<small id="password" class="form-text text-warning authError">Please enter correct password.</small>
+              </div>
+				</div>
+
+				<button class="btn-create">Log in</button>
+			</form>
+
+		</div>
+	</div>
+</div>

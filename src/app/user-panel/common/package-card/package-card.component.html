@@ -1,0 +1,44 @@
+<article
+    class="package-card"
+    [ngClass]="displayGenderClass">
+    <div class="package-image-wrap">
+        <img
+            *ngIf="data?.img"
+            class="package-image"
+            [src]="data?.img"
+            [alt]="displayPackageName">
+
+        <span class="gender-badge" *ngIf="displayGender">
+            <i
+                class="bi"
+                [ngClass]="displayGenderClass === 'gender-female' ? 'bi-person-standing-dress' : 'bi-person-fill'"
+                aria-hidden="true"></i>
+            {{ displayGenderLabel }}
+        </span>
+        <span class="package-number">{{ displayPackageNumber }}</span>
+    </div>
+
+    <div class="package-content">
+        <h3 class="package-title">{{ displayPackageName }}</h3>
+        <p class="package-eligibility" *ngIf="displaySubtitle">{{ displaySubtitle }}</p>
+        <p class="package-test-count">{{ displayTestCount }} Tests Included</p>
+
+        <div class="package-description" *ngIf="displayDescription">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <p>{{ displayDescription }}</p>
+        </div>
+
+        <div class="package-body" *ngIf="displayItems && !isMiniCard">
+            <ng-container *ngIf="displayItemsHtml">
+                <div class="package-items-html" [innerHTML]="displayItems[0]"></div>
+            </ng-container>
+        </div>
+
+        <div class="package-footer">
+            <a [routerLink]="displayBookLink" class="package-details-button">
+                View Details
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</article>

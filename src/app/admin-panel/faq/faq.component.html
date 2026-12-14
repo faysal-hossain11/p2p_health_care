@@ -1,0 +1,25 @@
+<div class="all-wrapper-dashboard">
+    <div class="row flex-column flex-lg-row block-dashboard pt-2">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header border-bottom d-flex justify-content-between align-items-center">
+                    <h3 class="h3 fw-bold mb-0">FAQ List</h3>
+                    <div class="d-flex align-items-center justify-content-end gap-2 action-btn-group">
+                        <button class="btn btn-sm btn-light border" (click)="addFaqModal()"><i class="fa-solid fa-square-plus"></i> Add</button>
+                        <button class="btn btn-sm btn-light border" (click)="editFaqModal()"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        <button class="btn btn-sm btn-light border" (click)="deleteFaq()"><i class="fa-solid fa-trash"></i> Remove</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row dt-row">
+                        <div class="col-sm-12">
+                            <div class="table-responsive">
+                                <table id="faqTable" class="table table-striped table-hover dataTable no-footer dtr-inline" style="width: 100%;"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

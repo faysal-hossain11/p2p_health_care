@@ -1,0 +1,65 @@
+:host {
+    display: block;
+    height: 100%;
+    min-height: 0;
+}
+
+/*
+ * The nav list is taller than most viewports, so it becomes its own scroll
+ * region. The brand stays pinned above it instead of scrolling away.
+ * `min-height: 0` is required on every flex ancestor, otherwise the list
+ * refuses to shrink below its content height and never scrolls.
+ */
+.sidebar-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.brand {
+    height: 58px;
+    width: auto;
+    max-height: 100%;
+}
+
+.sidebar-brand {
+    flex: 0 0 auto;
+}
+
+.sidebar-nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    /* Reserve the gutter so links don't shift when the scrollbar appears. */
+    scrollbar-gutter: stable;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    scrollbar-width: thin;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.32);
+}
+
+.sidebar-item i {
+    width: 15px;
+}

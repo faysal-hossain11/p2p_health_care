@@ -1,0 +1,43 @@
+.package-section{
+    position: relative;
+    border-radius: var(--radius-40);
+    overflow: hidden;
+    min-height: 665px;
+}
+
+.package-section .mask-overlay{
+    /* padding: var(--gap-1); */
+    padding: clamp(var(--gap-4), 5.5vw,var(--gap-1));
+    background: linear-gradient(to right, rgba(23, 44, 69, 1) 0%, rgba(23, 44, 69, 0.45) 100%);
+}
+
+/* .package-items-section{
+    background-color: transparent;
+    z-index: 3;
+    margin-top: -320px;
+    position: relative;
+    padding-left: clamp(var(--gap-4), 5.5vw,var(--gap-1));
+    padding-right: clamp(var(--gap-4), 5.5vw,var(--gap-1));
+} */
+
+
+::ng-deep app-package-section .package-section .section-title,
+::ng-deep app-package-section .package-section .section-description{
+    color: var(--gray-100);
+}
+
+
+
+@media (max-width: 768px){
+    .package-section {
+        border-radius: var(--radius-20);
+        min-height: 370px;
+    }
+
+    .package-items-section{
+        z-index: 3;
+        margin-top: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+}

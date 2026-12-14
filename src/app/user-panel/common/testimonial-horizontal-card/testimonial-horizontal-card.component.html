@@ -1,0 +1,46 @@
+<div class="testimonial-card" *ngIf="review">
+    <div class="card-inner">
+
+        <!-- Left Side: Avatar / Image -->
+        <div class="avatar-area">
+            <ng-container *ngIf="review.photo && !imageLoadError; else letterFallback">
+                <img
+                    [src]="review.photo"
+                    [alt]="review.testimonialName"
+                    class="avatar-img"
+                    (error)="imageLoadError = true"
+                    loading="lazy">
+            </ng-container>
+
+            <ng-template #letterFallback>
+                <div class="avatar-placeholder">
+                    <span>{{ getInitials(review.testimonialName) }}</span>
+                </div>
+            </ng-template>
+        </div>
+
+        <!-- Right Side: Content -->
+        <div class="content-area">
+            
+            <!-- Stars (Added at top of content) -->
+             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-secondary mb-2" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
+            <!-- <div class="testimonial-stars" [attr.aria-label]="review.reviewCount + ' out of 5 stars'">
+                <i *ngFor="let star of arrayBuilder(review.reviewCount)" class="bi bi-star-fill star-icon"></i>
+            </div> -->
+
+            <!-- Feedback Text (Using your exact variable name 'desctiption') -->
+            <p class="feedback-text">
+                {{ review.desctiption }}
+            </p>
+
+            <!-- Divider Line -->
+            <hr class="card-divider">
+
+            <!-- Author Name (Using your exact variable name 'testimonialName') -->
+            <h4 class="author-name">
+                {{ review.testimonialName }}
+            </h4>
+
+        </div>
+    </div>
+</div>

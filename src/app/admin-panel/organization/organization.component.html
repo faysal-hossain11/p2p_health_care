@@ -1,0 +1,221 @@
+<div class="all-wrapper-dashboard organization-admin">
+    <div class="row flex-column flex-lg-row block-dashboard pt-2">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header border-bottom d-flex justify-content-between align-items-center gap-2">
+                    <div>
+                        <h3 class="h3 fw-bold mb-1">About Page Organization</h3>
+                        <p class="mb-0 text-muted">Manage the sections, subgroups, and member cards shown on the About page.</p>
+                    </div>
+                    <button class="btn btn-primary" type="button" (click)="openNewSection()">Add section</button>
+                </div>
+
+                <div class="card-body">
+                    <div class="alert alert-info" *ngIf="!loading && !sections.length">
+                        No organization sections yet. Add a section, then add groups and members.
+                    </div>
+                    <div class="text-center py-4" *ngIf="loading">Loading organization...</div>
+
+                    <div class="organization-admin-section" *ngFor="let section of sections">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                            <div>
+                                <h4 class="mb-1">{{ section.title }}
+                                    <span class="badge" [class.bg-success]="section.isActive" [class.bg-secondary]="!section.isActive">
+                                        {{ section.isActive ? 'Active' : 'Hidden' }}
+                                    </span>
+                                </h4>
+                                <p class="text-muted mb-2" *ngIf="section.subtitle">{{ section.subtitle }}</p>
+                                <small class="text-muted">Display order: {{ section.sortOrder }}</small>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary" type="button" (click)="editSection(section)">Edit</button>
+                                <button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteSection(section)">Delete</button>
+                                <button class="btn btn-sm btn-primary" type="button" (click)="openNewGroup(section.id)">Add group</button>
+                                <button class="btn btn-sm btn-outline-primary" type="button" (click)="openNewMember(section.id)">Add member</button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive mt-3" *ngIf="section.members.length">
+                            <table class="table table-sm table-striped align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Member</th>
+                                        <th>Designation</th>
+                                        <th>Order</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let member of section.members">
+                                        <td>{{ member.name }}</td>
+                                        <td>{{ member.designation || '-' }}</td>
+                                        <td>{{ member.sortOrder }}</td>
+                                        <td>{{ member.isActive ? 'Active' : 'Hidden' }}</td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-outline-primary me-1" type="button" (click)="editMember(member)">Edit</button>
+                                            <button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteMember(member)">Delete</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="organization-admin-group" *ngFor="let group of section.groups">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h5 class="mb-1">{{ group.title }}
+                                        <span class="badge" [class.bg-success]="group.isActive" [class.bg-secondary]="!group.isActive">
+                                            {{ group.isActive ? 'Active' : 'Hidden' }}
+                                        </span>
+                                    </h5>
+                                    <p class="text-muted mb-2" *ngIf="group.subtitle">{{ group.subtitle }}</p>
+                                    <small class="text-muted">Display order: {{ group.sortOrder }}</small>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-primary" type="button" (click)="editGroup(group)">Edit</button>
+                                    <button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteGroup(group)">Delete</button>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" (click)="openNewMember(group.id)">Add member</button>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive mt-3" *ngIf="group.members.length">
+                                <table class="table table-sm table-striped align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Designation</th>
+                                            <th>Order</th>
+                                            <th>Status</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let member of group.members">
+                                            <td>{{ member.name }}</td>
+                                            <td>{{ member.designation || '-' }}</td>
+                                            <td>{{ member.sortOrder }}</td>
+                                            <td>{{ member.isActive ? 'Active' : 'Hidden' }}</td>
+                                            <td class="text-end">
+                                                <button class="btn btn-sm btn-outline-primary me-1" type="button" (click)="editMember(member)">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteMember(member)">Delete</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="text-muted small mt-3 mb-0" *ngIf="!group.members.length">No members in this group.</p>
+                        </div>
+                        <p class="text-muted small mt-3 mb-0" *ngIf="!section.groups.length">No groups yet. Add a group to assign organization members.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="organization-editor-backdrop" *ngIf="editorType">
+        <div class="card organization-editor" role="dialog" aria-modal="true">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">{{ editingId ? 'Edit' : 'Add' }} {{ editorType }}</h4>
+                <button class="btn-close" type="button" aria-label="Close" (click)="closeEditor()"></button>
+            </div>
+            <div class="card-body">
+                <form *ngIf="editorType === 'section'" (ngSubmit)="saveSection()">
+                    <label class="form-label" for="org-section-title">Section title</label>
+                    <input id="org-section-title" class="form-control mb-3" name="sectionTitle" [(ngModel)]="sectionForm.title" maxlength="255" required>
+                    <label class="form-label" for="org-section-subtitle">Subtitle</label>
+                    <textarea id="org-section-subtitle" class="form-control mb-3" name="sectionSubtitle" [(ngModel)]="sectionForm.subtitle" rows="2"></textarea>
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <label class="form-label" for="org-section-order">Display order</label>
+                            <input id="org-section-order" type="number" min="0" class="form-control" name="sectionOrder" [(ngModel)]="sectionForm.sortOrder" required>
+                        </div>
+                        <div class="col-sm-6 mb-3 d-flex align-items-end">
+                            <label class="form-check">
+                                <input class="form-check-input" type="checkbox" name="sectionActive" [(ngModel)]="sectionForm.isActive">
+                                <span class="form-check-label">Visible on About page</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button class="btn btn-light" type="button" (click)="closeEditor()">Cancel</button>
+                        <button class="btn btn-primary" type="submit">Save section</button>
+                    </div>
+                </form>
+
+                <form *ngIf="editorType === 'group'" (ngSubmit)="saveGroup()">
+                    <label class="form-label" for="org-group-parent">Parent section</label>
+                    <select id="org-group-parent" class="form-select mb-3" name="groupParent" [(ngModel)]="groupForm.parentId" required>
+                        <option *ngFor="let section of sections" [ngValue]="section.id">{{ section.title }}</option>
+                    </select>
+                    <label class="form-label" for="org-group-title">Group title</label>
+                    <input id="org-group-title" class="form-control mb-3" name="groupTitle" [(ngModel)]="groupForm.title" maxlength="255" required>
+                    <label class="form-label" for="org-group-subtitle">Subtitle (optional)</label>
+                    <textarea id="org-group-subtitle" class="form-control mb-3" name="groupSubtitle" [(ngModel)]="groupForm.subtitle" rows="2"></textarea>
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <label class="form-label" for="org-group-order">Display order</label>
+                            <input id="org-group-order" type="number" min="0" class="form-control" name="groupOrder" [(ngModel)]="groupForm.sortOrder" required>
+                        </div>
+                        <div class="col-sm-6 mb-3 d-flex align-items-end">
+                            <label class="form-check">
+                                <input class="form-check-input" type="checkbox" name="groupActive" [(ngModel)]="groupForm.isActive">
+                                <span class="form-check-label">Visible on About page</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button class="btn btn-light" type="button" (click)="closeEditor()">Cancel</button>
+                        <button class="btn btn-primary" type="submit">Save group</button>
+                    </div>
+                </form>
+
+                <form *ngIf="editorType === 'member'" (ngSubmit)="saveMember()">
+                    <label class="form-label" for="org-member-group">Section or group</label>
+                    <select id="org-member-group" class="form-select mb-3" name="memberGroup" [(ngModel)]="memberForm.sectionId" required>
+                        <ng-container *ngFor="let section of sections">
+                            <option [ngValue]="section.id">{{ section.title }} (section)</option>
+                            <option *ngFor="let group of section.groups" [ngValue]="group.id">{{ section.title }} — {{ group.title }}</option>
+                        </ng-container>
+                    </select>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="org-member-name">Name</label>
+                            <input id="org-member-name" class="form-control" name="memberName" [(ngModel)]="memberForm.name" maxlength="200" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="org-member-designation">Designation</label>
+                            <input id="org-member-designation" class="form-control" name="memberDesignation" [(ngModel)]="memberForm.designation" maxlength="255">
+                        </div>
+                    </div>
+                    <label class="form-label" for="org-member-description">Description</label>
+                    <textarea id="org-member-description" class="form-control mb-3" name="memberDescription" [(ngModel)]="memberForm.description" rows="2"></textarea>
+                    <label class="form-label" for="org-member-image">Member image</label>
+                    <input id="org-member-image" class="form-control mb-2" type="file" name="memberImage"
+                        accept="image/jpeg,image/png,image/webp" (change)="onMemberImageSelected($event)">
+                    <small class="form-text text-muted d-block mb-3">JPG, PNG, or WebP, up to 5 MB. Leave empty to keep the current image.</small>
+                    <img *ngIf="memberImagePreview" [src]="memberImagePreview" alt="Member image preview"
+                        class="organization-member-image-preview mb-3">
+                    <label class="form-label" for="org-member-details">Card details (one item per line)</label>
+                    <textarea id="org-member-details" class="form-control mb-3" name="memberDetails" [(ngModel)]="memberForm.detailsText" rows="4"></textarea>
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <label class="form-label" for="org-member-order">Display order</label>
+                            <input id="org-member-order" type="number" min="0" class="form-control" name="memberOrder" [(ngModel)]="memberForm.sortOrder" required>
+                        </div>
+                        <div class="col-sm-6 mb-3 d-flex align-items-end">
+                            <label class="form-check">
+                                <input class="form-check-input" type="checkbox" name="memberActive" [(ngModel)]="memberForm.isActive">
+                                <span class="form-check-label">Visible on About page</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button class="btn btn-light" type="button" (click)="closeEditor()">Cancel</button>
+                        <button class="btn btn-primary" type="submit">Save member</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

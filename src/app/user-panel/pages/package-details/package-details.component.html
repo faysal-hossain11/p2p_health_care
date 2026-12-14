@@ -1,0 +1,99 @@
+<ng-container *ngIf="healthPackage as selectedPackage">
+	<app-subpages-header
+		[breadcrumb]="selectedPackage.departmentName"
+		[title]="selectedPackage.packageName"
+		[description]="selectedPackage.subtitle"
+		[bgImage]="'assets/images/package_details.jpg'"
+		[layout]="'package-detail'">
+		<div header-leading class="package-header-leading">
+			<a routerLink="/packages" class="all-packages-link">
+				<i class="bi bi-arrow-left" aria-hidden="true"></i> All packages
+			</a>
+			<div class="package-hero-badges">
+				<span class="gender-badge">
+					<i class="bi" [ngClass]="selectedPackage.gender.toLowerCase() === 'female' ? 'bi-person-standing-dress' : 'bi-person-fill'" aria-hidden="true"></i>
+					{{ selectedPackage.gender === 'Female' ? 'For Women' : 'For Men' }}
+				</span>
+				<span class="package-number">Package #{{ selectedPackage.order | number:'2.0-0' }}</span>
+			</div>
+		</div>
+		<div class="package-hero-actions">
+			<a routerLink="/book" class="hero-action primary">
+				<i class="bi bi-calendar-check" aria-hidden="true"></i> Book Test
+			</a>
+			<a routerLink="/contact-us" [queryParams]="{ package: selectedPackage.packageName }" class="hero-action">
+				<i class="bi bi-gift" aria-hidden="true"></i> Gift it
+			</a>
+			<button type="button" class="hero-action" (click)="sharePackage()">
+				<i class="bi bi-share" aria-hidden="true"></i> Share
+			</button>
+		</div>
+	</app-subpages-header>
+
+	<section class="package-details-page">
+		<section class="package-details-content">
+			<div class="container-xl">
+				<div class="package-details-grid">
+					<div class="package-main-content">
+						<h2 class="package-section-heading">Why take these tests?</h2>
+						<div class="package-insights">
+							<article class="insight-card why-card">
+								<h2><i class="bi bi-info-circle" aria-hidden="true"></i> Why you should do it</h2>
+								<p>{{ selectedPackage.description }}</p>
+							</article>
+							<article class="insight-card insight-card-s timing-card">
+								<h2><i class="bi bi-exclamation-circle" aria-hidden="true"></i> A risk if skipped</h2>
+								<p>Without routine screening, some health concerns may go unnoticed. Ask your doctor whether these tests are right for you.</p>
+							</article>
+						</div>
+
+						<div class="included-heading">
+							<h2>Included tests <span>({{ selectedPackage.testCount }})</span></h2>
+						</div>
+						<ul class="included-tests" *ngIf="selectedPackage.packageItems.length; else testsUnavailable">
+							<li *ngFor="let test of selectedPackage.packageItems">
+								<i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+								<span>{{ test }}</span>
+							</li>
+						</ul>
+						<ng-template #testsUnavailable>
+							<p class="tests-unavailable">The list of included tests will be updated soon.</p>
+						</ng-template>
+					</div>
+					<aside class="package-price-column" aria-label="Package price and booking">
+						<div class="package-price-card">
+							<div class="regular-price-row" *ngIf="selectedPackage.regularPrice">
+								<span>Regular price</span>
+								<s>৳{{ selectedPackage.regularPrice | number:'1.0-0' }}</s>
+							</div>
+							<p class="package-price">৳{{ selectedPackage.packagePrice | number:'1.0-0' }}</p>
+							<p class="price-savings" *ngIf="savingsAmount > 0">
+								You save ৳{{ savingsAmount | number:'1.0-0' }}
+							</p>
+							<div class="price-benefit" *ngIf="selectedPackage.offerText">
+								<i class="bi bi-cup-hot" aria-hidden="true"></i>
+								<span>{{ selectedPackage.offerText }}</span>
+							</div>
+							<a routerLink="/book" class="price-action book-action">
+								<i class="bi bi-patch-check" aria-hidden="true"></i> Book Test
+							</a>
+							<a routerLink="/contact-us" [queryParams]="{ package: selectedPackage.packageName }" class="price-action gift-action">
+								<i class="bi bi-gift" aria-hidden="true"></i> Gift of Wellness
+							</a>
+							<button type="button" class="price-action share-action" (click)="sharePackage()">
+								<i class="bi bi-share" aria-hidden="true"></i> Share
+							</button>
+							<a class="price-phone" *ngIf="selectedPackage.contactNumber" [href]="selectedPackage.contactLink">
+								<i class="bi bi-telephone" aria-hidden="true"></i> {{ selectedPackage.contactNumber }}
+							</a>
+							<a class="price-phone" *ngIf="!selectedPackage.contactNumber" routerLink="/contact-us">
+								<i class="bi bi-telephone" aria-hidden="true"></i> Contact us
+							</a>
+							<p class="price-location" *ngIf="selectedPackage.location">{{ selectedPackage.location }}</p>
+						</div>
+					</aside>
+				</div>
+			</div>
+		</section>
+	</section>
+</ng-container>

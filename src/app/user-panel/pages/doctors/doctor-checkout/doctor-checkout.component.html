@@ -1,0 +1,306 @@
+<div class="online-appointment-wrapper" [ngClass]="{'modal-mode': modalMode}">
+  <div class="container mt-5 pt-5">
+    <form class="ng-pristine ng-valid" (keydown.enter)="$event.preventDefault()"
+      (ngSubmit)="f.form.valid && bookedAppointment(f)" name="form" #f="ngForm" novalidate>
+      <div class="row">
+        <div class="col-md-7 col-sm-12 pr-4">
+          <div class="patient-info-online-app">
+            <h2 class="title">Patient Details</h2>
+
+            <div class="col-md-12 mt-4 pt-1">
+              <div class="row">
+                <div *ngIf="appointmentBooked.patientType == 2" class="col-md-12 col-sm-12 pl-0">
+                  <div class="form-group">
+                    <input type="text" class="form-control border-radius-doc-book" [(ngModel)]="srcPhone"
+                      name="srcPhone" placeholder="Enter your HN ID or Phone Number..." (keyup.enter)="searchByHnIdOrPhoneNo()" readonly>
+
+                      <button *ngIf="srcPhone" class="btn btn-link btn-check-out d-none" type="button" (click)="clearPatient()">
+                      <i class="fas fa-times"></i>
+                      </button>
+                      <button class="btn btn-primary clear-btn-docbooking" type="button" (click)="searchByHnIdOrPhoneNo()" disabled>
+                        <i class="fas fa-search" *ngIf="!isClickSearch"></i>
+                        <i class="fas fa-sync-alt loaderIcon" *ngIf="isClickSearch"></i>
+                      </button>
+                  </div>
+
+                </div>
+
+                <div class="col-md-12 col-sm-12 pl-0">
+                  <div class="form-group">
+                    <label>Patient Name <sup>*</sup></label>
+                    <input type="text" class="form-control" [(ngModel)]="appointmentBooked.patientName"
+                      name="patientName" required #patientName="ngModel"
+                      [ngClass]="{'invalid-input':f.submitted && patientName.invalid}"
+                      [disabled]="appointmentBooked.patientType == 2">
+                    <p class="invalid-text" *ngIf="f.submitted && patientName.invalid">Enter patient name.</p>
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pl-0">
+                  <div class="form-group">
+                    <label>D.O.B <sup>*</sup></label>
+                    <input type="text"
+                        placeholder="Datepicker"
+                        name="dob"
+                        required
+                        class="form-control datePicker"
+
+                        (ngModelChange)="dateCalc($event)"
+                        [(ngModel)]="birthDate"
+                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY'}" [maxDate]="maxDate"
+                        [ngClass]="{'invalid-input':f.submitted && birthDate == null}"
+                        [disabled]="appointmentBooked.patientType == 2"
+                        bsDatepicker>
+                    <p class="invalid-text" *ngIf="f.submitted && birthDate == null">Enter Date of Birth .</p>
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pl-0">
+                  <div class="form-group">
+                    <label>Phone <sup>*</sup></label>
+                    <input type="text" class="form-control country-mobile"
+                      [(ngModel)]="appointmentBooked.phoneMobile" placeholder="01XXXXXXXXX"
+                      name="phoneMobile" #phoneMobile="ngModel" required (keyup)="phoneValidation()" autocomplete="off"
+                      [ngClass]="{'invalid-input':f.submitted && phoneMobile.invalid || !validPhone}"
+                      [disabled]="appointmentBooked.patientType == 2">
+                    <p class="invalid-text"
+                      *ngIf="f.submitted && phoneMobile.invalid && !appointmentBooked.phoneMobile">Enter valid mobile
+                      number.</p>
+                    <p class="invalid-text" *ngIf="appointmentBooked.phoneMobile && !validPhone">Not valid mobile
+                      number!</p>
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pl-0">
+                  <div class="form-group">
+                    <label>Age <sup>*</sup></label>
+                    <table>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <input type="number" class="form-control" [(ngModel)]="appointmentBooked.ageYy" name="ageYy"
+                              #ageYy="ngModel" placeholder="yyyy" max="129" min="0" (keyup)="checkAge()" (ngModelChange)="checkAge()"
+                              (blur)="checkAge()" [ngClass]="{'invalid-input':f.submitted && ageYyInvalid}"
+                              [disabled]="appointmentBooked.patientType == 2" >
+
+                          </td>
+
+                          <td>
+                            <input type="number" class="form-control" [(ngModel)]="appointmentBooked.ageMm" name="ageMm"
+                              #ageMm="ngModel" max="11" min="0" placeholder="mm" (keyup)="checkAge()"
+                              (blur)="checkAge()" (ngModelChange)="checkAge()" [ngClass]="{'invalid-input':f.submitted && ageMmInvalid}"
+                              [disabled]="appointmentBooked.patientType == 2">
+                          </td>
+
+                          <td>
+                            <input type="number" class="form-control" [(ngModel)]="appointmentBooked.ageDd" name="ageDd"
+                              #ageDd="ngModel"
+                              max="30"
+                              min="0"
+                              placeholder="dd"
+                              (ngModelChange)="checkAge()" [ngClass]="{'invalid-input':f.submitted && ageDdInvalid}"
+                              [disabled]="appointmentBooked.patientType == 2">
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <p class="invalid-text" *ngIf="f.submitted && ageMmInvalid && ageYyInvalid && ageDdInvalid">Enter
+                      patient age.</p>
+                    <p class="invalid-text" *ngIf=" ageMmInvalid && appointmentBooked.ageMm">Month must be less than 12.
+                    </p>
+                    <p class="invalid-text" *ngIf=" ageDdInvalid && appointmentBooked.ageDd">Day must be less than 30.
+                    </p>
+                    <p class="invalid-text" *ngIf=" ageYyInvalid && appointmentBooked.ageYy">{{ageYyInvalid}} - {{appointmentBooked.ageYy}} ====Year value is too large.
+                    </p>
+
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pl-0">
+                  <div class="form-group ExamSetup-type">
+                    <label>Gender <sup>*</sup></label>
+                    <ng-select class="form-control" [items]="genderList" placeholder="Select gender"
+                      notFoundText="No gender found" bindLabel="name" bindValue="value"
+                      [(ngModel)]="appointmentBooked.gender" name="gender" #gender="ngModel"
+                      [ngClass]="{'invalid-input':f.submitted && gender.invalid}" required
+                      [disabled]="appointmentBooked.patientType == 2">
+                    </ng-select>
+                    <p class="invalid-text" *ngIf="f.submitted && gender.invalid">Enter patient gender.</p>
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pl-0">
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control"
+                      [(ngModel)]="appointmentBooked.email"
+                      name="email"
+                      (blur)="emailValidation()" [disabled]="appointmentBooked.patientType == 2"
+                      (input)="appointmentBooked.email = appointmentBooked.email.toLowerCase()"
+                    >
+                  </div>
+
+                </div>
+
+                <div class="col-md-6 col-sm-12 pl-0">
+                  <div class="form-group">
+                    <label>NID</label>
+                    <input type="text" class="form-control" [(ngModel)]="appointmentBooked.nid" name="nid">
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pl-0">
+                  <div class="form-group">
+                    <label>Birth Certificate</label>
+                    <input type="text" class="form-control" [(ngModel)]="appointmentBooked.birthCertificate" name="birthCertificate">
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-sm-12 pl-0">
+                  <div class="form-group">
+                    <label>Passport</label>
+                    <input type="text" class="form-control" [(ngModel)]="appointmentBooked.passport" name="passport">
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 pl-0">
+                  <div class="form-group">
+                    <label>Address <sup>*</sup></label>
+                    <textarea class="form-control textareaCustom" [(ngModel)]="appointmentBooked.address" name="address"
+                      #address="ngModel" required [ngClass]="{'invalid-input':f.submitted && address.invalid}"
+                      [disabled]="appointmentBooked.patientType == 2"></textarea>
+                    <p class="invalid-text" *ngIf="f.submitted && address.invalid">Enter valid address.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <div class="col-md-5 col-sm-12 pl-4 bg-checkout pt-0">
+          <div class="checkout patient-info-online-app">
+            <h2>APPOINTMENT WITH</h2>
+
+            <div class="col-md-12 mt-4 pt-1">
+              <div class="row">
+                <div class="col-md-12 col-sm-12 pl-0">
+                  <div class="doctor-checkout-block">
+                    <div class="doctor-checkout-block-top">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th class="product-name">Doctor</th>
+                            <th class="product-total">Fee</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="product-name"> {{appointmentBooked.doctorName}}
+                              <dl class="variation">
+                                <dt><label>Appointment Date :</label>
+                                  {{appointmentBooked.appointDate | date:"MMMM dd, yyyy"}}</dt>
+
+                                <dt><label>Serial :</label> {{appointmentBooked.slotSl}} (
+                                  {{appointmentBooked.startTime | date: 'hh:mm a'}} -
+                                  {{appointmentBooked.endTime | date: 'hh:mm a'}} )</dt>
+                              </dl>
+                            </td>
+                            <td><span>TK </span><span>{{appointmentBooked.opdConsultationFee}}</span></td>
+                          </tr>
+                        </tbody>
+                        <tfoot>
+                          <tr class="order-total">
+                            <th>Total</th>
+                            <td><strong><span class="woocommerce-Price-currencySymbol">TK
+                                </span><span>{{appointmentBooked.opdConsultationFee}}</span></strong></td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+                    <div class="pay-mode-online-block">
+                       <ul class="list-group list-inline">
+                    <li>
+
+                     <!-- // payment method  -->
+                        <div class="col-md-12 col-sm-12 p-0 search-online-app-doc">
+                          <div class="col-auto">
+                            <div class="input-group mb-2 ExamSetup-type">
+                              <div class="input-group-prepend justify-content-center">
+                                <div class="input-group-text lebelBg h-100 border-0" style="font-size: 14px;">Pay Mode: </div>
+                              </div>
+                              <ng-select class="form-control "
+                                         [items]="paymodeList"
+                                         placeholder="Select pay mode"
+                                         notFoundText="No pay mode found"
+                                         bindLabel="payModeName"
+                                         bindValue="payModeNo"
+                                         [(ngModel)]="appointmentBooked.paymodeNo"
+                                         name="paymodeNo"
+                                         required
+                                         >
+                              </ng-select>
+                            </div>
+                          </div>
+                        </div>
+                    <!-- //  end payment method  -->
+
+                    </li>
+                  </ul>
+
+                      <div class="payment-title-footer">
+                        <div>
+                          <div *ngIf="paymentSecurityText.length > 0 || privacyPolicyText.length > 0">
+                            <p>
+
+                              {{paymentSecurityText}}
+
+                            </p>
+                             <p *ngIf="privacyPolicyText.length > 0">
+                              {{privacyPolicyText}}
+                              <a routerLink="/onlineappointment/appointment/policy" target="_blank">Privacy
+                                Policy</a>.
+                              </p>
+                          </div>
+
+                          <div *ngIf="paymentSecurityText.length < 1 && privacyPolicyText.length < 1">
+                            <p>Your personal data will be used to process your order efficiently, provide seamless support throughout your experience on this website, and fulfil other purposes outlined in our comprehensive Privacy Policy. Your privacy and satisfaction are our top priorities.</p>
+                          </div>
+                        </div>
+                        <div *ngIf="privacyTextObj && privacyTextObj.activeStatus">
+                           <p [innerHTML]="privacyTextObj.text1"></p>
+                           <p [innerHTML]="privacyTextObj.text2">
+
+                           </p>
+                           <a routerLink="/onlineappointment/appointment/policy"  target="_blank">Privacy Policy</a>
+                        </div>
+                        <re-captcha class="captcha-area" [(ngModel)]="declarativeFormCaptchaValue"
+                          name="captcha" required></re-captcha>
+                        <p class="invalid-text text-center" *ngIf="f.submitted && !declarativeFormCaptchaValue">Please check the Box.</p>
+                         <button type="submit" class="btn btn-info btn-placeholder" name="" id="" value=""
+                           data-value="Place order"
+                           [disabled]="(appointmentBooked.patientType == 2 && !appointmentBooked.regNo) || isClickProceed" >
+                           <i class="fas fa-sync-alt loaderIcon" *ngIf="isClickProceed"></i>Proceed
+                         </button>
+
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- default -->
+
+
+
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,123 @@
+.glass-investigation-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-15);
+  padding: var(--gap-4);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.glass-investigation-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Header Area */
+.card-header-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--gap-5);
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(var(--primary-color-rgb), 0.1);
+  border-radius: var(--radius-10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  font-size: 24px;
+}
+
+.moon-icon {
+  color: var(--secondary-color);
+  font-size: 20px;
+}
+
+/* Typography */
+.card-title {
+  font-size: var(--fs-22);
+  font-weight: var(--fw-400);
+  color: var(--dark-color);
+  margin-bottom: var(--gap-8); /* 5px */
+}
+
+.card-subtitle {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-400);
+  color: var(--primary-color); /* Blue text */
+  margin-bottom: var(--gap-4);
+}
+
+.card-description {
+  font-size: var(--fs-14);
+  color: var(--dark-color);
+  line-height: 1.6;
+  margin-bottom: var(--gap-5);
+  flex-grow: 1; /* Pushes footer to bottom */
+  font-weight: var(--fw-400);
+}
+
+/* Footer Alert */
+.card-footer-alert {
+  margin-top: auto;
+}
+
+.alert-divider {
+  border: 0;
+  border-top: 1px solid rgba(var(--secondary-color-rgb), 0.2); /* Faint orange line */
+  margin: 0 0 var(--gap-6) 0;
+}
+
+.alert-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-7); /* 8px */
+}
+
+.alert-icon {
+    color: var(--secondary-color);
+    font-size: var(--fs-16);
+    margin-top: 2px;
+    line-height: 1;
+}
+
+.alert-text {
+  font-size: 12px; /* Small text */
+  color: var(--dark-color);
+  margin: 0;
+  line-height: 1.5;
+  font-weight: var(--fw-300);
+}
+
+/* Dark Mode Overrides */
+:host-context(.dark-mode) .glass-investigation-card {
+  background: rgba(15, 26, 36, 0.6);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+:host-context(.dark-mode) .glass-investigation-card:hover {
+  background: rgba(15, 26, 36, 0.8);
+}
+
+:host-context(.dark-mode) .icon-box {
+  background-color: rgba(var(--primary-color-rgb), 0.15);
+}
+
+/* :host-context(.dark-mode) .card-title,
+:host-context(.dark-mode) .card-description {
+  color: var(--gray-100);
+}
+
+:host-context(.dark-mode) .alert-text {
+  color: var(--gray-300);
+} */

@@ -1,0 +1,258 @@
+<div class="order-confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="order-confirmation-title">
+  <div class="order-confirmation-header">
+    <h2 id="order-confirmation-title">Order Confirmation</h2>
+    <button type="button" class="close-modal" aria-label="Close" (click)="closeModal()">×</button>
+  </div>
+
+  <div class="order-confirmation-body">
+    <div class="order-confirmation-layout">
+      <div class="order-confirmation-form">
+        <div class="required-label-wrap">
+          <span class="required-legend"><span class="required-mark"></span> Indicate Required Field</span>
+        </div>
+
+        <div class="check-row">
+          <label class="custom-check">
+            <input type="checkbox" [(ngModel)]="form.registeredPatient"
+              (ngModelChange)="onRegisteredPatientChange($event)">
+            <span>I am a registered patient?</span>
+          </label>
+        </div>
+
+        <div class="registered-patient-panel" *ngIf="form.registeredPatient">
+          <div class="registered-patient-entry">
+            <div class="field-group required-field">
+              <label for="registered-mobile">Mobile Number</label>
+              <input id="registered-mobile" type="tel" class="form-control" placeholder="Mobile Number/HN Number"
+                [(ngModel)]="registeredPatientMobile" (keydown)="onRegisteredPatientKeydown($event)"
+                aria-label="Registered patient mobile number">
+            </div>
+            <button type="button" class="btn btn-enter" [disabled]="isPatientSearchLoading"
+              (click)="searchRegisteredPatient()">{{ isPatientSearchLoading ? 'Searching...' : 'Enter' }}</button>
+          </div>
+        </div>
+
+        <div class="confirmation-grid">
+          <div class="field-group">
+            <label>Patient Name</label>
+            <select class="form-control" [(ngModel)]="form.salutation" aria-label="Salutation">
+              <option value="">--Salutation--</option>
+              <option value="Mr.">Mr.</option>
+              <option value="Mrs.">Mrs.</option>
+              <option value="Ms.">Ms.</option>
+            </select>
+          </div>
+          <div class="field-group required-field">
+            <label>First Name</label>
+            <input type="text" class="form-control" placeholder="First Name" [(ngModel)]="form.firstName"
+              aria-label="First Name">
+          </div>
+          <div class="field-group required-field">
+            <label>Last Name</label>
+            <input type="text" class="form-control" placeholder="Last Name" [(ngModel)]="form.lastName"
+              aria-label="Last Name">
+          </div>
+
+          <div class="field-group">
+            <label>Gender</label>
+            <select class="form-control" [(ngModel)]="form.gender" aria-label="Gender">
+              <option value="">--Select One--</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field-group required-field">
+            <label>Date of Birth</label>
+            <input type="text" class="form-control" placeholder="DD/MM/YYYY" bsDatepicker [(ngModel)]="dobDate"
+              (ngModelChange)="onDobChange($event)" [maxDate]="today"
+              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', showWeekNumbers: false }" autocomplete="off"
+              aria-label="Date of Birth">
+          </div>
+          <div class="field-group">
+            <label>Age</label>
+            <input type="text" class="form-control age-readonly" [value]="age" readonly aria-label="Calculated age">
+          </div>
+
+          <div class="field-group required-field">
+            <label>Mobile No</label>
+            <input type="text" class="form-control" placeholder="Mobile No" [(ngModel)]="form.mobile"
+              aria-label="Mobile Number">
+          </div>
+          <div class="field-group">
+            <label>Email</label>
+            <input type="email" class="form-control" placeholder="Email" [(ngModel)]="form.email" aria-label="Email">
+          </div>
+          <div class="field-group">
+            <label>Blood Group</label>
+            <select class="form-control" [(ngModel)]="form.bloodGroup" aria-label="Blood Group">
+              <option value="">--Select One--</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <label class="custom-check">
+            <input type="checkbox" [(ngModel)]="form.sampleCollection">
+            <span>sample collection from home?</span>
+          </label>
+        </div>
+
+        <button type="button" class="more-info-toggle" (click)="toggleMoreInfo()">
+          {{ showMoreInfo ? 'Hide More Information' : 'Add More Information' }}
+        </button>
+
+        <div class="more-info-panel" [class.open]="showMoreInfo">
+          <div class="confirmation-grid more-info-grid">
+            <div class="field-group">
+              <label>Father Name</label>
+              <input type="text" class="form-control" placeholder="Father Name" [(ngModel)]="form.fatherName"
+                aria-label="Father Name">
+            </div>
+            <div class="field-group">
+              <label>Mother Name</label>
+              <input type="text" class="form-control" placeholder="Mother Name" [(ngModel)]="form.motherName"
+                aria-label="Mother Name">
+            </div>
+            <div class="field-group">
+              <label>Marital Status</label>
+              <select class="form-control" [(ngModel)]="form.maritalStatus" aria-label="Marital Status">
+                <option value="">Select One</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Divorced">Divorced</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Spouse Name</label>
+              <input type="text" class="form-control" placeholder="Spouse Name" [(ngModel)]="form.spouseName"
+                aria-label="Spouse Name">
+            </div>
+            <div class="field-group">
+              <label>Religion</label>
+              <select class="form-control" [(ngModel)]="form.religion" aria-label="Religion">
+                <option value="">--Select One--</option>
+                <option value="Islam">Islam</option>
+                <option value="Hinduism">Hinduism</option>
+                <option value="Christianity">Christianity</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>National ID</label>
+              <input type="text" class="form-control" placeholder="National ID" [(ngModel)]="form.nationalId"
+                aria-label="National ID">
+            </div>
+            <div class="field-group">
+              <label>Passport</label>
+              <input type="text" class="form-control" placeholder="Passport" [(ngModel)]="form.passport"
+                aria-label="Passport">
+            </div>
+            <div class="field-group wide">
+              <label>Address</label>
+              <input type="text" class="form-control" placeholder="Address" [(ngModel)]="form.address"
+                aria-label="Address">
+            </div>
+          </div>
+        </div>
+
+        <div class="confirmation-grid lower-grid">
+          <div class="field-group">
+            <label>Preferred Sample Coll. Date</label>
+            <input type="text" class="form-control" placeholder="DD/MM/YYYY" [(ngModel)]="form.preferredSampleCallDate"
+              aria-label="Preferred Sample Collection Date">
+          </div>
+          <div class="field-group">
+            <label>Expected Report Delivery Date</label>
+            <input type="text" class="form-control" placeholder="DD/MM/YYYY"
+              [(ngModel)]="form.expectedReportDeliveryDate" aria-label="Expected Report Delivery Date">
+          </div>
+          <div class="field-group radio-field">
+            <label>Foreign Traveler</label>
+            <div class="radio-group">
+              <label class="radio-item"><input type="radio" name="foreignTraveler" value="Yes"
+                  [(ngModel)]="form.foreignTraveler"><span>Yes</span></label>
+              <label class="radio-item"><input type="radio" name="foreignTraveler" value="No"
+                  [(ngModel)]="form.foreignTraveler"><span>No</span></label>
+            </div>
+          </div>
+          <ng-container *ngIf="form.foreignTraveler === 'Yes'">
+            <div class="field-group">
+              <label>Tentative Visit Date</label>
+              <input type="text" class="form-control" placeholder="DD/MM/YYYY" [(ngModel)]="form.tentativeVisitDate"
+                aria-label="Tentative Visit Date">
+            </div>
+            <div class="field-group">
+              <label>Ticket Number</label>
+              <input type="text" class="form-control" placeholder="Ticket Number" [(ngModel)]="form.ticketNumber"
+                aria-label="Ticket Number">
+            </div>
+            <div class="field-group">
+              <label>Country of Arrival</label>
+              <input type="text" class="form-control" placeholder="Country of Arrival"
+                [(ngModel)]="form.countryOfArrival" aria-label="Country of Arrival">
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <aside class="payment-mode-panel">
+        <div class="order-summary-block">
+          <div class="order-summary-heading">
+            <span>Selected tests</span>
+            <span>{{ cart.length }}</span>
+          </div>
+          <div class="selected-item-list" *ngIf="cart.length">
+            <div class="selected-item" *ngFor="let item of cart">
+              <span>{{ item.itemName }}</span>
+              <strong>{{ item.salesPrice | number:'1.0-0' }} TK</strong>
+            </div>
+          </div>
+          <div class="selected-item-empty" *ngIf="!cart.length">No tests selected.</div>
+          <div class="order-total-row">
+            <span>Total price</span>
+            <strong>{{ totalPrice | number:'1.0-0' }} TK</strong>
+          </div>
+        </div>
+
+        <div class="payment-mode-heading">
+          <span class="payment-mode-kicker">Payment</span>
+          <h3>Choose payment mode</h3>
+          <p>Select how you would like to pay for this order.</p>
+        </div>
+        <div class="mt-3 payment-mode-select-wrap">
+          <label class="payment-mode-label text-white" for="orderPaymode">Pay Mode</label>
+          <ng-select id="orderPaymode" class="payment-mode-select" [items]="paymodeList" bindLabel="payModeName"
+            bindValue="payModeNo" placeholder="Select pay mode" notFoundText="No pay mode found"
+            [(ngModel)]="selectedPaymodeNo" name="orderPaymode">
+          </ng-select>
+        </div>
+        <p class="payment-mode-empty" *ngIf="!paymodeList.length">Payment modes are unavailable.</p>
+        <div class="mt-5">
+          <re-captcha [(ngModel)]="declarativeFormCaptchaValue" name="orderConfirmationCaptcha" required></re-captcha>
+        </div>
+        <p class="captcha-hint" *ngIf="!declarativeFormCaptchaValue">Complete the reCAPTCHA to enable Save.</p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="order-confirmation-footer">
+    <p class="booking-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+    <p>By clicking the save button, you agree to our <a href="javascript:void(0)">Terms &amp; Conditions</a> and <a
+        href="javascript:void(0)">Privacy Policy</a>.</p>
+    <div class="footer-actions">
+      <button type="button" class="btn btn-save"
+        [disabled]="isSaving || !declarativeFormCaptchaValue || !selectedPaymodeNo" (click)="saveBooking()">
+        {{ isSaving ? 'Saving...' : 'Save' }}
+      </button>
+      <button type="button" class="btn btn-close" (click)="closeModal()">Close</button>
+    </div>
+  </div>
+</div>

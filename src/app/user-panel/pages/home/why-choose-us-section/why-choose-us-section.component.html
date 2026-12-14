@@ -1,0 +1,65 @@
+<div class="container">
+    <div class="row align-items-center g-4 g-lg-5">
+
+        <div class="col-12 col-lg-6">
+            <div class="position-relative illustration-wrapper">
+                <div
+                    class="accent-shape bg-primary-subtle position-absolute start-0 bottom-0 rounded-4 -z-1" style="transform: translate(-15px, 15px) !important;">
+                </div>
+                <div class="accent-shape bg-success-subtle position-absolute end-0 top-0 rounded-4 -z-1" style="transform: translate(15px, -15px) !important;"></div>
+
+                    <img *ngIf="data.mediaType == 'image'" [src]="data.photo" [alt]="data.lookupTitle ? data.lookupTitle : 'P2P Health Care Building'"
+                        class="img-fluid rounded-4 shadow-lg w-100 object-cover main-showcase-img" loading="lazy"/>
+
+                    <img *ngIf="data.mediaType != 'image'"src="assets/images/p2p-building.webp" alt="P2P Health Care Building"
+                        class="img-fluid rounded-4 shadow-lg w-100 object-cover main-showcase-img" loading="lazy">
+
+                <div
+                    class="absolute-float-badge bg-white rounded-3 shadow-md px-3 py-2 animate-float d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                    <span class="text-sm fw-400 heading-dark text-nowrap">ISO 15189 Ready</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div>
+                <!-- <div
+                    class="inline-badge d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1 text-sm fw-medium mb-3">
+                    <i class="bi bi-award-fill"></i>
+                    <span>Why P2P</span>
+                </div> -->
+
+                <h2 class="fw-400 heading-dark mb-3 why-choose-title">
+                    {{data.lookupTitle ? data.lookupTitle: 'Why Choose P2P Health Care?'}}
+                </h2>
+
+                <div class="title-accent-bar mb-3"></div>
+
+                <div class="row g-3 g-md-4">
+
+                    @for (item of keyObjectGrid | orderBy: 'orderNo'; track item.id ) {
+                        @if(item.activeStatus){
+                            <div class="col-12 col-sm-6">
+                                <div class="feature-prop-card d-flex gap-3 p-2 rounded-3 transition-all h-100">
+                                    <div
+                                        class="prop-icon-box d-flex align-items-center justify-content-center shrink-0">
+                                        <i [class]="item.icon ? item.icon : 'bi bi-award'"></i>
+                                    </div>
+                                    <div>
+                                        @if(item.keyTitle){ <h3 class="fw-400 text-sm mb-1 heading-dark">{{ item.keyTitle }}</h3> }
+                                        @if(item.shortDescription){ 
+                                            <p class="text-xs text-muted-meta mb-0 leading-relaxed">{{ item.shortDescription }}</p>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

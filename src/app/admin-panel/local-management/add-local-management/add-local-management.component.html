@@ -1,0 +1,96 @@
+<div class="modal-content">
+    <div class="modal-header bg-light border-bottom-0 justify-content-between">
+        <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+        <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close"
+            (click)="localManagementModalRef.hide()">
+            <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="modal-body">
+        <div class="modal-top-form-area pb-0 pt-2">
+            <div class="col-md-12 p-4 pb-2">
+                <div class="row form-area">
+                    <div class="col-md-9">
+                        <div class="mb-3">
+                            <label for="name" class="form-label mb-1">Name</label>
+                            <input type="text" class="form-control" id="exampleFormControlInput1"
+                                [(ngModel)]="localManagementObject.name" placeholder="" #nameInput="ngModel" required
+                                minlength="3">
+                            <div *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched)"
+                                class="text-danger">
+                                <div *ngIf="nameInput.errors?.['required']">Name is required.</div>
+                                <div *ngIf="nameInput.errors?.['minlength']">Name must be at least 3 characters.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="order" class="form-label mb-1">Order No</label>
+                            <input class="form-control" type="number" [(ngModel)]="localManagementObject.order"
+                                id="order">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 p-4 pb-2">
+                <div class="row form-area">
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="designation" class="form-label mb-1">Designation</label>
+                            <input class="form-control" type="text" [(ngModel)]="localManagementObject.designation"
+                                id="designation">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 p-4 pb-2">
+                <div class="row form-area">
+                    <div class="col-md-12">
+                        <div class="mb-3">
+                            <label for="description" class="form-label mb-1">Description (Optional)</label>
+                            <textarea id="description" name="description" class="form-control"
+                                id="exampleFormControlInput1" [(ngModel)]="localManagementObject.description" rows="4"
+                                cols="50"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12 p-4 pt-0 pb-0">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="company-pic" style="box-shadow: 0px 0px 3px #c9c3c3;">
+                            <div class="com-pi-inner border-0 h-100">
+                                <img *ngIf="!localManagementObject.photo" src="assets/images/avr.png" alt="logo">
+                                <img *ngIf="localManagementObject.photo" [src]="localManagementObject.photo">
+                            </div>
+                        </div>
+
+                        <button class="upload-image btn btn-info mt-3 mb-2" style="width: 200px;">
+                            <span>Upload Image</span>
+                            <input type="file" class="form-control" id="" placeholder="">
+                            <!-- <input (change)="fileChangeEvent($event)" accept=".png,.jpeg,.webp,.jpg" type="file" class="form-control" id="" placeholder="" [(ngModel)]="localManagementObject.photo" /> -->
+                            <input (change)="fileChangeEvent($event)" accept=".png,.jpeg,.webp,.jpg" type="file"
+                                class="form-control" #fileInput placeholder="" />
+                        </button>
+                    </div>
+
+                    <div class="col-md-3 mt-2">
+                        <div class="form-check" style="cursor: pointer;">
+                            <input class="form-check-input" type="checkbox" [(ngModel)]="localManagementObject.isActive"
+                                id="activeStatus">
+                            <label class="form-check-label" for="activeStatus">
+                                Active Status
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-light footer-custom border-top-0">
+        <button type="button" class="btn btn-primary" (click)="onSave()"
+            [disabled]="localManagementObject.photo == null">Save</button>
+        <button type="button" class="btn btn-danger" (click)="localManagementModalRef.hide()">Close</button>
+    </div>
+</div>

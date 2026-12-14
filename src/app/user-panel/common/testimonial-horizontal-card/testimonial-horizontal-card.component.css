@@ -1,0 +1,112 @@
+/* --- Main Card Wrapper --- */
+.testimonial-card {
+    /* Matches the light peachy background in the screenshot */
+    background-color: var(--secondary-subtle-color);
+    border-radius: var(--radius-15);
+    padding: var(--gap-5);
+    /* 20px padding */
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    /* Prevents layout shift on hover if you add borders later */
+}
+
+/* Dark Mode Card Background */
+:host-context(.dark-mode) .testimonial-card {
+    background-color: var(--bg-card);
+    /* Uses your dark card color */
+    border-color: var(--gray-600);
+}
+
+/* --- Inner Layout --- */
+.card-inner {
+    display: flex;
+    gap: var(--gap-5);
+    align-items: flex-start;
+}
+
+/* --- Avatar Area --- */
+.avatar-area {
+    flex-shrink: 0;
+}
+
+.avatar-placeholder {
+    width: 144px;
+    height: 144px;
+    border-radius: var(--radius-10);
+    /* Light gray background for the avatar box */
+    background-color: var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.avatar-placeholder span {
+    font-size: var(--fs-28);
+    font-weight: var(--fw-600);
+    color: var(--info-color);
+    /* Blue text color */
+}
+
+/* Dark Mode Avatar Box */
+:host-context(.dark-mode) .avatar-placeholder {
+    background-color: var(--gray-600);
+}
+
+:host-context(.dark-mode) .avatar-placeholder span {
+    color: var(--primary-color);
+    /* Lighter blue for dark mode */
+}
+
+/* --- Content Area --- */
+.content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Quote Icon */
+.quote-icon {
+    color: var(--secondary-color);
+    /* Orange color */
+    font-size: var(--fs-22);
+    margin-bottom: var(--gap-6);
+    line-height: 1;
+}
+
+/* Feedback Text */
+.feedback-text {
+    color: var(--dark-color);
+    font-size: var(--fs-18);
+    line-height: 1.5;
+    margin-bottom: var(--gap-5);
+    font-weight: var(--fw-400);
+}
+
+/* Divider */
+.card-divider {
+    border: 0;
+    border-top: 1px solid var(--gray-300);
+    opacity: 0.5;
+    margin: 0 0 var(--gap-6) 0;
+}
+
+/* Dark Mode Divider */
+:host-context(.dark-mode) .card-divider {
+    border-top-color: var(--gray-500);
+    opacity: 1;
+}
+
+/* Author Name */
+.author-name {
+    color: var(--info-color);
+    /* Blue text matching screenshot */
+    font-size: var(--fs-14);
+    font-weight: var(--fw-600);
+    margin: 0;
+}
+
+/* Dark Mode Author Name */
+:host-context(.dark-mode) .author-name {
+    color: var(--primary-color);
+}

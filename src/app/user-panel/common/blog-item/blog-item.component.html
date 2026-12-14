@@ -1,0 +1,17 @@
+<!-- <div class="blog-card" [routerLink]="['/'+blog.route, blog.blogId]"> -->
+<div class="blog-card" [routerLink]="['/blog', blog.slug]">
+    <div class="img-container">
+        <img 
+            width="320"
+            height="220"
+            [src]="blog.thumbnail ? blog.thumbnail : 'assets/images/blogs/blog-thumbnail-1.webp'"
+            [alt]="blog.title"
+            class="blog-img rounded object-fit-cover"
+        />
+    </div>
+    <div class="text-module">
+        <h4 class="title">{{blog.title}}</h4>
+        <p class="description">{{blog.short_desc}}</p>
+        
+    </div>
+</div>

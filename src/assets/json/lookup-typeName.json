@@ -1,0 +1,102 @@
+{
+    "data":[
+        {
+            "lookupType": 1,
+            "lookupTypeName": "Overview"
+        },
+        {
+            "lookupType": 2,
+            "lookupTypeName": "Foundation Committee"
+        },
+        {
+            "lookupType": 3,
+            "lookupTypeName": "Executive Committee"
+        },
+        {
+            "lookupType": 4,
+            "lookupTypeName": "Audit Committee"
+        },
+        {
+            "lookupType": 5,
+            "lookupTypeName": "Hospital Committee"
+        },
+        {
+            "lookupType": 6,
+            "lookupTypeName": "Executive Committee of Islami Bank Community Hospitals"
+        },
+        {
+            "lookupType": 7,
+            "lookupTypeName": "Islami Bank Community Hospitals Board"
+        },
+        {
+            "lookupType": 8,
+            "lookupTypeName": "Executive Committee of Islami Bank Health Education Institution"
+        },
+        {
+            "lookupType": 9,
+            "lookupTypeName": "Education, Health Education & Social Work Committees"
+        },
+        {
+            "lookupType": 77,
+            "lookupTypeName": "Missoin"
+        },
+        {
+            "lookupType": 88,
+            "lookupTypeName": "Vission"
+        },
+        {
+            "lookupType": 36,
+            "lookupTypeName": "General Notice"
+        },
+        {
+            "lookupType": 37,
+            "lookupTypeName": "Job"
+        },
+        {
+           
+            "lookupType": 39,
+            "lookupTypeName": "Email"
+        },
+        {
+            
+            "lookupType": 40,
+            "lookupTypeName": "Emergency phone"
+        },
+
+        {
+            
+            "lookupType": 41,
+            "lookupTypeName": "Mobile phone"
+        },
+
+        {
+            
+            "lookupType": 42,
+            "lookupTypeName": "Land phone"
+        },
+
+        {
+            
+            "lookupType": 43,
+            "lookupTypeName": "Facebook"
+        },
+       
+        {
+            
+            "lookupType": 44,
+            "lookupTypeName": "House Address"
+        },
+        {
+           
+            "lookupType": 45,
+            "lookupTypeName": "Doctor Article"
+        },
+        {
+
+            "lookupType": 46,
+            "lookupTypeName": "Slider"
+        }
+
+
+    ]
+}

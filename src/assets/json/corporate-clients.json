@@ -1,0 +1,60 @@
+{
+    "data": [
+        {
+            "id": 1,
+            "order": 1,
+            "isActive": true,
+            "name": "a",
+            "logo": "assets/images/corporate-clients/corporate-1.png"
+        },
+        {
+            "id": 2,
+            "order": 2,
+            "isActive": true,
+            "name": "b",
+            "logo": "assets/images/corporate-clients/corporate-2.png"
+        },
+        {
+            "id": 3,
+            "order": 3,
+            "isActive": true,
+            "name": "c",
+            "logo": "assets/images/corporate-clients/corporate-3.png"
+        },
+        {
+            "id": 4,
+            "order": 4,
+            "isActive": true,
+            "name": "d",
+            "logo": "assets/images/corporate-clients/corporate-4.png"
+        },
+        {
+            "id": 5,
+            "order": 5,
+            "isActive": true,
+            "name": "a",
+            "logo": "assets/images/corporate-clients/corporate-1.png"
+        },
+        {
+            "id": 6,
+            "order": 6,
+            "isActive": true,
+            "name": "b",
+            "logo": "assets/images/corporate-clients/corporate-2.png"
+        },
+        {
+            "id": 7,
+            "order": 7,
+            "isActive": true,
+            "name": "c",
+            "logo": "assets/images/corporate-clients/corporate-3.png"
+        },
+        {
+            "id": 8,
+            "order": 8,
+            "isActive": true,
+            "name": "d",
+            "logo": "assets/images/corporate-clients/corporate-4.png"
+        }
+    ]
+}

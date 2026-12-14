@@ -1,0 +1,43 @@
+<article class="diagnostic-card" [style.backgroundImage]="cardBackground">
+    <div class="diagnostic-card-overlay"></div>
+
+    <div class="diagnostic-card-content">
+        <div class="diagnostic-card-header">
+            <div class="diagnostic-icon" aria-hidden="true">
+                <i class="bi" [ngClass]="displayIcon"></i>
+            </div>
+
+            <div class="diagnostic-summary">
+                <h3 class="diagnostic-title">{{ displayTitle }}</h3>
+                <p class="diagnostic-description">{{ displayDescription | slice:0:140 }}{{ displayDescription.length > 140 ? '...' : ''  }}</p>
+            </div>
+
+            <button
+                type="button"
+                class="accordion-toggle"
+                [attr.aria-expanded]="isExpanded"
+                [attr.aria-controls]="panelId"
+                [attr.aria-label]="(isExpanded ? 'Collapse ' : 'Expand ') + displayTitle + ' services'"
+                (click)="toggleExpanded()">
+                <i class="bi bi-chevron-down" [class.is-expanded]="isExpanded" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div
+            class="diagnostic-services"
+            [id]="panelId"
+            [class.is-expanded]="isExpanded && displayItems.length > 0"
+            [attr.aria-hidden]="!isExpanded || displayItems.length === 0">
+            <div class="diagnostic-services-inner">
+                <ul class="diagnostic-service-list">
+                    <li *ngFor="let item of displayItems">{{ item }}</li>
+                </ul>
+            </div>
+        </div>
+
+        <a class="department-link" [routerLink]="['/book']" [attr.aria-label]="'View tests in ' + displayTitle + ' department'">
+            <span>View tests in this department</span>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+</article>

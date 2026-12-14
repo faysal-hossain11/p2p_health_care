@@ -1,0 +1,131 @@
+/* ========================================================
+   CTA CARD MAIN CANVAS ARCHITECTURE 
+=========================================================== */
+.cta-gradient-card {
+    border-radius: var(--radius-20, 16px);
+    /* Gentle primary-to-secondary pastel tint blending matrix */
+    background: linear-gradient(135deg, rgba(44, 136, 173, 0.04) 0%, rgba(44, 168, 115, 0.04) 50%, rgba(44, 136, 173, 0.04) 100%);
+    /* background: var(--primary-subtle-color); */
+    border: 1px solid rgba(44, 136, 173, 0.08) !important;
+}
+
+.cta-heading {
+    color: #111827;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+}
+
+.cta-description {
+    color: #4b5563;
+    font-size: 0.95rem;
+    max-width: 480px;
+}
+
+/* ========================================================
+   BUTTON DESIGN SEGMENTS (PRIMARY VS SECONDARY OUTLINES)
+=========================================================== */
+.btn-primary-cta {
+    background-color: #2c88ad;
+    color: #ffffff;
+    border: 1px solid #2c88ad;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    min-width: 150px;
+}
+
+.btn-primary-cta:hover {
+    background-color: #226b8a;
+    border-color: #226b8a;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(44, 136, 173, 0.2) !important;
+}
+
+.btn-secondary-cta {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    min-width: 150px;
+}
+
+.btn-secondary-cta:hover {
+    background-color: #f9fafb;
+    color: #111827;
+    border-color: #9ca3af;
+    transform: translateY(-1px);
+}
+
+.cta-phone-icon {
+    font-size: 0.95rem;
+    stroke-width: 0.5px;
+}
+
+/* ========================================================
+   BACKGROUND AMBIENT BLUR EFFECTS
+=========================================================== */
+.z-1 {
+    z-index: 1;
+}
+
+.bg-circle-accent {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.left-accent {
+    background-color: #2c88ad;
+    left: -40px;
+    top: -40px;
+}
+
+.right-accent {
+    background-color: #2ca873;
+    right: -40px;
+    bottom: -40px;
+}
+
+/* ========================================================
+   DARK MODE ARCHITECTURE IMPLEMENTATION MATRIX
+=========================================================== */
+:host-context(.dark-mode) .cta-gradient-card {
+    background-color: #0b151e !important;
+    border: 1px solid #1a2733 !important;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.25) !important;
+    /* background: linear-gradient(135deg, rgba(44, 136, 173, 0.07) 0%, rgba(22, 34, 47, 0.4) 50%, rgba(44, 168, 115, 0.07) 100%) !important; */
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+:host-context(.dark-mode) .cta-heading {
+    color: #ffffff;
+}
+
+:host-context(.dark-mode) .cta-description {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+:host-context(.dark-mode) .btn-secondary-cta {
+    background-color: #16222f;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+:host-context(.dark-mode) .btn-secondary-cta:hover {
+    background-color: #1f2d3d;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+:host-context(.dark-mode) .left-accent {
+    background-color: #103a4c;
+}
+
+:host-context(.dark-mode) .right-accent {
+    background-color: #134d35;
+}

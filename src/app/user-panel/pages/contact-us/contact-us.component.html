@@ -1,0 +1,219 @@
+@let contactBar = companyData?.hotline || companyData.whatsapp || companyData.email;
+
+<app-subpages-header 
+    [breadcrumb]="'Contact Us'"
+    [title]="'Contact Us'"
+    [description]="'We are always ready to serve you'"
+    [bgImage]="'assets/images/p2p-building.webp'">
+</app-subpages-header>
+
+<div class="brand-bg-info text-white py-2" *ngIf="contactBar">
+  <div class="container d-flex flex-wrap justify-content-center align-items-center gap-3 gap-md-5 py-3">
+    <a [href]="'tel:'+ companyData.hotline" 
+       class="text-white text-decoration-none d-flex align-items-center gap-2 fw-500 fs-16">
+      <i class="bi bi-telephone"></i>
+      <span>{{companyData.hotline}}</span>
+    </a>
+    <a [href]="'https://wa.me/'+companyData.whatsapp+'?text=Hi'"
+       class="text-white text-decoration-none d-flex align-items-center gap-2 fw-500 fs-16">
+      <i class="bi bi-chat-dots"></i>
+      <span>WhatsApp</span>
+    </a>
+    <a [href]="'mailto:'+companyData.email" 
+       class="text-white text-decoration-none d-flex align-items-center gap-2 fw-500 fs-16">
+      <i class="bi bi-envelope"></i>
+      <span>{{companyData.email}}</span>
+    </a>
+    <a *ngIf="companyData?.address"
+       [href]="'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(companyData.address)"
+       target="_blank" rel="noopener"
+       [title]="companyData.address"
+       class="text-white text-decoration-none d-flex align-items-center gap-2 fw-500 fs-16">
+      <i class="fa-solid fa-location-dot"></i>
+      <span>{{ shortAddress }}</span>
+    </a>
+  </div>
+</div>  
+
+
+
+<div class="section py-4 py-lg-5">
+    <div class="container-xl container-fluid mb-3 mb-lg-5">
+
+        <div class="row justify-content-center g-4 g-lg-5 mb-5">
+
+            <!-- Send a Message -->
+            <div class="col-lg-6">
+                <div class="card contact-card border-0 rounded-4 h-100">
+                    <div class="package-accent primary"></div>
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="icon-box icon-box-muted">
+                                <i class="bi bi-send"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title contact-card-title mb-0">Send a Message</h3>
+                                <p class="mb-0 contact-card-subtitle">We'll get back to you soon</p>
+                            </div>
+                        </div>
+
+                        <form #f="ngForm" (ngSubmit)="onSubmitMessage(f)" novalidate>
+                            <div class="mb-3">
+                                <label for="contactName" class="form-label contact-label">Your Name</label>
+                                <input type="text" id="contactName"
+                                    class="form-control contact-input"
+                                    placeholder="Your Name"
+                                    name="name"
+                                    [(ngModel)]="contactForm.name"
+                                    #name="ngModel"
+                                    required>
+                                <small class="text-danger" *ngIf="name.invalid && name.touched">Name is required</small>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <label for="contactEmail" class="form-label contact-label">Email</label>
+                                    <input type="email" id="contactEmail"
+                                        class="form-control contact-input"
+                                        placeholder="email@example.com"
+                                        name="email"
+                                        [(ngModel)]="contactForm.email"
+                                        #email="ngModel"
+                                        required
+                                        email>
+                                    <small class="text-danger" *ngIf="email.invalid && email.touched">Valid email is required</small>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="contactPhone" class="form-label contact-label">Phone Number</label>
+                                    <input type="tel" id="contactPhone"
+                                        class="form-control contact-input"
+                                        placeholder="01XXXXXXXXX"
+                                        name="phone"
+                                        maxlength="11"
+                                        [(ngModel)]="contactForm.phone"
+                                        #phone="ngModel"
+                                        pattern="^01[1356789]\d{8}$"
+                                        required>
+                                    <small class="text-danger" *ngIf="phone.invalid && phone.touched">
+                                        <span *ngIf="phone.errors?.['required']">Phone number is required</span>
+                                        <span *ngIf="phone.errors?.['pattern']">Please enter a valid 11-digit mobile number</span>
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="contactMessage" class="form-label contact-label">Your Message</label>
+                                <textarea id="contactMessage"
+                                    class="form-control contact-input contact-textarea"
+                                    placeholder="Your Message"
+                                    rows="4"
+                                    name="message"
+                                    [(ngModel)]="contactForm.message"
+                                    #msg="ngModel"
+                                    required
+                                    minlength="10"></textarea>
+                                <small class="text-danger" *ngIf="msg.invalid && msg.touched">Message must be at least 10 characters</small>
+                            </div>
+
+                            <button type="submit"
+                                class="submit-btn w-100 d-flex align-items-center justify-content-center gap-2"
+                                [disabled]="isSubmitting">
+                                <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                                <i *ngIf="!isSubmitting" class="bi bi-send"></i>
+                                {{ isSubmitting ? 'Sending...' : 'Send Message' }}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Lab + Hotline -->
+            <div class="col-lg-6">
+                <div class="d-flex flex-column gap-4 h-100">
+
+                    <div class="card contact-card border-0 rounded-4">
+                        <div class="package-accent orange"></div>
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <div class="icon-box icon-box-secondary">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                <h3 class="card-title contact-card-title mb-0">Main Lab — Halishahar, Chattogram, Bangladesh</h3>
+                            </div>
+
+                            <div class="d-flex flex-column gap-3">
+                                <div class="d-flex align-items-start gap-3 contact-item" *ngIf="companyData?.address">
+                                    <i class="bi bi-geo-alt contact-item-icon"></i>
+                                    <p class="mb-0">{{companyData.address}}</p>
+                                </div>
+                                <a *ngIf="companyData?.hotline" [href]="'tel:' + companyData.hotline"
+                                    class="d-flex align-items-center gap-3 contact-item text-decoration-none">
+                                    <i class="bi bi-telephone contact-item-icon"></i>
+                                    <p class="mb-0">{{companyData.hotline}}</p>
+                                </a>
+                                <div class="d-flex align-items-center gap-3 contact-item">
+                                    <i class="bi bi-clock contact-item-icon"></i>
+                                    <p class="mb-0">7:00 AM — 11:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 rounded-4 hotline-gradient-card text-white overflow-hidden position-relative flex-grow-1">
+                        <span class="hotline-circle hotline-circle-top" aria-hidden="true"></span>
+                        <span class="hotline-circle hotline-circle-bottom" aria-hidden="true"></span>
+                        <div class="position-relative z-3">
+                            <h4 class="hotline-title mb-1">Hotline</h4>
+                            <p class="hotline-subtitle mb-4">Call us anytime for any queries</p>
+
+                            <a *ngIf="companyData?.hotline" [href]="'tel:' + companyData.hotline"
+                                class="hotline-pill-btn d-inline-flex align-items-center gap-2 text-decoration-none">
+                                <i class="bi bi-telephone"></i>
+                                <span>{{companyData.hotline}}</span>
+                            </a>
+
+                            <p class="hotline-location mb-0 mt-3 d-flex align-items-center gap-2">
+                                <i class="bi bi-geo-alt"></i>
+                                <span>Chattogram, Bangladesh</span>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="section">
+    <div class="container">    
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="text-center mb-4">
+                    <h2 class="h4 fw-500 text-dark position-relative d-inline-block mb-0">Our Location</h2>
+                </div>
+                
+                <div class="card map-card border-0 rounded-4 overflow-hidden p-2 card-bg-white mb-3">
+                    <div class="rounded-3 overflow-hidden position-relative ratio ratio-16x9 style-map-container" style="max-height: 450px;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=P2P+Health+Care+PLC,+Halishahar+Boropole+Circle,+Chittagong,+Bangladesh&zoom=17"
+                            class="rounded-4"
+                            width="100%" 
+                            height="100%" 
+                            title="P2P Health Care PLC Location - Halishahar Boropole Circle, Chittagong"
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+
+                <p *ngIf="companyData?.address" class="text-center muted-text-color fw-300 fs-14">{{companyData.address}}</p>
+            </div>
+        </div>
+    </div>
+</div>

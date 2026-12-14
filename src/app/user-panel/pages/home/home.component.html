@@ -1,0 +1,50 @@
+<!-- Hero Banner -->
+<app-hero-banner></app-hero-banner>
+
+
+<!-- Services -->
+<app-section-layout [title]="'Services'">
+    <app-service-section></app-service-section>
+</app-section-layout>
+
+
+<!-- Why Choose Us -->
+<app-section-layout *ngIf="whyChooseData && whyChooseData.activeStatus">
+    <app-why-choose-us-section  [data]="whyChooseData"></app-why-choose-us-section>
+</app-section-layout>
+
+
+<!-- Health Packages -->
+<app-section-layout 
+    [title]="'Health Packages'" 
+    [subtitle]="'Choose your health package'" [btnTitle]="'View All Packages'" [btnRoute]="'/book?itemTypeNo=6'">
+
+        <div class="home-packages-grid" *ngIf="packages.length">
+            <app-health-package-card-mini
+                *ngFor="let package of packages; let i = index"
+                [data]="package"
+                [index]="i"
+            ></app-health-package-card-mini>
+        </div>
+</app-section-layout>
+
+
+
+<!-- Blog -->
+<app-section-layout *ngIf="blogs" [title]="'Health Insight Updates'" 
+    [subtitle]="'Stay updated with our latest insights, videos & events'" [btnTitle]="'View All'" [btnRoute]="'/blogs'">
+    <app-blog-section [blogs]="blogs"></app-blog-section>
+</app-section-layout>
+
+
+
+<!-- Testimonial -->
+ <app-section-layout *ngIf="blogs" [title]="'Clients Voice'"
+    [btnTitle]="'View all testimonials'"
+    [btnRoute]="'/testimonial'">
+        <app-testimonial-section></app-testimonial-section>
+</app-section-layout>
+
+
+<!-- Hotline -->
+<!-- <app-hotline-cta></app-hotline-cta> -->

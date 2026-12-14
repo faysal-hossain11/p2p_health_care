@@ -1,0 +1,100 @@
+<app-subpages-header
+    [breadcrumb]="'Corporate Enrollment'"
+    [title]="'Corporate Enrollment'"
+    [description]="'Organized health checks for the staff of companies, factories, schools, hospitals and any organization — at one place, at one time.'"
+    [bgImage]="'assets/images/headers/corporate-hero.jpg'">
+</app-subpages-header>
+
+<section class="corporate-program-section">
+    <div class="container-xl container-fluid">
+        <div class="corporate-program-heading mb-4">
+            <h2>Our corporate services</h2>
+            <div class="heading-underline mb-2"></div>
+            <p>Four kinds of health checks you can arrange for your organization.</p>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 col-md-6" *ngFor="let program of corporatePrograms">
+                <app-corporate-card
+                    [title]="program.title"
+                    [description]="program.description"
+                    [icon]="program.icon"
+                    [featured]="program.featured || false">
+                </app-corporate-card>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- New Section: The same support for every organization -->
+<section class="uniform-support-section">
+    <div class="container-xl container-fluid">
+        
+        <!-- Left-Aligned Heading with Underline -->
+        <div class="section-heading-left">
+            <h2>The same support for every organization</h2>
+            <div class="heading-underline"></div>
+        </div>
+
+        <!-- 3-Card Grid -->
+        <div class="row g-3 mt-2">
+            <div class="col-12 col-md-6 col-lg-4" *ngFor="let feature of supportFeatures">
+                <app-corporate-card
+                    [title]="feature.title"
+                    [description]="feature.description"
+                    [icon]="feature.icon"
+                    [mediaCard]="true">
+                </app-corporate-card>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+<!-- New Section: How it works -->
+<section class="how-it-works-section">
+    <div class="container-xl container-fluid">
+        
+        <!-- Left-Aligned Heading with Underline -->
+        <div class="section-heading-left">
+            <h2>How it works</h2>
+            <div class="heading-underline"></div>
+        </div>
+
+        <!-- 4-Step Grid -->
+        <div class="row g-3 mt-2">
+            <div class="col-12 col-sm-6 col-lg-3" *ngFor="let item of howItWorksSteps">
+                <div class="step-card">
+                    <!-- Number Circle -->
+                    <div class="step-number-circle">
+                        {{ item.step }}
+                    </div>
+                    
+                    <!-- Step Title -->
+                    <p class="step-title">{{ item.title }}</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section class="section enrollment-page-wrapper">
+    <div class="container-xl container-fluid my-4">
+        <div class="corporate-enrollment-heading" style="max-width: 800px; margin: 0 auto; text-align: left;">
+            <h2>Enrollment form</h2>
+            <div class="heading-underline mb-2"></div>
+            <p>Send the details below and our team will contact you with a plan for your organization.</p>
+        </div>
+    </div>
+
+    <app-corporate-enrollment-form></app-corporate-enrollment-form>
+</section>

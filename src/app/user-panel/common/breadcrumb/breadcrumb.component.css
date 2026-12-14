@@ -1,0 +1,47 @@
+:host {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.breadcrumb-trail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 30px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 999px;
+    background: rgba(8, 12, 16, .9);
+    color: var(--gray-200);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.breadcrumb-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, .78);
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.breadcrumb-home:hover {
+    color: #fff;
+}
+
+.breadcrumb-separator {
+    color: rgba(255, 255, 255, .52);
+    font-size: 9px;
+}
+
+.breadcrumb-current {
+    overflow: hidden;
+    color: #fff;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

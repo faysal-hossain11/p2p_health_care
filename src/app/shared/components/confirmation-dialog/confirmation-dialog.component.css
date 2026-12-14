@@ -1,0 +1,106 @@
+/* .pConfirmation {
+    color: #942902;
+    font-size: 16px;
+    margin-bottom: 0px;
+}
+
+.title2 {
+    margin-bottom: 20px;
+}
+p.title3 {
+    font-size: 15px;
+    color: #920000;
+}
+ */
+
+
+
+
+/* মেইন কন্টেইনার ব্যাকগ্রাউন্ড ও বর্ডার রেডিয়াস */
+.custom-modal-container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    font-family: var(--primary-font);
+}
+
+/* টপ-রাইট কর্নারের ক্লোজ (X) বাটন */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #667085;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+    color: #1d2939;
+}
+
+.icon-container {
+    width: 48px;
+    height: 48px;
+    background-color: #fee4e2;
+    border-radius: 50%;
+    color: #d92d20;
+    font-size: 20px;
+}
+
+
+.pConfirmation {
+    color: #0f1e46;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 0px;
+}
+
+.title2 {
+    color: #4f5e74;
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 0px;
+}
+
+
+.title3 {
+    font-size: 13px;
+    color: #920000;
+    margin-top: 6px;
+    margin-bottom: 0px;
+}
+
+
+.btn-no-cancel {
+    background-color: #e4e4f7;
+    color: #3b45af;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-no-cancel:hover {
+    background-color: #d6d6f2;
+}
+
+
+.btn-yes-delete {
+    background-color: #fee4e2;
+    color: #b42318;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-yes-delete:hover {
+    background-color: #fecdca;
+}

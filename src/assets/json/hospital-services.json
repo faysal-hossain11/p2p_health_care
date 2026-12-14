@@ -1,0 +1,410 @@
+[
+    {
+        "id": 1,
+        "route": "diagnostic-molecular-tests",
+        "name": "Diagnostic Molecular Tests",
+        "short_desc": "Our state-of-the-art diagnostic molecular tests provide accurate insights into your health, aiding in the early detection and management of various conditions. We offer a wide range of tests, including genetic testing, disease screening, and more.",
+        "deptNo": 1,
+        "img": "",
+        "icon": "assets/images/services/Molecular.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "Diagnostic test for Routine & Molecular level",
+                "content": [
+                    {
+                        "para": "Our state-of-the-art diagnostic molecular tests provide accurate insights into your health, aiding in the early detection and management of various conditions. We offer a wide range of tests, including genetic testing, disease screening, and more."
+                    }
+                ],
+                "list": [],
+                "link": {
+                    "title": "Book Lab Tests",
+                    "url": "http://103.101.197.220:9090/medicare-web-client-v2/#/onlineappointment/appointment/online-item-booking"
+                }
+            },
+            {
+                "id": 2,
+                "order": 2,
+                "title": "Importance of Early Detection in Diagnostic Testing:",
+                "content": [
+                    {
+                        "para": "Early detection is a cornerstone of effective healthcare and can make a profound difference in the course of a medical condition. Timely identification of diseases or health issues, often through diagnostic testing, enables healthcare professionals to intervene early, initiate treatment, and improve patient outcomes. Here are several reasons why early detection is so crucial:"
+                    },
+                    {
+                        "para": "<strong>Better Treatment Outcomes:</strong> Many medical conditions, such as cancer, cardiovascular diseases, and infectious diseases, are more treatable and manageable when detected in their early stages. Early treatment can often lead to more successful outcomes and a higher chance of full recovery."
+                    },
+                    {
+                        "para": "<strong>Prevent Disease Progression:</strong> Early detection can prevent diseases from advancing to more severe stages, reducing the need for aggressive and costly interventions. It can also help avoid complications and side effects associated with advanced diseases."
+                    },
+                    {
+                        "para": "<strong>Improved Quality of Life:</strong> Detecting and managing chronic conditions early can lead to a better quality of life for patients. Effective management can alleviate symptoms, enhance comfort, and enable individuals to continue living active and fulfilling lives."
+                    },
+                    {
+                        "para": "<strong>Cost-Effectiveness:</strong> Early detection can be cost-effective in the long run, as it may reduce the need for extensive treatments, hospitalizations, and healthcare expenses associated with advanced diseases."
+                    }
+                ],
+                "list": [],
+                "link": {
+                    "title": "Book Lab Tests",
+                    "url": "http://103.101.197.220:9090/medicare-web-client-v2/#/onlineappointment/appointment/online-item-booking"
+                }
+            },
+            {
+                "id": 3,
+                "order": 3,
+                "title": "Technology Used for Diagnostic Testing:",
+                "content": [
+                    {
+                        "para": "Diagnostic testing has evolved significantly over the years, thanks to advancements in technology. Here are some of the key technologies commonly used in diagnostic testing:"
+                    },
+                    {
+                        "para": "<strong>Molecular Testing:</strong> Molecular diagnostics, including PCR (Polymerase Chain Reaction) and DNA sequencing, enable the detection of genetic, viral, or bacterial material. These tests are highly specific and are used for conditions like genetic disorders, infectious diseases, and cancer screening."
+                    },
+                    {
+                        "para": "<strong>Imaging Technologies:</strong> X-rays, CT scans, MRIs, ultrasound, and PET scans allow for non-invasive visualization of internal structures and organs. These technologies help diagnose conditions like fractures, tumors, and cardiovascular issues."
+                    },
+                    {
+                        "para": "<strong>Blood and Urine Tests:</strong> Hematology analyzers, chemistry analyzers, and immunoassays are used to analyze blood and urine samples for markers of various diseases and conditions, including diabetes, anemia, and infections."
+                    },
+                    {
+                        "para": "<strong>Electrocardiography (ECG/EKG):</strong> ECG records the electrical activity of the heart, helping diagnose cardiac conditions like arrhythmias, heart attacks, and heart disease."
+                    },
+                    {
+                        "para": "<strong>Endoscopy:</strong> This technique involves the use of a flexible tube with a camera to visualize and diagnose conditions in the digestive tract, respiratory system, and other internal structures."
+                    },
+                    {
+                        "para": "<strong>Biopsy:</strong> Tissue samples are collected through procedures like fine-needle aspiration or surgical biopsy for microscopic examination, aiding in the diagnosis of cancers and other diseases."
+                    },
+                    {
+                        "para": "<strong>Serology and Immunology:</strong> These tests detect antibodies, antigens, or immune responses in the blood to diagnose infectious diseases, autoimmune disorders, and allergies."
+                    },
+                    {
+                        "para": "<strong>Next-Generation Sequencing (NGS):</strong> NGS allows for rapid and comprehensive genetic testing, identifying genetic mutations associated with various diseases."
+                    }
+                ],
+                "list": [],
+                "link": {
+                    "title": "Book Lab Tests",
+                    "url": "http://103.101.197.220:9090/medicare-web-client-v2/#/onlineappointment/appointment/online-item-booking"
+                }
+            }
+        ],
+        "link": {
+            "title": "Book Lab Tests",
+            "url": "http://103.101.197.220:9090/medicare-web-client-v2/#/onlineappointment/appointment/online-item-booking"
+        }
+    },
+    {
+        "id": 2,
+        "route": "specialist-consultation",
+        "name": "Specialist Consultation",
+        "short_desc": "Access expert medical advice and consultation services from our team of experienced healthcare professionals. Whether you’re seeking guidance on a specific health concern or need a comprehensive check-up, our specialists are here to provide personalized care.",
+        "deptNo": 2,
+        "img": "",
+        "icon": "assets/images/services/feedback-bg.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "Specialist Consultation",
+                "content": [
+                    {
+                        "para": "Access expert medical advice and consultation services from our team of experienced healthcare professionals. Whether you’re seeking guidance on a specific health concern or need a comprehensive check-up, our specialists are here to provide personalized care."
+                    }
+                ],
+                "list": [],
+                "link": {
+                    "title": "Book Appointment",
+                    "url": ""
+                }
+            },
+            {
+                "id": 2,
+                "order": 2,
+                "title": "",
+                "content": [
+                    {
+                        "para": "At Lab Science Diagnostic Centre, we understand that each individual is unique, and their healthcare needs are equally distinct. That's why we offer specialist consultation services to provide you with expert guidance tailored to your specific health concerns. Our team of experienced and highly qualified medical professionals is here to listen, evaluate, and address your health issues with compassion and expertise."
+                    },
+                    {
+                        "para": "Whether you require a second opinion, have a chronic condition that needs careful management, or simply seek advice on maintaining a healthy lifestyle, our specialists are dedicated to your well-being. We believe that access to specialized care is essential in making informed decisions about your health. With our specialist consultation services, you can be confident that you are receiving the highest standard of care, personalized to your unique needs. Your health is our priority, and our specialists are committed to guiding you on the path to better health and a brighter future."
+                    }
+                ],
+                "list": [],
+                "link": {
+                    "title": "Book Appointment",
+                    "url": ""
+                }
+            }
+        ],
+        "link": {
+            "title": "Book Appointment",
+            "url": "http://103.101.197.220:9090/medicare-web-client-v2/#/onlineappointment/appointment/home#app-call"
+        }
+    },
+    {
+        "id": 3,
+        "route": "corporate-care-solutions",
+        "name": "Corporate Care Solutions",
+        "short_desc": "Ensure the well-being of your employees with our tailored corporate health packages. We offer comprehensive wellness programs, health screenings, and vaccination services designed to promote a healthy and productive workforce.",
+        "deptNo": 3,
+        "img": "",
+        "icon": "assets/images/services/Surgical.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "",
+                "content": [
+                    {
+                        "para": "Ensure the well-being of your employees with our tailored corporate health packages. We offer comprehensive wellness programs, health screenings, and vaccination services designed to promote a healthy and productive workforce."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 2,
+                "order": 2,
+                "title": "Corporate Care Solutions: Nurturing the Health of Your Workforce",
+                "img": "assets/images/Corporate-Logos.webp",
+                "content": [
+                    {
+                        "para": "In the fast-paced world of business, the well-being of your employees is an invaluable asset. At Lab Science Diagnostic Centre, we understand the significance of a healthy and motivated workforce. That's why we offer comprehensive Corporate Care Solutions designed to promote employee health, productivity, and overall satisfaction. Our tailored corporate health packages encompass wellness programs, health screenings, vaccination services, and more, all with the aim of safeguarding the physical and mental health of your team."
+                    },
+                    {
+                        "para": "With our Corporate Care Solutions, you can ensure that your employees have easy access to essential healthcare services, empowering them to lead healthier lives. We believe that a healthy workforce is a productive one, and our services are geared towards creating a workplace environment that  nurtures wellbeing. By partnering with Lab Science Diagnostic Centre for corporate health, you're not just investing in your employees' health; you're investing in the success and sustainability of your organization. Let us be your dedicated healthcare partner in ensuring the vitality and longevity of your business and your team."
+                    },
+                    {
+                        "para": "To ensure the state of well-being of the staff and his/her family, healthy/medical services shall be made available at all times, in all levels of health care within the affordable price. The package includes Executive Health Checkup, Routine Investigation with Discount rate, Medical Appointment with Specialist & Home Sample Collection."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            },
+            {
+                "id": 3,
+                "order": 3,
+                "title": "",
+                "content": [
+                    {
+                        "para": "<strong>Executive Checkup:</strong>"
+                    }
+                ],
+                "list": [
+                    {
+                        "listItem": "Complete physical examination"
+                    },
+                    {
+                        "listItem": "Imaging test"
+                    },
+                    {
+                        "listItem": "Private examination rooms for consultation and physical exams"
+                    },
+                    {
+                        "listItem": "Male & female changing areas"
+                    },
+                    {
+                        "listItem": "Qualtity laboratory investigations"
+                    },
+                    {
+                        "listItem": "Cardiac assessment -- ECG, Echocardiography"
+                    },
+                    {
+                        "listItem": "Blood draw/phlebotomoy station"
+                    },
+                    {
+                        "listItem": "Complete imaging and lab facilites"
+                    }
+                ],
+                "link": ""
+            },
+            {
+                "id": 4,
+                "order": 4,
+                "title": "",
+                "content": [
+                    {
+                        "para": "<strong>Lab Science Health Checkup package in special price:</strong>"
+                    }
+                ],
+                "list": [
+                    {
+                        "listItem": "Executive Health Check Up- Basic"
+                    },
+                    {
+                        "listItem": "Executive Health Check Up - Premium"
+                    },
+                    {
+                        "listItem": "Executive Health Check-Up (Male Above 40) Basic"
+                    },
+                    {
+                        "listItem": "Executive Health Check-Up (Female Above 40) Basic"
+                    },
+                    {
+                        "listItem": "Executive Orthopedic Check"
+                    },
+                    {
+                        "listItem": "Cardiac Check-Up Premium"
+                    },
+                    {
+                        "listItem": "Diabetic Screening Female Premium"
+                    },
+                    {
+                        "listItem": "Thyroid Panel"
+                    },
+                    {
+                        "listItem": "Tumor Profile (Male)"
+                    },
+                    {
+                        "listItem": "Brest Screening Package"
+                    },
+                    {
+                        "listItem": "Obesity Profile"
+                    },
+                    {
+                        "listItem": "Executive Health Check - Moderate"
+                    },
+                    {
+                        "listItem": "Health Checkup for Pre-Employment/Academic/Visa"
+                    },
+                    {
+                        "listItem": "Executive Health Check-Up (Male Above 40) Premium"
+                    },
+                    {
+                        "listItem": "Executive Health Check-Up (Female Above 40) Premium"
+                    },
+                    {
+                        "listItem": "Cardiac Check-Up Basic"
+                    },
+                    {
+                        "listItem": "Diabetic Screening Male Basic"
+                    },
+                    {
+                        "listItem": "Diabetic Screnning Female Basic"
+                    },
+                    {
+                        "listItem": "Premarital Screening"
+                    },
+                    {
+                        "listItem": "Liver Screening"
+                    },
+                    {
+                        "listItem": "Tumor Profile (Female)"
+                    },
+                    {
+                        "listItem": "Renal Check up"
+                    }
+                ],
+                "link": ""
+            }
+        ],
+        "link": {
+            "title": "",
+            "url": ""
+        }
+    },
+    {
+        "id": 4,
+        "route": "health-checks-packages",
+        "name": "Health Checks & Packages",
+        "short_desc": "Lab Science Diagnostics is committed to ensuring that convenient, cost-effective, and top-notch healthcare is accessible to all. Our range of health assessments and packages is designed to cater to individuals of any age, gender, or specific requirements.",
+        "deptNo": 4,
+        "img": "",
+        "icon": "assets/images/services/health-package.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "",
+                "content": [
+                    {
+                        "para": "Lab Science Diagnostics is committed to ensuring that convenient, cost-effective, and top-notch healthcare is accessible to all. Our range of health assessments and packages is designed to cater to individuals of any age, gender, or specific requirements. Our approach to health checks is structured so that selecting any one of them can fulfill your healthcare needs for a minimum of one year. Opting for a health check tailored to your specific requirements not only provides valuable insights into potential health issues but also offers guidance for improvement. Select the one that aligns with your needs."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            }
+        ],
+        "link": {
+            "title": "",
+            "url": ""
+        }
+    },
+    {
+        "id": 5,
+        "route": "vaccination-services",
+        "name": "Vaccination Services",
+        "short_desc": "Stay protected against preventable diseases with our convenient vaccination services. We provide a wide range of vaccines for individuals of all ages, including routine vaccinations, travel vaccines, and more.",
+        "deptNo": 5,
+        "img": "",
+        "icon": "assets/images/services/vacation-service.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "",
+                "content": [
+                    {
+                        "para": "Stay protected against preventable diseases with our convenient vaccination services. We provide a wide range of vaccines for individuals of all ages, including routine vaccinations, travel vaccines, and more."
+                    },
+                    {
+                        "para": "Vaccination is a powerful tool in the battle against preventable diseases. At Lab Science Diagnostic Centre, we are committed to helping you safeguard your health and the health of your loved ones through our comprehensive vaccination services. Our clinic offers a wide range of vaccines, from routine immunizations to specialized travel vaccines, ensuring that individuals of all ages have access to protection against various infectious diseases."
+                    },
+                    {
+                        "para": "Vaccination not only shields you from illness but also plays a crucial role in community immunity, protecting vulnerable populations. Our team of healthcare professionals is dedicated to providing you with the latest information, personalized vaccine schedules, and a comfortable vaccination experience. We believe that a single shot can make a world of difference in preventing disease and promoting well-being. Trust Lab Science Diagnostic Centre as your partner in staying up-to-date with vaccinations, keeping yourself and your community safe from preventable health threats."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            }
+        ],
+        "link": {
+            "title": "",
+            "url": ""
+        }
+    },
+    {
+        "id": 6,
+        "route": "reference-lab",
+        "name": "Reference Lab",
+        "short_desc": "Collaboration with accredited laboratories in India can bring many benefits to pathology services. Accredited labs in India have to adhere to strict standards of quality and reliability, ensuring that their test results are accurate and reliable.",
+        "deptNo": 6,
+        "img": "",
+        "icon": "assets/images/services/ref-labs.webp",
+        "description": [
+            {
+                "id": 1,
+                "order": 1,
+                "title": "",
+                "content": [
+                    {
+                        "para": "We have some collaboration activities with Indian Accredited lab for molecular test."
+                    },
+                    {
+                        "para": "Collaboration with accredited laboratories in India can bring many benefits to pathology services. Accredited labs in India have to adhere to strict standards of quality and reliability, ensuring that their test results are accurate and reliable. By collaborating with accredited labs in India, pathology services can access a wider range of specialized testing services and expertise, which may not be available locally."
+                    },
+                    {
+                        "para": "One of the key benefits of collaborating with accredited labs in India is cost savings. These labs can often provide high-quality testing services at a lower cost than labs in other countries, making it more affordable for pathology services to access specialized testing services."
+                    },
+                    {
+                        "para": "Collaborating with accredited labs in India can also help to improve turnaround times for test results. Many accredited labs in India have state-of-the-art equipment and technologies that enable them to perform tests more quickly and efficiently than other labs. This can be particularly beneficial for timesensitive tests, such as those used to diagnose infectious diseases or monitor disease progression."
+                    },
+                    {
+                        "para": "In addition, collaborating with accredited labs in India can help pathology services to stay up-to-date with the latest developments in molecular testing. Accredited labs in India often have access to cuttingedge technologies and research, which can be used to improve diagnostic accuracy and develop new testing methods."
+                    },
+                    {
+                        "para": "Overall, collaborating with accredited labs in India can bring many benefits to pathology services, including cost savings, improved turnaround times, and access to specialized expertise and testing services. It can be a valuable way for pathology services to enhance their capabilities and provide better care for their patients."
+                    }
+                ],
+                "list": [],
+                "link": ""
+            }
+        ],
+        "link": {
+            "title": "",
+            "url": ""
+        }
+    }
+]

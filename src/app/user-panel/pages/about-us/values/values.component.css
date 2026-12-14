@@ -1,0 +1,138 @@
+:host {
+    display: block;
+}
+
+.values-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.value-card {
+    /* --value-card-overlay: 180deg, rgba(255, 255, 255, .02) 8%, rgba(255, 248, 245, .94) 75%, rgba(255, 239, 233, .98) 100%; */
+    --value-card-overlay: 180deg, rgba(255, 255, 255, .02) 8%, rgba(255, 248, 245, .94) 61%, rgba(255, 239, 233, .98) 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+    min-height: 335px;
+    overflow: hidden;
+    padding: 22px 26px 24px;
+    border-top: 3px solid #00b3f0;
+    border-radius: 7px;
+    background-color: #fff;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    box-shadow: 0 5px 16px rgba(37, 82, 102, .08);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.value-card-1 {
+    border-color: rgba(245, 131, 102, .35);
+    border-top-color: #f58366;
+}
+
+.value-card-2 {
+    border-top-color: #2786b4;
+}
+
+.value-card-3 {
+    border-color: rgba(53, 183, 124, .35);
+    border-top-color: #35b77c;
+}
+
+.value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(37, 82, 102, .14);
+}
+
+.value-number {
+    position: absolute;
+    top: 170px;
+    right: 24px;
+    color: #293846;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.value-icon {
+    position: absolute;
+    top: 160px;
+    left: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(0, 179, 240, .24);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .75);
+    color: #344653;
+    font-size: 21px;
+    backdrop-filter: blur(5px);
+}
+
+.value-card-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 74px;
+}
+
+.value-card-content h3 {
+    margin: 0 0 10px;
+    color: #344653;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.value-card-content p {
+    max-width: 380px;
+    margin: 0;
+    color: #62727d;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+:host-context(.dark-mode) .value-card {
+    --value-card-overlay: 180deg, rgba(8, 17, 25, .08) 8%, rgba(12, 24, 34, .91) 75%, rgba(12, 24, 34, .98) 100%;
+    border-color: rgba(255, 255, 255, .18);
+    background-color: #12202b;
+}
+
+:host-context(.dark-mode) .value-card-content h3,
+:host-context(.dark-mode) .value-number {
+    color: #f2f5f7;
+}
+
+:host-context(.dark-mode) .value-card-content p {
+    color: #c0cbd2;
+}
+
+:host-context(.dark-mode) .value-icon {
+    border-color: rgba(0, 179, 240, .28);
+    background: rgba(15, 30, 42, .86);
+    color: #e7f2f7;
+}
+
+@media (max-width: 575.98px) {
+    .values-card-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .value-card {
+        min-height: 270px;
+        padding: 20px;
+    }
+
+    .value-number {
+        right: 20px;
+    }
+
+    .value-icon {
+        left: 20px;
+    }
+}

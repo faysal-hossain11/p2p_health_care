@@ -1,0 +1,42 @@
+<div class="card blog-card border-0 group transition-all duration-500 overflow-hidden flex flex-col h-100">
+
+    <div class="blog-thumbnail-area position-relative d-flex align-items-center justify-content-center overflow-hidden">
+        <div class="clipboard-icon-wrapper">
+            <img *ngIf="blog?.photo" [src]="blog?.photo" [alt]="blog.title || 'P2P Health Care Article'"
+                class="icon-img" />
+                
+            <div *ngIf="!blog?.photo" class="position-absolute top-50 start-50 blog-img-icon translate-middle fs-1">📋</div>
+        </div>
+    </div>
+
+    <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+        <div>
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="badge category-tag px-2 py-1 fw-500 rounded-pill">
+                    {{ blog.category || 'N/A' }}
+                </span>
+                <span class="text-xs text-muted-meta d-inline-flex align-items-center gap-1 publish-date">
+                    <i class="bi bi-calendar3 calendar-icon-sz"></i>
+                    <span>{{ blog.publishDate }}</span>
+                </span>
+            </div>
+
+            <h3 class="text-lg font-bold blog-title mb-2 line-clamp-2 transition-colors">
+                <a [routerLink]="['/blog', blog.slug]" class="text-decoration-none title-anchor">
+                    {{ blog.blogTitle }}
+                </a>
+            </h3>
+
+            <p class="text-sm text-muted-meta description-clamp mb-4">
+                {{ blog.shortDesc }}
+            </p>
+        </div>
+
+        <a [routerLink]="['/blog', blog.slug]"
+            class="read-more-link d-inline-flex align-items-center gap-2 text-sm font-bold self-start transition-colors text-decoration-none">
+            <span>Read More</span>
+            <i class="bi bi-arrow-right font-bold transition-transform group-hover-arrow"></i>
+        </a>
+    </div>
+
+</div>

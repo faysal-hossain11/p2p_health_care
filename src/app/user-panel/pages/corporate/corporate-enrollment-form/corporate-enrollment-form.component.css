@@ -1,0 +1,112 @@
+/* ========================================================
+   PAGE WRAPPER & MAIN CARD
+======================================================== */
+
+.form-container-card {
+    background: #1E2329;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    border: 1px solid #3B4148;
+    transition: all 0.3s ease;
+}
+
+/* ========================================================
+   FIELDSET & LEGEND (The Grouped Boxes)
+======================================================== */
+.custom-fieldset {
+    border: 1px solid #49515B;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    position: relative;
+    background-color: #252A30;
+}
+
+.custom-fieldset legend {
+    float: none;
+    width: auto;
+    padding: 0 10px;
+    margin-left: -10px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #D8DBDD;
+    display: flex;
+    align-items: center;
+}
+
+.legend-helper-text {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: -10px;
+    margin-bottom: 16px;
+}
+
+/* ========================================================
+   FORM INPUTS & LABELS
+======================================================== */
+.form-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #A3ABB2;
+    margin-bottom: 6px;
+}
+
+.custom-input {
+    background-color: #2C323A;
+    border: 1px solid #49515B;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #cccccc;
+    transition: all 0.2s ease;
+}
+
+.custom-input:focus {
+    border-color: #40566b;
+    box-shadow: 0 0 0 3px rgba(64, 86, 107, 0.1);
+    outline: none;
+}
+
+.custom-input::placeholder {
+    color: #94a3b8;
+}
+
+/* ========================================================
+   SUBMIT BUTTON
+======================================================== */
+.submit-btn {
+    background-color: #e2e8f0;
+    /* Light grey default */
+    color: #1e293b;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.submit-btn:hover {
+    background-color: #cbd5e1;
+}
+
+
+/* ========================================================
+   RESPONSIVE
+======================================================== */
+@media (max-width: 767.98px) {
+    .form-container-card {
+        padding: 24px 16px;
+    }
+
+    .custom-fieldset {
+        padding: 16px;
+    }
+}

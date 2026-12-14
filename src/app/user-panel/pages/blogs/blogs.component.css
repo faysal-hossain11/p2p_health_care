@@ -1,0 +1,104 @@
+
+
+
+
+
+/* ---------- Articles / Video Blog tabs ---------- */
+::ng-deep app-blogs .nav.nav-pills {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 2px;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+::ng-deep app-blogs .nav.nav-pills .nav-item .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 5px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #6B7785;
+    background-color: transparent;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::ng-deep app-blogs .nav.nav-pills .nav-item .nav-link:hover {
+    color: #1F2A33;
+}
+
+::ng-deep app-blogs .nav.nav-pills .nav-item .nav-link.active {
+    color: #1F2A33;
+    font-weight: 400;
+    background-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 1px 3px rgba(15, 25, 36, 0.06);
+}
+
+::ng-deep app-blogs .blog-tab-icon {
+    font-size: 17px;
+    line-height: 1;
+}
+
+::ng-deep app-blogs .blog-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background-color: #3DAE7A;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Dark mode */
+::ng-deep .dark-mode app-blogs .nav.nav-pills {
+    background-color: #1B2632;
+    border-color: #273544;
+}
+
+::ng-deep .dark-mode app-blogs .nav.nav-pills .nav-item .nav-link {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+::ng-deep .dark-mode app-blogs .nav.nav-pills .nav-item .nav-link:hover,
+::ng-deep .dark-mode app-blogs .nav.nav-pills .nav-item .nav-link.active {
+    color: #ffffff;
+}
+
+::ng-deep .dark-mode app-blogs .nav.nav-pills .nav-item .nav-link.active {
+    background-color: #090F15;
+}
+
+@media (max-width: 400px) {
+    ::ng-deep app-blogs .nav.nav-pills .nav-item .nav-link {
+        font-size: 15px;
+        padding: 7px 10px;
+    }
+}
+
+
+::ng-deep app-blogs app-page-intro-module .section-title{
+    color: var(--secondary-color);
+}
+
+
+::ng-deep app-blogs{
+    display: block;
+    /* background-color: #ffffff; */
+}

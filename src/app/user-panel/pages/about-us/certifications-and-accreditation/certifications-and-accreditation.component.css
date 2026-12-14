@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Certifications & Accreditation Styles
+   ========================================================================== */
+
+.certifications-section {
+    /* Premium horizontal teal-to-green gradient exact to image_4fa9be.png */
+    background: linear-gradient(to bottom, #1d80a3 0%, #20928f 55%, #2aa173 100%) !important;
+}
+
+/* Glassmorphism translucent pills */
+.cert-pill {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    cursor: default;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+                background-color 0.2s ease, 
+                border-color 0.2s ease;
+}
+
+/* Micro interaction to feel responsive to mouse interactions */
+.cert-pill:hover {
+    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Layering utility index overrides */
+.z-1 {
+    z-index: 1 !important;
+}
+
+/* Typography control helper */
+.fs-14 {
+    font-size: 14px !important;
+}

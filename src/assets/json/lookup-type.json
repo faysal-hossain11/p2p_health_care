@@ -1,0 +1,122 @@
+{
+    "success": true,
+    "message": "Lookup Type List Found",
+    "aboutus": [
+        {
+            "moduleNo": 1,
+            "lookupType": 1,
+            "lookupTypeName": "Overview"
+        },
+		{
+            "moduleNo": 1,
+            "lookupType": 77,
+            "lookupTypeName": "Our Mission"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 88,
+            "lookupTypeName": "Our Vision"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 103,
+            "lookupTypeName": "Our Technology & Equipment"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 104,
+            "lookupTypeName": "Our Goal"
+        },
+        
+        {
+            "moduleNo": 1,
+            "lookupType": 107,  
+            "lookupTypeName": "Our Objectives"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 108,  
+            "lookupTypeName": "Our Values"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 110,
+            "lookupTypeName": "Our Promises"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 111,
+            "lookupTypeName": "How We Work"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 112,
+            "lookupTypeName": "Whats Next"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 113,
+            "lookupTypeName": "The Story of Our Logo"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 114,
+            "lookupTypeName": "Night Lab"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 116,
+            "lookupTypeName": "Patient Rights"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 117,
+            "lookupTypeName": "Staff Rights"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 109,  
+            "lookupTypeName": "Why Choose Us"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 105,
+            "lookupTypeName": "Sample Collection"
+        },
+        {
+            "moduleNo": 1,
+            "lookupType": 106,
+            "lookupTypeName": "Reference Lab"
+        }
+        
+    ],
+    
+
+    "noticeBoard": [
+        {
+            "moduleNo": 3,
+            "lookupType": 36,
+            "lookupTypeName": "General Notice"
+        },
+        {
+            "moduleNo": 3,
+            "lookupType": 37,
+            "lookupTypeName": "Job"
+        }
+    ],
+
+    "blog": [
+        {
+            "moduleNo": 5,
+            "lookupType": 45,
+            "lookupTypeName": "Articles"
+        }
+    ],
+    "career": [
+        {
+            "moduleNo": 6,
+            "lookupType": 60,
+            "lookupTypeName": "Career"
+        }
+    ]
+}

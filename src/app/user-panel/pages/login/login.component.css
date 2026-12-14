@@ -1,0 +1,353 @@
+.page-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    /* background-color: #2d2b3d; */
+    background-color: #44425a;
+}
+
+.logo-img {
+  height: auto;
+  width: 100%;
+  max-width: 250px;
+  display: block;
+}
+
+.auth-card {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    min-height: 560px;
+    background: #1e1c2e;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.left-panel {
+    position: relative;
+    width: 50%;
+    min-height: 520px;
+    /* background:
+        linear-gradient(to bottom, rgba(60, 30, 100, 0.55) 0%, rgba(20, 10, 50, 0.82) 100%),
+        url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=800&q=80') center/cover no-repeat; */
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+}
+
+/* .left-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+} */
+
+.left-topbar {
+  display: flex;
+  justify-content: flex-end; /* Keeps button top-left */
+  /* padding: 24px; */
+}
+
+.logo-img {
+  max-width: 250px; /* Adjust size as needed */
+  height: auto;
+  margin: auto;
+}
+
+.left-bottom {
+  text-align: center;
+  padding-bottom: 40px; /* Space from the bottom */
+}
+
+.logo-center-wrapper {
+  flex-grow: 1; /* Pushes the logo to the center */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 13px;
+    padding: 6px 16px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.left-bottom {
+    text-align: center;
+    padding-bottom: 8px;
+}
+
+.tagline {
+    color: #fff;
+    font-size: var(--fs-18);
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.slide-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    height: 4px;
+    width: 22px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.dot.active-long {
+    background: #fff;
+    width: 34px;
+}
+
+.right-panel {
+    width: 50%;
+    padding: 44px 44px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #1e1c2e;
+}
+
+.form-title {
+    color: #fff;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+}
+
+.login-prompt {
+    color: #888;
+    font-size: 13.5px;
+    margin-bottom: 28px;
+}
+
+.login-link {
+    color: #a78bfa;
+    text-decoration: underline;
+}
+
+.custom-input {
+    background: #2a2840 !important;
+    border: 1.5px solid #3a3760 !important;
+    border-radius: 10px !important;
+    color: #e0ddf7 !important;
+    font-size: 14px;
+    padding: 12px 16px;
+    outline: none !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s;
+}
+
+.custom-input::placeholder {
+    color: #6b6890;
+}
+
+.custom-input:focus {
+    border-color: #7c5cbf !important;
+    background: #2f2d4a !important;
+}
+
+.password-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.password-wrapper .custom-input {
+    padding-right: 44px;
+    width: 100%;
+}
+
+.toggle-pw {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.custom-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #7c5cbf;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.terms-label {
+    color: #999;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 0;
+}
+
+.terms-link {
+    color: #a78bfa;
+    text-decoration: underline;
+}
+
+.btn-create {
+    background: linear-gradient(90deg, #7c5cbf 0%, #9b6fe8 100%);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px;
+    width: 100%;
+    margin-bottom: 16px;
+    transition: opacity 0.2s, transform 0.1s;
+    cursor: pointer;
+}
+
+.btn-create:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.divider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: #3a3760;
+}
+
+.divider-text {
+    color: #666;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.btn-social {
+    background: #2a2840;
+    border: 1.5px solid #3a3760;
+    border-radius: 10px;
+    color: #e0ddf7;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-social:hover {
+    background: #35324f;
+    border-color: #5a56a0;
+    color: #fff;
+}
+
+.terms-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.social-row {
+    display: flex;
+    gap: 12px;
+}
+
+.social-row .btn-social {
+    flex: 1;
+}
+
+@media (max-width: 700px) {
+    .auth-card {
+        flex-direction: column;
+    }
+
+    .left-panel {
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .right-panel {
+        width: 100%;
+        padding: 28px 24px;
+    }
+}
+
+
+
+.input-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Left Icon (Envelope/Lock) */
+.input-icon-wrapper > i.bi-envelope, 
+.input-icon-wrapper > i.bi-lock {
+  position: absolute;
+  left: 16px;
+  color: #888;
+  pointer-events: none;
+}
+
+/* Ensure Input has padding for both icons */
+.custom-input {
+  padding-left: 44px !important;
+  padding-right: 44px !important;
+}
+
+/* Fix Eye Icon Button Position */
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #888;
+  padding: 0;
+  z-index: 3; /* Ensure it stays on top */
+}
+
+.toggle-pw i {
+  font-size: 18px;
+}

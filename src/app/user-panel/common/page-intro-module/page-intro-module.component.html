@@ -1,0 +1,28 @@
+
+<div class="intro-module" [style.text-align]="alignment" [class.mx-auto]="alignment === 'center'" [class.ms-auto]="alignment === 'right'">
+    
+    <div *ngIf="displayLabel"  class="inline-badge mb-3 d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill fw-medium" [ngClass]="badgeColor === 'success' ? 'success' : ''">
+        <i *ngIf="displayLabelIcon" [class]="'bi'+ displayLabelIcon"></i>
+        <span *ngIf="displayLabel">{{ displayLabel }}</span>
+    </div>
+
+    <!-- <label class="section-label" *ngIf="displayLabel">{{ displayLabel }}</label> -->
+    <h2 class="section-title" *ngIf="displayTitle">{{ displayTitle }}</h2>
+    <p class="section-description muted-text-color" *ngIf="displaySubtitle">{{ displaySubtitle }}</p>
+
+    <!-- <div class="mt-lg-5 mt-md-4 mt-3" *ngIf="displayLink">
+        <a [routerLink]="displayLink" class="btn brand-btn brand-btn-primary py-3 px-5 rounded-pill">
+            {{linkTitle ? linkTitle : 'Learn More'}}
+        </a>
+    </div> -->
+
+    <ng-content select="content"/>
+    
+    <div class="mt-lg-5 mt-md-4 mt-3" *ngIf="displayLink">
+      <a [routerLink]="displayLink" class="btn btn-view-all inline-flex align-items-center gap-2 px-4 py-2.5 fw-semibold transition-all">
+        <span>{{linkTitle ? linkTitle : 'Learn More'}}</span>
+        <i class="bi bi-chevron-right transition-transform duration-200 arrow-move"></i>
+      </a>
+    </div>
+
+</div>

@@ -1,0 +1,78 @@
+/* Card Light Mode Background & Border matching design image */
+.feedback-card {
+  background-color: var(--secondary-subtle-color);
+  border: 1px solid rgba(var(--secondary-color-rgb), 0.25);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+:host-context(.dark-mode) .feedback-card {
+  background-color: var(--bg-card)!important;
+  border: 1px solid #1a2733 !important;
+}
+
+/* Custom Input Background & Border color matching design */
+.custom-input {
+  background-color: var(--primary-subtle-color) !important;
+  border: 1px solid rgba(var(--primary-color-rgb), 0.2) !important;
+  color: var(--dark-color);
+  border-radius: var(--radius-10);
+  font-size: var(--fs-14);
+  transition: all 0.2s ease-in-out;
+}
+
+:host-context(.dark-mode) .custom-input {
+  background-color: #0b151e !important;
+  border: 1px solid #202e3c !important;
+}
+
+.custom-input:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb), 0.15);
+}
+
+.custom-input::placeholder {
+  color: var(--muted-text-color);
+  opacity: 0.8;
+}
+
+/* Service radio box styling & selected state border */
+.service-radio-box {
+  /* background-color: var(--primary-subtle-color); */
+  border-color: rgba(var(--primary-color-rgb), 0.2) !important;
+  transition: all 0.2s ease;
+}
+
+:host-context(.dark-mode) .service-radio-box {
+  background-color: rgba(0, 50, 70, 0.4);
+  border-color: #202e3c !important;
+}
+
+.service-radio-box:has(input:checked),
+.service-radio-box.selected {
+  border-color: var(--primary-color) !important;
+}
+
+/* Utilities */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--muted-text-color);
+}
+
+.fs-20{
+  font-size: 20px;
+}
+
+.form-check-input{
+  border-color:#2D78A8
+}
+.star-rating{
+  font-size: 24px;
+}
+
+.star-rating > i {
+  margin-right: 5px;
+  cursor: pointer;
+}

@@ -1,0 +1,30 @@
+.package-catalog {
+    padding: 28px 0 42px;
+    background: #fff5f3;
+}
+
+.package-catalog .row {
+    row-gap: 4px;
+}
+
+.package-list-section{
+    margin-top: var(--gap-4);
+}
+
+.chip {
+    padding: 8px 20px;
+    font-weight: 600;
+    display: inline-block;
+    transition: all 0.3s ease;
+    margin-right: var(--gap-7);
+    font-size: var(--fs-14);
+}
+.chip-default {
+    background-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.chip-default:hover {
+    background-color: var(--info-color);
+    cursor: pointer;
+}

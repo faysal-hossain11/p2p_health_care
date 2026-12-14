@@ -1,0 +1,285 @@
+/* .doctor-list-section {
+    margin-top: var(--gap-4);
+} */
+
+.subpage-header {
+    position: relative;
+    min-height: 300px;
+    width: 100%;
+    /* overflow: hidden; */
+    /* background-color: #172c45; */
+    padding-top: clamp(var(--gap-4), 4vw, var(--gap-3));
+    padding-bottom: clamp(var(--gap-4), 4vw, var(--gap-3));
+    background-image: linear-gradient(135deg, #DFE8ED, #DCE9E6);
+}
+
+:host-context(.dark-mode) .subpage-header {
+    /* background-color: #0D1B1D; */
+    background-image: linear-gradient(rgba(0, 0, 0, 0), #0D1B1D);
+}
+
+::ng-deep :host-context(.dark-mode) app-doctors app-page-intro-module .inline-badge {
+    color: var(--primary-color);
+}
+
+::ng-deep app-doctors app-page-intro-module .section-description{
+    max-width: 672px;
+    font-size: 18px;
+    margin: auto;
+}
+
+
+
+
+
+
+
+
+.search-container {
+    max-width: 672px;
+    margin: auto;
+    /* transform: translateY(-25px); */
+    z-index: 10;
+    position: relative;
+
+}
+
+:host-context(.dark-mode) .input-group-custom input {
+    border: 1px solid #202E3C;
+}
+
+.search-item {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Input Group with Icon */
+.input-group-custom {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group-custom input {
+    width: 100%;
+    padding: 0.5rem 1rem 0.5rem calc(2.8rem - 3px);
+    border: 1px solid #cadbe9;
+    border-radius: var(--radius-10);
+    font-size: var(--fs-14);
+    outline: none;
+    color: var(--gray-400);
+    min-height: 30px;
+    background-color: rgba(237, 240, 242, .53) !important;
+}
+
+
+:host-context(.dark-mode) .input-group-custom input {
+    background-color: var(--bg-card) !important;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    color: var(--gray-400);
+    font-size: 18px;
+}
+
+.search-submit {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gray-400);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 180ms ease;
+}
+
+.search-submit:hover,
+.search-submit:focus-visible {
+    color: var(--info-color);
+}
+
+
+
+::ng-deep app-doctors .spec-select.ng-select.ng-select-single .ng-select-container {
+    height: 39px;
+    min-height: 39px;
+    border: 0px solid #ccc;
+    min-width: 200px;
+    max-width: 200px;
+    border: 1px solid #cadbe9;
+    border-radius: var(--radius-10);
+    font-size: var(--fs-14);
+    outline: none;
+    color: var(--gray-400);
+    background: rgba(237, 240, 242, .53) !important;
+
+}
+
+::ng-deep .dark-mode app-doctors .spec-select.ng-select.ng-select-single .ng-select-container {
+    border: 1px solid #202E3C;
+    background-color: var(--bg-card) !important;
+}
+
+::ng-deep .dark-mode app-doctors .spec-select.ng-select.ng-select-single .ng-select-container .ng-value{
+    color: var(--gray-400);
+}
+
+::ng-deep .dark-mode app-doctors .ng-dropdown-panel{
+    border-color: #202E3C;
+}
+::ng-deep .dark-mode app-doctors .ng-dropdown-panel .ng-dropdown-panel-items .ng-option{
+    color: #d5d5d5;
+    background-color: var(--bg-card) !important;
+}
+
+/* ::ng-deep app-doctors .spec-select.ng-select.ng-select-single .ng-select-container .ng-select .ng-clear-wrapper */
+
+.doctor-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+}
+
+.pagination-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 3rem;
+    padding: 0 1rem;
+    border: 1px solid rgba(202, 219, 233, 0.85);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 8px 24px rgba(39, 73, 91, 0.06);
+    color: var(--gray-500);
+    font-size: var(--fs-14);
+    white-space: nowrap;
+}
+
+.doctor-pagination > nav {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid rgba(202, 219, 233, 0.85);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 8px 24px rgba(39, 73, 91, 0.06);
+}
+
+.pagination-summary strong {
+    color: var(--info-color);
+    font-weight: 700;
+}
+
+.pagination-summary-label {
+    color: var(--gray-600);
+}
+
+.doctor-pagination-list {
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.doctor-pagination-list .page-item {
+    margin: 0;
+}
+
+.doctor-pagination-list .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.35rem;
+    height: 2.35rem;
+    padding: 0 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--gray-600);
+    background: transparent;
+    font-size: var(--fs-14);
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.doctor-pagination-list .page-link:hover:not(:disabled) {
+    border-color: rgba(44, 136, 173, 0.2);
+    color: var(--info-color);
+    background: rgba(44, 136, 173, 0.08);
+    transform: translateY(-1px);
+}
+
+.doctor-pagination-list .page-item.active .pagination-number {
+    border-color: var(--info-color);
+    color: #fff;
+    background: var(--info-color);
+    box-shadow: 0 5px 12px rgba(44, 136, 173, 0.22);
+}
+
+.doctor-pagination-list .pagination-action {
+    gap: 0.45rem;
+    padding-inline: 0.8rem;
+    color: var(--info-color);
+}
+
+.doctor-pagination-list .pagination-action:disabled {
+    color: var(--gray-400);
+    background: transparent;
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.doctor-pagination-list .pagination-ellipsis {
+    color: var(--gray-400);
+    pointer-events: none;
+}
+
+:host-context(.dark-mode) .doctor-pagination {
+    background: transparent;
+}
+
+:host-context(.dark-mode) .pagination-summary,
+:host-context(.dark-mode) .doctor-pagination > nav {
+    border-color: #263947;
+    background: rgba(11, 21, 30, 0.75);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+:host-context(.dark-mode) .doctor-pagination-list .page-link {
+    color: #b6c4cf;
+}
+
+@media (max-width: 575.98px) {
+    .doctor-pagination {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .doctor-pagination > nav {
+        align-self: stretch;
+    }
+
+    .pagination-summary {
+        justify-content: center;
+    }
+
+    .doctor-pagination-list {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .pagination-action-text {
+        display: none;
+    }
+}

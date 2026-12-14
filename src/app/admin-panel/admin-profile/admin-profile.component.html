@@ -1,0 +1,139 @@
+
+<div class="row">
+    <div class="col-12">
+        <h2 class="all-title-dashboard">My Profile</h2>
+    </div>
+</div>
+
+<div class="crud-area">
+    <button class="btn btn-info" ><i class="fa-solid fa-square-plus"></i></button>
+    <button class="btn btn-warning" ><i class="fa-solid fa-pen-to-square"></i></button>
+    <button class="btn btn-danger" ><i class="fa-solid fa-trash"></i></button>
+</div>
+
+<div class="row pt-5">
+    <div class="col-12 col-lg-3">
+        <div class="card shadow-sm profile-card">
+           <div class="card-header">
+            <h6 class="text-center mb-0 text-dark">Profile Picture</h6>
+           </div>
+           <div class="card-body">
+                <img src="assets/images/avr.png" alt="" class="mx-auto rounded-circle w-75 h-75 d-block"> 
+                <div class="d-flex">
+                    <div class='file-input'>
+                        <input type='file'>
+                        <span class='button'>Choose</span>
+                        <label class='label' data-js-label>No file selected</label>
+                    </div>
+                </div>
+
+                <hr  class="divider"/>
+
+                
+
+                <div class="hstack gap-3">
+                    <button class="btn brand-btn btn-success w-50 py-2 mx-auto">Upload</button>
+                </div>
+           </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-9">
+        <div class="card shadow-sm">
+            <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active rounded-0" id="edit-profile-tab" data-bs-toggle="pill" data-bs-target="#edit-profile" type="button" role="tab" aria-controls="edit-profile" aria-selected="true">Edit Profile</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link rounded-0" id="password-tab" data-bs-toggle="pill" data-bs-target="#password" type="button" role="tab" aria-controls="password" aria-selected="false">Change Password</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="pills-tabContent">
+                <!-- edit profile -->
+                <div class="tab-pane fade show active py-4" id="edit-profile" role="tabpanel" aria-labelledby="edit-profile-tab">
+
+                    <div class="container">
+                        <div class="row mb-3">
+                            <label for="firstName" class="col-sm-2 col-form-label text-start text-sm-end">First Name <sup>*</sup></label>
+                            <div class="col-sm-10 col-lg-8">
+                              <input type="text" class="form-control rounded-0" id="firstName" placeholder="First name">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="lastName" class="col-sm-2 col-form-label text-start text-sm-end">Last Name<sup>*</sup></label>
+                            <div class="col-sm-10 col-lg-8">
+                              <input type="text" class="form-control rounded-0" id="lastName" placeholder="Last name">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="email" class="col-sm-2 col-form-label text-start text-sm-end">Email<sup>*</sup></label>
+                            <div class="col-sm-10 col-lg-8">
+                              <input type="email" class="form-control rounded-0" id="email" placeholder="something@gmail.com" disabled readonly>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="mobile" class="col-sm-2 col-form-label text-start text-sm-end">Mobile No.<sup>*</sup></label>
+                            <div class="col-sm-10 col-lg-8">
+                              <input type="text" class="form-control rounded-0" id="mobile" placeholder="+88012345678">
+                            </div>
+                        </div>
+
+                        <hr class="divider my-4" />
+
+                        <div class="row mb-3">
+                            <label for="address" class="col-sm-2 col-form-label text-start text-sm-end">Address</label>
+                            <div class="col-sm-10 col-lg-8">
+                              <input type="text" class="form-control rounded-0" id="address" placeholder="Address">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label for="city" class="col-sm-2 col-form-label text-start text-sm-end">City</label>
+                            <div class="col-sm-10 col-lg-8">
+                              <input type="text" class="form-control rounded-0" id="city" placeholder="City">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <label class="col-sm-2 col-form-label text-start text-sm-end"></label>
+                            <div class="col-sm-10 col-lg-8">
+                                <button class="btn btn-success brand-btn py-2" style="min-width: 150px;">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+
+                </div>
+                <!-- /edit profile -->
+
+
+                <div class="tab-pane fade py-4" id="password" role="tabpanel" aria-labelledby="password-tab">
+                    <div class="row mb-3">
+                        <label for="cPassword" class="col-sm-2 col-form-label text-start text-sm-end">Current Password</label>
+                        <div class="col-sm-10 col-lg-8">
+                          <input type="password" class="form-control rounded-0" id="cPassword" placeholder="Current Password">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label for="nPassword" class="col-sm-2 col-form-label text-start text-sm-end">New Password</label>
+                        <div class="col-sm-10 col-lg-8">
+                          <input type="password" class="form-control rounded-0" id="nPassword" placeholder="New Password">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label for="conPassword" class="col-sm-2 col-form-label text-start text-sm-end">Confirm Password</label>
+                        <div class="col-sm-10 col-lg-8">
+                          <input type="password" class="form-control rounded-0" id="conPassword" placeholder="Confirm Password">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label text-start text-sm-end"></label>
+                        <div class="col-sm-10 col-lg-8">
+                            <button class="btn btn-success brand-btn py-2" style="min-width: 150px;">Submit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="modal-content">
+    <div class="modal-header bg-light border-bottom-0 justify-content-between">
+        <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+        <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close"
+            (click)="specialityModalRef.hide()">
+            <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="modal-body">
+        <div class="modal-top-form-area pb-0 pt-2">
+            <div class="col-md-12 p-4">
+                <div class="row form-area">
+
+                    <div class="col-md-12">
+                        <div class="mb-4">
+                            <label for="specialityName" class="form-label">Speciality</label>
+                            <input type="text" class="form-control" id="specialityName"
+                                [(ngModel)]="specialityObject.specialityName" placeholder="">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="order" class="form-label">Order</label>
+                            <input type="number" class="form-control" id="order" [(ngModel)]="specialityObject.order">
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" [(ngModel)]="specialityObject.isActive"
+                                id="flexCheckDefault">
+                            <label class="form-check-label" for="flexCheckDefault">
+                                Active Status
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-light footer-custom border-top-0">
+        <button type="button" class="btn btn-primary" (click)="onSave()">Save</button>
+        <button type="button" class="btn btn-danger" (click)="specialityModalRef.hide()">Close</button>
+    </div>
+</div>

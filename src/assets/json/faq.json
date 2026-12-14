@@ -1,0 +1,53 @@
+{
+    "data": [
+        {
+            "id": 1,
+            "order": 1,
+            "isActive": true,
+            "question": "How Can I Book An Appointment With A Doctor?",
+            "answer": "You can book an appointment through our website's patient portal, by calling our 24/7 hotline at +880 1896-100218, or by visiting our front desk in person."
+        },
+        {
+            "id": 2,
+            "order": 2,
+            "isActive": true,
+            "question": "Do You Provide 24/7 Emergency Services?",
+            "answer": "Yes, Our Hospital Offers 24/7 Emergency And Critical Care Services With A Dedicated Medical Team And Advanced Emergency Facilities Available At All Times."
+        },
+        {
+            "id": 3,
+            "order": 3,
+            "isActive": true,
+            "question": "What Departments And Medical Services Do You Offer?",
+            "answer": "We offer a wide range of specialties including Orthopedics, Cardiology, Neurosurgery, General Surgery, and Intensive Care medicine among others."
+        },
+        {
+            "id": 4,
+            "order": 4,
+            "isActive": true,
+            "question": "Do You Accept Health Insurance And Corporate Cards?",
+            "answer": "Yes, we are partnered with major health insurance providers and corporate organizations. Please contact our billing department to verify your specific provider."
+        },
+        {
+            "id": 5,
+            "order": 5,
+            "isActive": true,
+            "question": "Are Diagnostic And Laboratory Services Available At Your Hospital?",
+            "answer": "We provide comprehensive diagnostic imaging (MRI, CT, X-Ray) and fully automated laboratory testing services available 24 hours a day."
+        },
+        {
+            "id": 6,
+            "order": 6,
+            "isActive": true,
+            "question": "How Can I Contact The Hospital For Inquiries Or Support?",
+            "answer": "For general inquiries, you can email us at brand@p2phcl.com or use the contact form on our website's support page."
+        },
+        {
+            "id": 7,
+            "order": 7,
+            "isActive": true,
+            "question": "Do You Offer Inpatient And ICU Facilities?",
+            "answer": "Yes, we have advanced Inpatient wards and specialized ICU facilities equipped with modern life-support systems and round-the-clock nursing care."
+        }
+    ]
+}

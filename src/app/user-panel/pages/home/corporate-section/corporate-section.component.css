@@ -1,0 +1,58 @@
+.corporate-programs {
+    margin-top: 28px;
+    margin-bottom: 32px;
+}
+
+.corporate-card{
+    border-radius: var(--radius-20);
+    cursor: pointer;
+    transition: all 0.25s;
+    border-color: var(--gray-100);
+}
+
+
+.corporate-card:hover{
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 15px 25px -10px;
+    transition: all 0.25s;
+}
+
+.corporate-card.active{
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 15px 25px -10px;
+    transition: all 0.25s;
+}
+
+
+.corporate-card .card-body{
+    /* min-height: 120px; */
+    height: 120px;
+    max-width: 295px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--gap-4);
+}
+
+.corporate-img{
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    max-width: 100%;
+    height: auto;
+}
+
+
+
+
+
+::ng-deep app-corporate-section .slick-track {
+    display: flex !important;
+    transition-timing-function: linear !important;
+}
+
+/* Ensure the RTL slider container doesn't collapse */
+#specialist-carousel-rtl, 
+#specialist-carousel-ltr {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+}

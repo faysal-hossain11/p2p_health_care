@@ -1,0 +1,93 @@
+<div class="appointment-wrap" style="max-width:720px;margin:0 auto;padding:16px;">
+  <h3>Book Appointment</h3>
+
+  <form (ngSubmit)="submitAppointment()" #f="ngForm">
+    <div style="margin-bottom:12px;">
+      <label>Patient Name</label>
+      <input class="form-control" type="text" name="patientName" [(ngModel)]="form.patientName" required />
+    </div>
+
+    <div style="margin-bottom:12px; display:flex; gap:12px;">
+      <div style="flex:1;">
+        <label>Gender</label>
+        <input class="form-control" type="text" name="gender" [(ngModel)]="form.gender" />
+      </div>
+      <div style="flex:1;">
+        <label>Age</label>
+        <input class="form-control" type="number" name="age" [(ngModel)]="form.age" />
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label>Date & Time</label>
+      <input
+        class="form-control"
+        type="datetime-local"
+        name="approxVisitDateTime"
+        [(ngModel)]="form.approxVisitDateTime"
+      />
+    </div>
+
+    <div style="margin-bottom:12px; display:flex; gap:12px;">
+      <div style="flex:1;">
+        <label>Email</label>
+        <input class="form-control" type="email" name="email" [(ngModel)]="form.email" />
+      </div>
+      <div style="flex:1;">
+        <label>Phone/Mobile</label>
+        <input class="form-control" type="text" name="mobile" [(ngModel)]="form.mobile" />
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label>Address</label>
+      <textarea class="form-control" name="address" [(ngModel)]="form.address"></textarea>
+    </div>
+
+    <div style="margin-bottom:12px; display:flex; gap:12px;">
+      <div style="flex:1;">
+        <label>Doctor Name</label>
+        <input class="form-control" type="text" name="doctorName" [(ngModel)]="form.doctorName" />
+      </div>
+      <div style="flex:1;">
+        <label>Doctor No</label>
+        <input class="form-control" type="number" name="doctorNo" [(ngModel)]="form.doctorNo" />
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label>Department</label>
+      <input class="form-control" type="text" name="department" [(ngModel)]="form.department" />
+    </div>
+
+    <div style="margin-bottom:12px; display:flex; gap:12px;">
+      <div style="flex:1;">
+        <label>Shift</label>
+        <input class="form-control" type="text" name="shift" [(ngModel)]="form.shift" />
+      </div>
+      <div style="flex:1;">
+        <label>Appoint Time</label>
+        <input class="form-control" type="text" name="appointTime" [(ngModel)]="form.appointTime" />
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px; display:flex; gap:12px;">
+      <div style="flex:1;">
+        <label>Schedule No</label>
+        <input class="form-control" type="number" name="scheduleNo" [(ngModel)]="form.scheduleNo" />
+      </div>
+      <div style="flex:1;">
+        <label>Appoint Visit Time</label>
+        <input class="form-control" type="text" name="appointVisitTime" [(ngModel)]="form.appointVisitTime" />
+      </div>
+    </div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="loading">
+      {{ loading ? 'Submitting...' : 'Submit Appointment' }}
+    </button>
+  </form>
+
+  <div *ngIf="message" style="margin-top:12px;">
+    <strong>Result:</strong> {{ message }}
+  </div>
+</div>

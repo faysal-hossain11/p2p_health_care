@@ -1,0 +1,62 @@
+/* Container Background */
+.faq-section-container {
+    background-color: #F2F3F3;
+    padding: 3rem;
+    border-radius: 20px;
+}
+
+/* Reset Bootstrap Defaults */
+.accordion-item {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--gray-200) !important;
+}
+
+.accordion-button {
+    background-color: transparent !important;
+    color: var(--dark-color) !important;
+    font-weight: 600;
+    font-size: var(--fs-18);
+    padding: 1.5rem 0;
+    box-shadow: none !important;
+}
+
+.accordion-button:not(.collapsed) {
+    color: var(--dark-color) !important;
+}
+
+/* Custom Icons (+ and -) */
+.accordion-button::after {
+    background-image: none !important;
+    content: '+';
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.accordion-button:not(.collapsed)::after {
+    content: '−';
+    font-size: 1.5rem;
+}
+
+/* Body Styling */
+.accordion-body {
+    padding: 0 1rem 1.5rem 1.8rem;
+    color: var(--dark-color);
+    line-height: 1.5;
+    font-size: var(--fs-16);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .faq-section-container {
+        padding: 1.5rem;
+    }
+
+    .accordion-button {
+        font-size: 1rem;
+    }
+}

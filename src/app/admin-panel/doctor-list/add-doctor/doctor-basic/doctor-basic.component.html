@@ -1,0 +1,172 @@
+<div class="col-md-12 p-4">
+  <div class="row form-area">
+    <div class="col-md-6">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="mb-3">
+            <label for="DoctorName" title="This field is Required" class="form-label">Doctor Name <span
+                class="required-field">*</span></label>
+            <input type="text" class="form-control" id="exampleFormControlInput1" [(ngModel)]="basicInfo.doctorName"
+              placeholder="" required>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="mb-3">
+            <label for="DoctorName" title="This field is Required" class="form-label">Select Speciality <span
+                class="required-field">*</span></label>
+            <!-- <input type="text" class="form-control" id="exampleFormControlInput1" [(ngModel)]="basicInfo.doctorName"
+          placeholder="" required> -->
+            <ng-select class="ng-select-doc-appointment w-100" [hideSelected]="true"
+              notFoundText="No specialization Found" bindLabel="specializationName" bindValue="id"
+              name="specializationName" [clearable]="false" placeholder="Search Speciality"
+              [(ngModel)]="basicInfo.speciality">
+              <ng-option *ngFor="let speciality of specialityList" [value]="speciality.specialityName">
+                {{ speciality?.specialityName }}
+              </ng-option>
+            </ng-select>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="mb-3">
+            <label for="Designation" class="form-label">Designation</label>
+            <input type="text" class="form-control" id="Designation" [(ngModel)]="basicInfo.designation" placeholder="">
+          </div>
+        </div>
+        <div class="col-md-12">
+          <label for="onlineDoctor" class="form-label">Online Doctor</label>
+          <div class="form-check mb-3 border p-2 pl-borderr-2">
+            <input class="form-check-input" type="checkbox" value="" id="onlineDoctor"
+              [(ngModel)]="basicInfo.onlineDoctor">
+            <label class="form-check-label" for="onlineDoctor">
+              Online Doctor
+            </label>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <label for="newDoctor" class="form-label">New Doctor</label>
+          <div class="form-check mb-3 border p-2 pl-borderr-2">
+            <input class="form-check-input" type="checkbox" value="" id="newDoctor" [(ngModel)]="basicInfo.newDoctor">
+            <label class="form-check-label" for="newDoctor">
+              New Doctor
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <editor [init]="dischargeTinyMceSettings"></editor> -->
+
+
+    <div class="col-md-6">
+      <div class="row bg-gray">
+        <div class="col-md-12">
+          <div class="mb-3">
+            <label for="Department" class="form-label label-pic-custom">Photo</label>
+            <div class="upload-pic">
+              <img *ngIf="basicInfo.photo" class="img-profile-up" [src]="basicInfo.photo">
+
+              <button class="btn btn-primary" title="Select Image">
+                <input (change)="fileChangeEvent($event)" accept=".png,.jpeg,.webp,.jpg" type="file"
+                  class="position-absolute w-100 h-100" name="myfile" value="uplaod" />
+                <i class="fa-solid fa-upload"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="mb-3">
+        <label for="Degree" class="form-label">Degree</label>
+        <input type="text" class="form-control" id="Degree" [(ngModel)]="basicInfo.degree1" placeholder="">
+      </div>
+    </div>
+    <!-- <div class="col-md-6">
+      <div class="mb-3">
+        <label for="Department" class="form-label">Department</label>
+        <input type="text" class="form-control" id="Department" [(ngModel)]="basicInfo.department" placeholder="">
+      </div>
+    </div> -->
+    <div class="col-md-6" *ngIf="departmentlist">
+      <div class="mb-3">
+        <label for="Department" title="This field is Required" class="form-label">Department <span
+            class="required-field">*</span></label>
+        <ng-select class="form-control p-0 border-0" id="Department" [(ngModel)]="basicInfo.department"
+          [ngModelOptions]="{standalone: true}" placeholder="Select Department">
+          <ng-option *ngFor="let dept of departmentlist" [value]="dept.deptName">{{dept.deptName}}</ng-option>
+        </ng-select>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="mb-3">
+        <label for="dob" class="form-label">DOB</label>
+        <input type="text" placement="top" id="dob" placeholder="Date..." class="form-control" bsDatepicker
+          [(ngModel)]="basicInfo.dob">
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="mb-3">
+        <label for="gender" class="form-label" title="This field is Required">Gender <span
+            class="required-field">*</span></label>
+        <select class="form-select" id="gender" [(ngModel)]="basicInfo.gender">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+    </div>
+
+
+    <div class="col-md-6">
+      <div class="mb-3">
+        <label for="Mobile" class="form-label">Mobile</label>
+        <input type="text" class="form-control" id="Mobile" [(ngModel)]="basicInfo.mobileNo" placeholder="">
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="mb-3">
+        <label for="Email" class="form-label">Email</label>
+        <input type="mail" class="form-control" id="Email" [(ngModel)]="basicInfo.email" placeholder="">
+      </div>
+    </div>
+    <div class="col-md-12">
+      <div class="mb-3">
+        <label for="onlineSlot" class="form-label">Online Slot <span class="">( Type 1 )</span> </label>
+        <input type="text" class="form-control" id="onlineSlot" [(ngModel)]="basicInfo.onlineSlot" placeholder="">
+      </div>
+    </div>
+    <div class="col-md-12">
+      <div class="mb-3">
+        <label for="Address" class="form-label">Address</label>
+        <textarea class="form-control" id="Address" rows="2" [(ngModel)]="basicInfo.address1"></textarea>
+      </div>
+    </div>
+    <div class="col-md-6 mt-3 pt-2">
+      <div class="form-check mb-3 border p-2 pl-borderr-2">
+        <input class="form-check-input" type="checkbox" value="" id="PromoFlag" [(ngModel)]="basicInfo.promoFlag">
+        <label class="form-check-label" for="PromoFlag">
+          Promo Flag
+        </label>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="mb-3">
+        <label for="Email" class="form-label">Promo End Date</label>
+        <input type="text" placement="top" placeholder="Date..." class="form-control" bsDatepicker
+          [(ngModel)]="basicInfo.promoEnd">
+      </div>
+    </div>
+    <div class="col-md-12">
+      <div class="mb-3">
+        <label for="Promotext" class="form-label">Promo Text</label>
+        <textarea class="form-control" id="Promotext" rows="2" [(ngModel)]="basicInfo.promoText"></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer footer-custom border-top-0">
+      <button type="button" class="btn btn-primary" (click)="onSave()">Save</button>
+      <button type="button" class="btn btn-danger" (click)="doctbsModalRef.hide()">Close</button>
+    </div>
+
+  </div>

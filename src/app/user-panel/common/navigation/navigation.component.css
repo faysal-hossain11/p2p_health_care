@@ -1,0 +1,138 @@
+/* Glassmorphism Header */
+.navbar-glass {
+    background-color: rgba(var(--bg-color), 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1040;
+    /* Sit below standard modals, but above page content */
+    transition: all 0.3s ease;
+}
+
+.h-80px {
+    height: 80px;
+}
+
+.nav-logo {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Center Navigation Links */
+.nav-link-custom {
+    padding: 8px 16px;
+    border-radius: var(--radius-5);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-600);
+    color: var(--gray-500);
+    text-decoration: none;
+    background-color: transparent;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.nav-link-custom:hover {
+    color: var(--dark-color);
+    background-color: var(--gray-100);
+}
+
+.nav-link-custom.active {
+    background-color: var(--primary-subtle-color);
+    color: var(--info-color);
+    /* Match image's teal/blue tint for active */
+}
+
+/* Dropdown Animation & Layout */
+.chevron-icon {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.chevron-icon.rotate {
+    transform: rotate(180deg);
+}
+
+.custom-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 10px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-10);
+    padding: 24px;
+    min-width: 340px;
+    z-index: 1050;
+    animation: slideFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Dropdown Items styling */
+.dropdown-item-custom {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    border-radius: var(--radius-5);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-item-custom:hover {
+    background-color: var(--gray-100);
+}
+
+.dropdown-item-custom .icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-10);
+    background-color: var(--primary-subtle-color);
+    color: var(--info-color);
+    /* Using info color to match the teal theme in image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+/* Header Right Buttons */
+.btn-action-outline {
+    border: 1px solid var(--gray-200);
+    background-color: var(--bg-color);
+    color: var(--dark-color);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-500);
+    padding: 8px 12px;
+    transition: all 0.2s ease;
+}
+
+.btn-action-outline:hover {
+    background-color: var(--gray-100);
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: transparent;
+    color: var(--dark-color);
+    border-radius: var(--radius-5);
+    transition: background-color 0.2s ease;
+}
+
+.btn-icon:hover {
+    background-color: var(--gray-100);
+}

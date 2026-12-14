@@ -1,0 +1,16 @@
+<article class="test-card" [class.is-added]="added" role="checkbox" [attr.aria-checked]="added"
+	tabindex="0" [attr.aria-label]="test.itemName + (added ? ', selected' : ', not selected')"
+	(click)="toggleSelection()" (keydown)="onCardKeydown($event)">
+	<div class="selection-indicator" aria-hidden="true">
+		<i class="fa-solid" [class.fa-check]="added"></i>
+	</div>
+
+	<div class="card-content">
+		<h2 [title]="test.itemName">{{ test.itemName }}</h2>
+		<p class="test-type">{{ test.itemTypeName || 'Diagnostic' }}</p>
+		<p class="department" *ngIf="test.buName">{{ test.buName }}</p>
+		<p class="test-type-lab">Home sample ✓ Lab visit Report: 3–5 working days</p>
+	</div>
+
+	<p class="price"><i class="fa-sharp-duotone fa-thin fa-bangladeshi-taka-sign"></i>{{ test.salesPrice | number:'1.0-0' }}</p>
+</article>

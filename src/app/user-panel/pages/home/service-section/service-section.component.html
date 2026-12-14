@@ -1,0 +1,10 @@
+<div class="service-grid">
+    <ng-container *ngFor="let service of services | orderBy: 'order'; let i = index;">
+        <div class="service-grid-item" *ngIf="service.isActive">
+            <app-services-card
+                [service]="service"
+                [index]="i"
+            ></app-services-card>
+        </div>
+    </ng-container>
+</div>

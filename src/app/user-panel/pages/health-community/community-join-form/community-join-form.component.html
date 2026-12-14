@@ -1,0 +1,57 @@
+<!-- <section class="join-section section-glass glass-strong" aria-labelledby="join-title"> -->
+    <div class="join-shell">
+
+        <header class="join-head">
+            <h2 class="join-title fw-500" id="join-title">{{ copy.title }}</h2>
+            <p class="join-subtitle">{{ copy.subtitle }}</p>
+        </header>
+
+        <form class="join-card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+            <!-- everything locks while the request is running -->
+            <fieldset class="form-body" [disabled]="submitting">
+
+                <div class="field" *ngFor="let f of fields" [ngClass]="'theme-' + f.theme">
+
+                    <label class="field-label" [for]="'jc-' + f.key">
+                        <span class="dot" aria-hidden="true"></span>
+                        <span>{{ f.label }}</span>
+                        <span class="req" *ngIf="f.required" aria-hidden="true">*</span>
+                    </label>
+
+                    <input *ngIf="f.type !== 'textarea'" class="field-control"
+                        [id]="'jc-' + f.key" [type]="f.type" [formControlName]="f.key"
+                        [attr.maxlength]="f.maxlength"
+                        [attr.autocomplete]="f.autocomplete || null"
+                        [attr.inputmode]="f.type === 'tel' ? 'tel' : null"
+                        [attr.aria-required]="f.required ? 'true' : null"
+                        [attr.aria-invalid]="invalid(f.key)"
+                        [attr.aria-describedby]="describedBy(f)"
+                        [class.is-invalid]="invalid(f.key)">
+
+                    <textarea *ngIf="f.type === 'textarea'" class="field-control" rows="4"
+                        [id]="'jc-' + f.key" [formControlName]="f.key"
+                        [attr.maxlength]="f.maxlength"
+                        [attr.aria-invalid]="invalid(f.key)"
+                        [attr.aria-describedby]="describedBy(f)"
+                        [class.is-invalid]="invalid(f.key)"></textarea>
+
+                    <p class="field-error" role="alert" [id]="'jc-' + f.key + '-error'" *ngIf="invalid(f.key)">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <span>{{ errorText(f) }}</span>
+                    </p>
+
+                    <p class="field-hint" [id]="'jc-' + f.key + '-hint'" *ngIf="f.hint">{{ f.hint }}</p>
+                </div>
+
+            </fieldset>
+
+            <button type="submit" class="submit-btn" [disabled]="submitting">
+                <span *ngIf="submitting" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                <i *ngIf="!submitting" class="bi bi-send"></i>
+                <span>{{ submitting ? copy.submitting : copy.submit }}</span>
+            </button>
+        </form>
+
+    </div>
+<!-- </section> -->

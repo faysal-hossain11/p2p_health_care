@@ -1,0 +1,200 @@
+.crud-area button{
+    font-size: 13px;
+}
+
+::ng-deep app-doctors-schedule table.dataTable thead {
+    background-color: #2342a1 !important;
+    color: #fff !important;
+}
+
+.input-group-text {
+    height: 32px;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: 1px solid var(--primary-color);
+}
+.lebelBgA {
+    background: #17a2b8;
+    font-family: var(--primary-font) !important;
+    font-weight: normal !important;
+    color: #fff;
+}
+
+.typeahead.form-control {
+    height: 32px;
+    border-radius: 0px 16px 16px 0px;
+}
+
+.remove-doctor-icon {
+    position: absolute;
+    right: 0px;
+    top: -2px;
+    z-index: 9;
+}
+
+.remove-doctor-icon:hover,
+.remove-doctor-icon:focus {
+    border: 0px!important;
+    outline: 0px;
+    box-shadow: none !important;
+}
+
+::ng-deep app-doctors-schedule .input-group:not(.has-validation)>:not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+.containerArea {
+    width: 86%;
+    margin: auto;
+    font-size: 14px;
+}
+.containerArea label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+div#monthlyFilter {
+    width: clamp(700px, 900px, 100%);
+    position: absolute;
+    right: 0px;
+    z-index: 99;
+    top: 50px;
+}
+
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -5px;
+    margin-left: -5px;
+}
+.form-row>.col, .form-row>[class*=col-] {
+    padding-right: 5px;
+    padding-left: 5px;
+}
+.marginAuto {
+    margin: auto;
+}
+
+div#monthlyFilter .searchAllField .form-control {
+    height: 27px;
+}
+
+.searchAllField .form-control {
+    height: 30px;
+    border-radius: 0px 5px 5px 0px;
+}
+
+div#monthlyFilter .searchAllField .input-group-text {
+    height: 27px;
+    line-height: 17px;
+}
+
+.searchAllField .input-group-text {
+    border: 1px solid #a8d7ea;
+    border-radius: 6px 0px 0px 6px;
+    padding: 0px 6px;
+    font-size: 14px;
+}
+
+.searchAllField .form-control {
+    border: 1px solid #6bb5d2;
+}
+.searchAllField .form-control {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 2px;
+    padding-right: 2px;
+    height: 26px;
+    border: 1px solid #a8d7ea;
+}
+.searchAllField .datepicker{
+    border-radius: 5px!important;
+}
+.searchAllField .form-control {
+    font-size: 14px;
+}
+
+.form-check-input{
+    cursor: pointer;
+}
+.form-check-input:checked {
+    background-color: #2342a1!important;
+    border-color: #2342a1!important;
+}
+
+
+
+::ng-deep app-doctors-schedule typeahead-container .dropdown-item.active{
+    color: white!important;
+}
+::ng-deep app-doctors-schedule typeahead-container .dropdown-item.active td{
+    color: white!important;
+}
+
+
+::ng-deep app-doctors-schedule .dt-container .dt-length{
+    margin-bottom: 10px;
+}
+
+
+
+/* ===================== */
+/* .doc-basic-info{
+    min-height: 200px;
+} */
+
+.doc-headshot{
+    max-width: 130px;
+    margin: 15px auto 0px auto;
+    display: block;
+    border-radius: 10px;
+    border: 2px solid lightgray;
+}
+
+.doc-name{
+    font-size: 16px;
+    margin-bottom: 2px;
+    text-align: center;
+}
+
+.doc-speciality{
+    font-size: 13px;
+    text-align: center;
+    color: gray;
+    margin-bottom: 5px;
+}
+
+.doc-other-info th{
+    color: #ab9c9c;
+    font-size: 12px;
+    width: 85px;
+    vertical-align: top;
+}
+
+.doc-other-info td{
+    background-color: transparent !important;
+    font-size: 12px !important;
+    color: #252525 !important;
+    vertical-align: top;
+}
+
+.doc-other-info .form-label{
+    font-size: 14px;
+    margin-bottom: 2px;
+    font-weight: 600;
+    margin-left: 2px;
+    color: #6a6868;
+}
+
+.doc-other-info .info-value{
+    /* background-color: #fcfafa; */
+    /* border: 1px solid #e6e6e6; */
+    min-height: 30px;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 4px 4px;
+    color: #939191;
+}

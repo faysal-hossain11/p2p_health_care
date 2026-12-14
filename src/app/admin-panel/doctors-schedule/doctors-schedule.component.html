@@ -1,0 +1,248 @@
+<div class="all-wrapper-dashboard">
+    <h2 class="all-title-dashboard">Doctors Schedule</h2>
+    <div class="crud-area">
+        <!-- <button class="btn btn-info" >Generate Slot</button>
+        <button class="btn btn-info" >Generate All Slot</button>
+        <button class="btn btn-warning" >Prepare Schedule</button>
+        <button class="btn btn-danger" >Delete all Schedules</button> -->
+        <button class="btn btn-danger" [disabled]="deletObjList.length < 1" (click)="onDeleteSelectedSchedule()">Delete Selected Schedule(s)</button>
+    </div>
+
+    <div class="container-fluid mt-3 p-4 bg-white border rounded shadow-sm">
+      <div class="row justify-content-center mb-2">
+        <div class="col-lg-10">
+          <div class="col-12">
+              
+              <div class="input-group shadow-sm mb-3">
+                <span class="input-group-text rounded-start rounded-0">Search by Doctor Name / ID:</span>
+                <input 
+                  [(ngModel)]="selectedDoctor" 
+                  name="selectedDoctor" 
+                  [typeahead]="drDatasource" 
+                  [typeaheadScrollable]="true" 
+                  (typeaheadLoading)="changeTypeaheadLoading($event)"
+                  (typeaheadOnSelect)="selectDoctor($event)"
+                  (typeaheadNoResults)="typeaheadNoResults($event)"
+                  typeaheadOptionField="doctorName"
+                  [typeaheadItemTemplate]="customTemplate"
+                  placeholder="Search by ID or Name"
+                  class="form-control typeahead rounded-end"
+                  autocomplete="off"
+                  [typeaheadMinLength]="2"
+                />
+              </div>
+
+            </div>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-xxl-2 col-lg-3 mb-3 mb-lg-0">
+          <div class="card">
+            <img [src]="doctorScheduleModel?.photo ? doctorScheduleModel?.photo : 'images/avr.png'" alt="" class="img fluid doc-headshot">
+            <div class="card-body doc-basic-info">
+                <h6 class="doc-name">{{ doctorScheduleModel?.doctorName }}</h6>
+                @if(doctorScheduleModel?.speciality){
+                  <p class="doc-speciality">{{ doctorScheduleModel?.speciality }}</p>
+                }
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xxl-8 col-lg-9">
+          <div class="row g-2 doc-other-info">
+            
+            <div class="col-xxl-4">
+              <div class="mb-0">
+                <label class="form-label">Doctor Id:</label>
+                <div class="info-value">{{ doctorScheduleModel?.doctorId }}</div>
+              </div>
+            </div>
+
+            <div class="col-xxl-4">
+              <div class="mb-0">
+                <label class="form-label">Department:</label>
+                <div class="info-value">{{ doctorScheduleModel?.department }}</div>
+              </div>
+            </div>
+
+            <div class="col-xxl-4">
+              <div class="mb-0">
+                <label class="form-label">Designation:</label>
+                <div class="info-value">{{ doctorScheduleModel?.designation }}</div>
+              </div>
+            </div>
+
+            <div class="col-xxl-4">
+              <div class="mb-0">
+                <label class="form-label">Degree:</label>
+                <div class="info-value">{{ doctorScheduleModel?.degree1 }}</div>
+              </div>
+            </div>
+
+            <div class="col-xxl-4">
+              <div class="mb-0">
+                <label class="form-label">Speciality:</label>
+                <div class="info-value">{{ doctorScheduleModel?.speciality }}</div>
+              </div>
+            </div>
+
+
+            <div class="col-xxl-4">
+              <div class="mb-0">
+                <label class="form-label">Mobile No:</label>
+                <div class="info-value">{{ doctorScheduleModel?.mobileNo }}</div>
+              </div>
+            </div>
+
+            <div class="col-xxl-12">
+              <div class="mb-0">
+                <label class="form-label">Location:</label>
+                <div class="info-value">{{ doctorScheduleModel?.address1 }}</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      
+
+    </div>
+
+    <!-- <div class="container-fluid mt-3 p-4 bg-white border rounded shadow-sm">
+    
+        <div class="row pt-3 pb-2">
+            <div class="containerArea">
+              
+              <div class="row">
+                <div class="col-md-2 col-sm-12 text-end">
+                  <label><strong>Name:</strong></label>
+                </div>
+                <div class="col-sm-12 col-md-10 pl-0">{{doctorScheduleModel?.doctorName}}</div>
+              </div>
+    
+              <div class="row">
+                <div class="col-md-2 col-sm-12 text-end">
+                  <label><strong>Dr. ID:</strong></label>
+                </div>
+                <div class="col-md-4 col-sm-12 pl-0">{{doctorScheduleModel?.doctorId}}</div>
+    
+                <div class="col-md-2 col-sm-12 text-end">
+                  <label><strong>Designation:</strong></label>
+                </div>
+                <div class="col-md-4 col-sm-12 pl-0">{{doctorScheduleModel?.designation}}</div>
+              </div>
+    
+              <div class="row">
+                <div class="col-md-2 col-sm-12 text-end">
+                  <label><strong>Dept.:</strong></label>
+                </div>
+                <div class="col-md-4 col-sm-12 pl-0">{{doctorScheduleModel?.department}}</div>
+    
+                <div class="col-md-2 col-sm-12 text-end">
+                  <label><strong>Degree:</strong></label>
+                </div>
+                <div class="col-md-4 col-sm-12 pl-0">{{doctorScheduleModel?.degree1}}</div>
+              </div>
+    
+              <div class="row">
+                <div class="col-md-2 col-sm-12 text-end">
+                  <label><strong>Speciality:</strong></label>
+                </div>
+                <div class="col-md-4 col-sm-12 pl-0">{{doctorScheduleModel?.doctorName}}</div>
+    
+                <div class="col-md-2 col-sm-12 text-end">
+                  <label><strong>Location:</strong></label>
+                </div>
+                <div class="col-md-4 col-sm-12 pl-0">{{doctorScheduleModel?.address1}}</div>
+              </div>
+            </div>
+    
+          </div>
+    </div> -->
+    
+
+    <div class="row flex-column flex-lg-row block-dashboard pt-5 position-relative">
+        <div id="monthlyFilter">
+            <div class="form-row align-items-center searchAllField">
+              <div class="col-auto col-md-3 col-sm-12 marginAuto">
+                <div class="input-group mb-2">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text lebelBgA">Month:</div>
+                  </div>
+                  <select class="form-control" [(ngModel)]="selectedMonth" (ngModelChange)="onChangeMonth()">
+                    <option [ngValue]="month.id" *ngFor="let month of months">{{month.name}}</option>
+                  </select>
+                </div>
+
+              </div>
+                <div class="col-auto col-md-3 col-sm-12 marginAuto">
+                    <div class="input-group mb-2">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text lebelBgA">Year:</div>
+                        </div>
+                        <select class="form-control" [(ngModel)]="selectedYear" (ngModelChange)="onChangeYear()">
+                            <option value="{{year}}" *ngFor="let year of yearList">{{year}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-auto col-md-3 col-sm-12 marginAuto">
+                    <div class="input-group mb-2">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text lebelBgA">Shift:</div>
+                        </div>
+                        <select class="form-control" [(ngModel)]="selectedShift" (ngModelChange)="onChangeShift()">
+                            <option [ngValue]="shift.id" *ngFor="let shift of shifts">{{shift.name}}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-auto col-md-3 col-sm-12 marginAuto">
+                    <div class="input-group mb-2">
+
+                        <input type="text" required
+                            placeholder="Search by date"
+                            class="form-control datepicker"
+                            name="endDate"
+                            bsDatepicker
+                            [minDate]="filterDate" 
+                            [(ngModel)]="selectedDate"
+                            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"  
+                            autocomplete="off"
+                            (ngModelChange)="searchByDate()"
+                            placement="left"
+                        />
+
+                        <button class="btn-clear-docSc btn" *ngIf="selectedDate" (click)="clearFilterDate()"><i
+                            class="fas fa-times"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <table id="doctor-schedule-table" #doctorScheduleTable class="row-border hover"></table>
+    </div>
+
+</div>
+
+
+
+<ng-template #customTemplate let-model="item" let-index="index">
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>:</th>
+      <td>{{model.id}}</td>
+    </tr>
+    <tr>
+      <th>Name</th>
+      <th>:</th>
+      <td>{{model.doctorName}}</td>
+    </tr>
+    <tr>
+      <th>Dept</th>
+      <th>:</th>
+      <td>{{model.department}}</td>
+    </tr>
+  </table>
+</ng-template>

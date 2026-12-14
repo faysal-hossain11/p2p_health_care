@@ -1,0 +1,164 @@
+<app-subpages-header 
+    [breadcrumb]="'Feedback'"
+    [title]="'Share Your Feedback'"
+    [description]="'Tell us how we did – your feedback guides our improvement.'"
+    [bgImage]="'assets/images/p2p-building.webp'"
+></app-subpages-header>
+
+
+
+<div class="section">
+  <div class="container mb-5 pb-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-xl-7">
+        
+        <div class="feedback-card p-4 p-md-5 rounded-4 shadow-sm">
+          <form (ngSubmit)="onSubmit()">
+
+            <!-- Query Topic Dropdown -->
+            <div class="mb-4">
+              <label class="form-label fs-14 fw-500 mb-2">What would you like to tell us about? *</label>
+              <div class="custom-select-wrapper position-relative">
+                <select class="form-select custom-input" [(ngModel)]="feedbackData.topic" name="topic" required>
+                  <option value="General query">General query</option>
+                  <option value="Test related query">Test related query</option>
+                  <option value="Service feedback" selected>Service feedback</option>
+                  <option value="Advice">Advice</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Which service did you use? -->
+            <div class="mb-4">
+              <label class="form-label fs-14 fw-500 mb-2">Which service did you use? *</label>
+              <div class="row g-3">
+                <div class="col-md-6" *ngFor="let s of [
+                  {id: 'homeService', label: 'Home Service (sample collection)', val: 'Home Service'},
+                  {id: 'visitCenter', label: 'Visit to our center', val: 'Visit to center'},
+                  {id: 'doctorConsultation', label: 'Doctor consultation', val: 'Doctor consultation'},
+                  {id: 'onlineReport', label: 'Online report download', val: 'Online report download'}
+                ]">
+                  <div class="service-radio-box p-3 rounded-3 border" [class.selected]="feedbackData.service === s.val">
+                    <div class="form-check mb-0">
+                      <input class="form-check-input" type="radio" name="service" [id]="s.id" [value]="s.val" [(ngModel)]="feedbackData.service">
+                      <label class="form-check-label fs-14 ps-1 w-100 cursor-pointer" [for]="s.id">
+                        {{ s.label }}
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rating Grid with Clickable Stars -->
+            <div class="row g-4 mb-4">
+              
+              <!-- Overall experience -->
+              <div class="col-md-6">
+                <label class="form-label fs-14 fw-500 mb-2">Overall experience *</label>
+                <div class="star-rating">
+                  <i *ngFor="let star of [1,2,3,4,5]" 
+                    class="cursor-pointer me-1"
+                    [class.fa-solid]="feedbackData.overallExperience >= star"
+                    [class.fa-regular]="feedbackData.overallExperience < star"
+                    class="fa-star text-warning"
+                    (click)="setRating('overallExperience', star)">
+                  </i>
+                </div>
+              </div>
+
+              <!-- Staff behaviour -->
+              <div class="col-md-6">
+                <label class="form-label fs-14 fw-500 mb-2">Staff behaviour</label>
+                <div class="star-rating">
+                  <i *ngFor="let star of [1,2,3,4,5]" 
+                    class="cursor-pointer me-1"
+                    [class.fa-solid]="feedbackData.staffBehaviour >= star"
+                    [class.fa-regular]="feedbackData.staffBehaviour < star"
+                    class="fa-star text-warning"
+                    (click)="setRating('staffBehaviour', star)">
+                  </i>
+                </div>
+              </div>
+
+              <!-- Timeliness of service -->
+              <div class="col-md-6">
+                <label class="form-label fs-14 fw-500 mb-2">Timeliness of service</label>
+                <div class="star-rating">
+                  <i *ngFor="let star of [1,2,3,4,5]" 
+                    class="cursor-pointer me-1"
+                    [class.fa-solid]="feedbackData.timeliness >= star"
+                    [class.fa-regular]="feedbackData.timeliness < star"
+                    class="fa-star text-warning"
+                    (click)="setRating('timeliness', star)">
+                  </i>
+                </div>
+              </div>
+
+              <!-- Cleanliness -->
+              <div class="col-md-6">
+                <label class="form-label fs-14 fw-500 mb-2">Cleanliness</label>
+                <div class="star-rating">
+                  <i *ngFor="let star of [1,2,3,4,5]" 
+                    class="cursor-pointer me-1"
+                    [class.fa-solid]="feedbackData.cleanliness >= star"
+                    [class.fa-regular]="feedbackData.cleanliness < star"
+                    class="fa-star text-warning"
+                    (click)="setRating('cleanliness', star)">
+                  </i>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Recommendation radio -->
+            <div class="mb-4">
+              <label class="form-label fs-14 fw-500 mb-2">Would you recommend us to others?</label>
+              <div class="d-flex gap-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="recommend" id="recYes" value="Yes" [(ngModel)]="feedbackData.recommend">
+                  <label class="form-check-label fs-14 cursor-pointer" for="recYes">Yes</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="recommend" id="recNo" value="No" [(ngModel)]="feedbackData.recommend">
+                  <label class="form-check-label fs-14 cursor-pointer" for="recNo">No</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Suggestions Textarea -->
+            <div class="mb-4">
+              <label class="form-label fs-14 fw-500 mb-2">How can we do better?</label>
+              <textarea class="form-control custom-input py-3" rows="4" placeholder="Share your suggestions or experience in detail..." [(ngModel)]="feedbackData.comments" name="comments"></textarea>
+            </div>
+
+            <!-- Optional Contact Info -->
+            <div class="mb-4">
+              <label class="form-label fs-14 fw-500 mb-2">Fill in below if you'd like us to contact you (optional)</label>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <input type="text" class="form-control custom-input" placeholder="Your name" [(ngModel)]="feedbackData.name" name="name">
+                </div>
+                <div class="col-md-6">
+                  <input type="text" class="form-control custom-input" placeholder="Phone number" [(ngModel)]="feedbackData.phone" name="phone">
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn brand-btn brand-btn-primary py-3 fw-500 shadow-sm" [disabled]="submitting">
+                <i class="fa-regular fa-paper-plane me-2"></i> {{ submitting ? 'Submitting...' : 'Submit Feedback' }}
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Form Main Container -->

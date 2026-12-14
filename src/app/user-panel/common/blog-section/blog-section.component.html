@@ -1,0 +1,16 @@
+
+<div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-2 row-cols-xl-3 row-cols-xxl-3"
+    *ngIf="blogs && blogs.length > 0">
+    <ng-container *ngFor="let blog of blogs">
+        <div class="col mb-4">
+            <app-blog-card [blog]="blog"></app-blog-card>
+        </div>
+    </ng-container>
+</div>
+
+<div class="text-center py-5" *ngIf="blogs && blogs.length === 0">
+    <div class="mb-3">
+        <i class="fa-solid fa-face-frown fa-3x text-muted"></i>
+    </div>
+    <h4 class="text-muted">No blogs found!</h4>
+</div>

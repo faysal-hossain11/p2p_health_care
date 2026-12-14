@@ -1,0 +1,469 @@
+.booking-modal {
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1.5rem 4rem rgba(39, 83, 105, 0.18);
+}
+
+.booking-modal-topbar {
+  height: 12px;
+  background: linear-gradient(90deg, var(--primary-color), var(--active-color));
+}
+
+.booking-modal-header {
+  /* padding: 1.5rem 1.75rem 0.75rem; */
+  padding: 1rem 1rem 1rem 1rem;
+  background: #f2f5f6;
+}
+
+.booking-modal-header .modal-title {
+  font-weight: 600;
+  color: var(--primary-color);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.booking-modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--active-color)
+  );
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.modal-subtitle {
+  color: var(--text-gray-lite);
+  font-size: 0.875rem;
+  font-family: var(--primary-font);
+}
+
+.booking-modal-header .btn-close {
+  align-self: flex-start;
+  filter: none;
+}
+
+.booking-modal-body {
+  padding: 1.25rem 1.75rem;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.doctor-summary {
+  background: rgba(39, 83, 105, 0.06);
+  border: 1px solid rgba(39, 83, 105, 0.14);
+  padding: 1rem;
+}
+
+.doctor-photo {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 0.5rem 1.25rem rgba(39, 83, 105, 0.15);
+}
+
+.doctor-summary-body {
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+
+.dept-badge {
+  background: rgba(39, 83, 105, 0.1);
+  color: var(--primary-color);
+  font-weight: 600;
+  padding: 0.4rem 0.85rem;
+}
+
+.doctor-meta {
+  /* color: var(--black-color-3); */
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.doctor-meta i {
+  color: var(--primary-color);
+}
+
+.field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.theme-select {
+  border: 1.5px solid #e0e5ec;
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9rem;
+  color: var(--black-color-2);
+  background-color: #fff;
+}
+
+.theme-select:focus {
+  border-color: var(--active-color);
+  box-shadow: 0 0 0 0.2rem rgba(48, 107, 149, 0.15);
+}
+
+ng-select.form-control.ng-select {
+  border: 1.5px solid #e0e5ec;
+  border-radius: 0.65rem;
+  padding: 0;
+  min-height: 47.5px;
+}
+
+ng-select.form-control.ng-select .ng-select-container {
+  min-height: 100% !important;
+  border: 0;
+  border-radius: 0.65rem;
+}
+
+ng-select.form-control.ng-select
+  .ng-select-container
+  .ng-value-container
+  .ng-placeholder,
+ng-select.form-control.ng-select
+  .ng-select-container
+  .ng-value-container
+  .ng-value {
+  font-size: 0.9rem;
+}
+
+ng-select.form-control.ng-select .ng-select-container .ng-input {
+  padding-left: 0.85rem;
+}
+
+ng-select.form-control.ng-select.ng-select-focused .ng-select-container,
+ng-select.form-control.ng-select:focus {
+  outline: 0;
+}
+
+ng-select.form-control.invalid-input.ng-select {
+  border-color: #dc3545;
+}
+
+ng-select.form-control.invalid-input.ng-select.ng-select-focused
+  .ng-select-container,
+ng-select.form-control.invalid-input.ng-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+}
+
+.slot-section {
+  background: #ffffff;
+  border: 1px solid #e9eef4;
+}
+
+.slot-section-head {
+  color: var(--black-color-3);
+  font-size: 0.95rem;
+}
+
+.slot-section-title {
+  color: var(--black-color-3);
+  font-weight: 500;
+}
+
+.slot-section-title i {
+  color: var(--primary-color);
+}
+
+.slot-section-date {
+  color: var(--primary-color);
+  font-size: 1rem;
+}
+
+.slot-shift-label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--secondary-color);
+  margin-bottom: 0.5rem;
+}
+
+.btn-slot {
+  border: 1.5px solid #e0e5ec;
+  border-radius: 0.6rem;
+  color: var(--black-color-3);
+  background: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+  transition: all 0.2s ease;
+  width: 100px;
+}
+
+.btn-slot:hover {
+  border-color: var(--active-color);
+  background: rgba(48, 107, 149, 0.08);
+  color: var(--active-color);
+}
+
+.btn-slot.slot-selected {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.btn-slot-expired {
+  background: #f7f8fa !important;
+  color: #b6bcc4 !important;
+  border-color: #eceff2 !important;
+  cursor: not-allowed;
+  box-shadow: none;
+  text-decoration: line-through;
+}
+
+.btn-slot-expired:hover {
+  border-color: #eceff2 !important;
+  background: #f7f8fa !important;
+  color: #b6bcc4 !important;
+}
+
+.btn-slot-booked {
+  /* background: #f1f3f5 !important; */
+  background: var(--primary-color) !important;
+  color: #adb5bd !important;
+  border-color: #e9ecef !important;
+  cursor: not-allowed;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+
+.datepicker-wrapper {
+  display: flex;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #e9eef4;
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+}
+
+.datepicker-wrapper .bs-datepicker {
+  border: 0 !important;
+}
+
+.datepicker-wrapper .bs-datepicker-head {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--active-color)
+  ) !important;
+  border-radius: 0.5rem !important;
+}
+
+.datepicker-wrapper .bs-datepicker-body table.days span.selected {
+  background-color: var(--primary-color) !important;
+}
+
+.datepicker-wrapper
+  .bs-datepicker-body
+  table.days
+  td.disabled:not(.is-other-month)
+  span::before {
+  box-shadow: inset 0 0 0 9999px rgba(39, 83, 105, 0.06);
+}
+
+.slot-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.75rem 1.5rem;
+  background: linear-gradient(
+    180deg,
+    rgba(39, 83, 105, 0.03),
+    rgba(48, 107, 149, 0.08)
+  );
+  border: 1.5px dashed rgba(39, 83, 105, 0.28);
+  border-radius: 1rem;
+  min-height: 240px;
+  animation: slotEmptyFade 0.3s ease;
+}
+
+.slot-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--active-color)
+  );
+  color: #fff;
+  font-size: 1.9rem;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 1rem 2rem rgba(39, 83, 105, 0.25);
+}
+
+.slot-empty-title {
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.4rem;
+}
+
+.slot-empty-text {
+  font-size: 0.875rem;
+  color: var(--text-gray-lite);
+  max-width: 260px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+@keyframes slotEmptyFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-today {
+  border: 1.5px solid var(--active-color);
+  border-radius: 0.6rem;
+  color: var(--active-color);
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.btn-today:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+.booking-modal-footer {
+  padding: 0.75rem 1.75rem 1.5rem;
+  background: linear-gradient(180deg, #ffffff, rgba(39, 83, 105, 0.05));
+}
+
+.btn-cancel {
+  background: #ffffff;
+  border: 1.5px solid #e0e5ec;
+  color: var(--black-color-3);
+  font-weight: 500;
+  border-radius: 2rem;
+}
+
+.btn-cancel:hover {
+  background: #f5f7fa;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.booking-modal .brand-btn {
+  border-radius: 2rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(39, 83, 105, 0.25);
+}
+
+.doctor-card__section-label {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #0f9d8e;
+  letter-spacing: 0.2px;
+}
+
+.doctor-card__schedule {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.doctor-card__slot {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  /* background: #f9fafb; */
+  /* border: 1px solid #eceef1; */
+  border-radius: 9px;
+  padding: 4px 0px;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.doctor-card__slot-days {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.doctor-card__slot-days svg {
+  color: #0f9d8e;
+}
+
+.doctor-card__slot-time {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
+}
+
+
+
+.doctor-card__fee {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.doctor-card__fee-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f3effc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #7c3aed;
+}
+
+.doctor-card__fee-label {
+  margin: 0;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.doctor-card__fee-value {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #7c3aed;
+}
+
+
+
+::ng-deep app-booking-doctor-modal .ng-select.ng-select-single .ng-select-container{
+    height: 43px;
+    border: 1.5px solid #e0e5ec;
+    border-radius: 0.65rem;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.9rem;
+    color: var(--black-color-2);
+    background-color: #fff;
+    min-height: 43px !important;
+}

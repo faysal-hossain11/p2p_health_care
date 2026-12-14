@@ -1,0 +1,272 @@
+<div class="sidebar-content js-simplebar">
+
+    <a routerLink="/" target="_blank" class="sidebar-brand d-block text-decoration-none">
+        <div class="logo-container">
+            <img class="brand align-middle" src="/assets/images/logo.png" alt="logo" />
+        </div>
+    </a>
+
+    <ul class="sidebar-nav list-unstyled">
+
+        <li class="sidebar-header">
+            Pages
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <a routerLink="/dashboard/dashboard-layout" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Dashboard">
+                <i class="align-middle fas fa-home"></i>
+                <span class="align-middle">Dashboard</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/banner" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Banner">
+                <i class="align-middle fa-solid fa-sliders"></i>
+                <span class="align-middle">Banner</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active" #aboutCompanyMenu="routerLinkActive">
+            <a data-bs-target="#pages" data-bs-toggle="collapse" class="sidebar-link"
+                [class.collapsed]="!aboutCompanyMenu.isActive" [attr.aria-expanded]="aboutCompanyMenu.isActive">
+                <i class="align-middle fa-solid fa-folder-tree"></i>
+                <span class="align-middle">About Company</span>
+            </a>
+
+            <ul id="pages" class="sidebar-dropdown list-unstyled collapse" [class.show]="aboutCompanyMenu.isActive"
+                data-bs-parent="#sidebar">
+                <!-- <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/overview">Overview</a></li> -->
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/mission">Our Mission</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/vision">Our Vision</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/patient-rights">Patient Rights</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/staff-rights">Staff Rights</a></li>
+                <!-- <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/objectives">Our Objectives</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/goals">Our Goals</a></li> -->
+                <!-- <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/our-technology">Our Technology</a></li> -->
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/values">Our Values</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/our-promises">Our Promises</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/how-we-work">How We Work</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/whats-next">Whats Next</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/logo-story">The Story of Our Logo</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company/why-choose-us">Why Choose Us</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/company-info">Company Info</a></li>
+                <li class="sidebar-item" routerLinkActive="active"><a class="sidebar-link"
+                        routerLink="/dashboard/organization">Organization Team</a></li>
+            </ul>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/services" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Services">
+                <i class="align-middle fa-brands fa-servicestack"></i>
+                <span class="align-middle">Services</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/department" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Department">
+                <i class="align-middle fa-solid fa-sitemap"></i>
+                <span class="align-middle">Department</span>
+            </a>
+        </li>
+
+        <!-- <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/our-branch" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Our Branch">
+                <i class="align-middle fa-solid fa-building"></i>
+                <span class="align-middle">Our Branch</span>
+            </a>
+        </li> -->
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/gallery" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Gallery">
+                <i class="align-middle fa-solid fa-image"></i>
+                <span class="align-middle">Gallery</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/packages" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Package">
+                <i class="fa-solid fa-box"></i>
+                <span class="align-middle">Package</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/blogs" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Blogs">
+                <i class="align-middle fa-solid fa-newspaper"></i>
+                <span class="align-middle">Blogs</span>
+            </a>
+        </li>
+
+        <!-- <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/popup" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Popup">
+                <i class="align-middle fa-solid fa-window-restore"></i>
+                <span class="align-middle">Popup</span>
+            </a>
+        </li> -->
+
+        <!-- <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/local-management" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Local Management">
+                <i class="align-middle fa-solid fa-users-gear"></i>
+                <span class="align-middle">Local Management</span>
+            </a>
+        </li> -->
+
+        
+
+        <!-- <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/lookup" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Lookup">
+                <i class="align-middle fa-solid fa-arrows-to-dot"></i>
+                <span class="align-middle">Lookup</span>
+            </a>
+        </li> -->
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/faq" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="FAQ">
+                <i class="align-middle fa-regular fa-circle-question"></i>
+                <span class="align-middle">FAQ</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/testimonial" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Testimonial">
+                <i class="align-middle fa-solid fa-comment-dots"></i>
+                <span class="align-middle">Testimonial</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/patient-feedback" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Patient Feedback">
+                <i class="align-middle fa-solid fa-comments"></i>
+                <span class="align-middle">Patient Feedback</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/corporate-enrollment" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Corporate Enrollments">
+                <i class="align-middle fa-solid fa-building-user"></i>
+                <span class="align-middle">Corporate Enrollments</span>
+            </a>
+        </li>
+
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/health-community" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Health Community">
+                <i class="align-middle fa-solid fa-people-group"></i>
+                <span class="align-middle">Health Community</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/night-lab" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Night Lab">
+                <i class="align-middle fa-solid fa-moon"></i>
+                <span class="align-middle">Night Lab</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/contact-form" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Contact Form Data">
+                <i class="align-middle fa-solid fa-envelope-open-text"></i>
+                <span class="align-middle">Contact Form Data</span>
+            </a>
+        </li>
+
+        <li class="sidebar-header">
+            Careers & Job Applications
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/career" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Careers">
+                <i class="align-middle fa-solid fa-briefcase"></i>
+                <span class="align-middle">Careers</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/job-applications" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Job Applications">
+                <i class="align-middle fa-solid fa-file-signature"></i>
+                <span class="align-middle">Job Applications</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/intern-applications" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Internship Applications">
+                <i class="align-middle fa-solid fa-graduation-cap"></i>
+                <span class="align-middle">Internship Applications</span>
+            </a>
+        </li>
+
+
+        <li class="sidebar-header">
+            Settings & Security
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/users" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Users">
+                <i class="align-middle fas fa-users"></i>
+                <span class="align-middle">Users</span>
+            </a>
+        </li>
+
+        <!-- <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/role" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Role">
+                <i class="align-middle fa-solid fa-user-pen"></i>
+                <span class="align-middle">Role</span>
+            </a>
+        </li> -->
+
+        <!-- <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/permission" class="sidebar-link" data-bs-toggle="tooltip"
+                data-bs-placement="right" title="Permission">
+                <i class="align-middle fa-solid fa-fingerprint"></i>
+                <span class="align-middle">Permission</span>
+            </a>
+        </li>
+
+        <li class="sidebar-item" routerLinkActive="active">
+            <a routerLink="/dashboard/features" class="sidebar-link" data-bs-toggle="tooltip" data-bs-placement="right"
+                title="Features">
+                <i class="align-middle fa-solid fa-layer-group"></i>
+                <span class="align-middle">Features</span>
+            </a>
+        </li> -->
+
+    </ul>
+</div>

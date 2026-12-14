@@ -1,0 +1,59 @@
+.job-card-grid {
+    padding: 25px;
+    border-radius: 10px;
+    /* box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px; */
+    transition: all linear .3s;
+    /* border: 1px solid #c9c9c9; */
+    background: white;
+}
+
+.job-card-grid:hover {
+    /* margin-top: -10px; */
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.job-title {
+    font-size: 20px;
+    color: var(--info-color)
+}
+
+.job-short-desc {
+    font-size: 14px;
+    color: #9a9a9a;
+}
+
+.job-card-left-side {
+    border-right: 1px solid #c9c9c9;
+}
+
+svg,
+path {
+    fill: var(--info-color);
+}
+
+.job-card-left-side {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+
+.career-details-btn button,
+.career-details-btn a{
+    padding: 4px 0px;
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    display: inline-block;
+    width: 100%;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 14px;
+    background: #ffff;
+    transition: all linear .3s;
+}
+
+.career-details-btn button:hover,
+.career-details-btn a:hover{
+    background: var(--primary-color);
+    color: #ffff;
+}

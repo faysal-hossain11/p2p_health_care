@@ -1,0 +1,64 @@
+<div class="all-wrapper-dashboard">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form [formGroup]="sectionForm" (ngSubmit)="saveSectionTitle()">
+
+            <div class="mb-3">
+                <label for="sectionTitle" class="form-label fw-bold">Section Title</label>
+                <input
+                type="text"
+                id="sectionTitle"
+                class="form-control"
+                formControlName="sectionTitle"
+                placeholder="Enter section title"
+                />
+
+                <div
+                class="text-danger mt-1"
+                *ngIf="f['sectionTitle'].touched && f['sectionTitle'].invalid"
+                >
+                <small *ngIf="f['sectionTitle'].errors?.['required']">
+                    Section title is required
+                </small>
+                <small *ngIf="f['sectionTitle'].errors?.['maxlength']">
+                    Maximum 255 characters allowed
+                </small>
+                </div>
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="isSubmitting || isLoading"
+            >
+                {{ isSubmitting ? 'Saving...' : 'Save Section Title' }}
+            </button>
+            </form>
+        </div>
+        </div>
+
+
+    <div class="row flex-column flex-lg-row block-dashboard pt-2">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header border-bottom d-flex justify-content-between align-items-center">
+                    <h3 class="h3 fw-bold mb-0">Department List</h3>
+                    <div class="d-flex align-items-center justify-content-end gap-2 action-btn-group">
+                        <button class="btn btn-sm btn-light border" (click)="addDepartmentModal()"><i class="fa-solid fa-square-plus"></i> Add</button>
+                        <button class="btn btn-sm btn-light border" (click)="editDepartmentModal()"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        <button class="btn btn-sm btn-light border" (click)="deleteDepartment()"><i class="fa-solid fa-trash"></i> Remove</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row dt-row">
+                        <div class="col-sm-12">
+                            <div class="table-responsive">
+                                <table id="departmentTable" class="table table-striped table-hover dataTable no-footer dtr-inline" style="width: 100%;"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

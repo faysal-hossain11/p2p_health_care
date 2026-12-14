@@ -1,0 +1,45 @@
+.topbar-wrapper {
+    /* Using your info color to match the teal background in the image */
+    background-color: var(--info-color);
+    color: #ffffff;
+    /* Optional: if you want the glassy blur effect from your original snippet, uncomment below */
+    /* background-color: rgba(var(--info-color-rgb), 0.8); */
+    /* backdrop-filter: blur(4px); */
+}
+
+.topbar-text {
+    font-size: var(--fs-14);
+}
+
+.topbar-link {
+    color: #ffffff;
+    transition: opacity 0.3s ease;
+}
+
+.topbar-link:hover {
+    text-decoration: underline !important;
+    opacity: 0.9;
+}
+
+.topbar-btn {
+    color: #ffffff;
+    background-color: transparent;
+    border: none;
+    font-size: var(--fs-14);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.topbar-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+/* Adjust Bootstrap icon sizing slightly to match the image */
+.topbar-icon {
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.transition-all {
+    transition: all 0.5s ease;
+}

@@ -1,0 +1,38 @@
+<section id="gallery" class="py-5 scroll-mt-28">
+    <div class="container py-2 py-lg-4">
+        
+        <!-- <div class="text-center mb-5">
+            <div class="inline-badge mb-3 d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill fw-medium">
+                <i class="bi bi-image"></i>
+                <span>Gallery</span>
+            </div>
+            <h2 class="fw-bold heading-dark text-2xl text-md-3xl text-lg-4xl">
+                Image Gallery
+            </h2>
+        </div> -->
+
+        <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+            @for (item of photoGallery; track item.mediaTitle) {
+                <div class="col">
+                    <a [href]="item.photo" data-lightbox="roadtrip" class="text-decoration-none d-block">
+                        <div class="position-relative gallery-card overflow-hidden rounded-4 border-0 shadow-sm cursor-pointer">
+                            
+                            <img [src]="item.photo" 
+                                [alt]="item.mediaTitle" 
+                                class="w-100 object-cover gallery-img transition-all" 
+                                loading="lazy">
+                            
+                            <div class="absolute-overlay position-absolute bottom-0 start-0 end-0 d-flex align-items-end p-4">
+                                <p class="text-white text-sm fw-medium mb-0 tracking-wide gallery-title">
+                                    {{ item.mediaTitle }}
+                                </p>
+                            </div>
+                            
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+
+    </div>
+</section>

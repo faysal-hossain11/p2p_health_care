@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "title": "Find Doctors",
+        "subtitle": "Search and connect with experienced specialists across all departments.",
+        "icon": "bi bi-heart-pulse",
+        "link": "/doctors"
+    },
+    {
+        "id": 2,
+        "title": "Book Appointment",
+        "subtitle": "Schedule your visit easily with our doctors at your preferred time.",
+        "icon": "bi bi-clock-history",
+        "link": "/appointment"
+    },
+    {
+        "id": 3,
+        "title": "Health Packages",
+        "subtitle": "Explore affordable health checkup packages designed for your needs.",
+        "icon": "bi bi-lungs",
+        "link": "/packages"
+    },
+    {
+        "id": 4,
+        "title": "Contact Us",
+        "subtitle": "Reach out to us for inquiries, support, or emergency assistance.",
+        "icon": "bi bi-phone-vibrate",
+        "link": "/contact-us"
+    }
+]

@@ -1,0 +1,229 @@
+/* Container block sizing */
+.hero-section,
+.hero-slide-item {
+    height: 85vh;
+    min-height: 650px;
+    width: 100%;
+}
+
+.area-location {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 400;
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    transform: scale(1.15);
+    transition: transform 8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hero-slide-item.slick-active .hero-bg-img {
+    transform: scale(1);
+}
+
+/* ========================================================
+   TARGET GRADIENTS
+=========================================================== */
+/* Deep dark hue gradient running left-to-right guarding text readability */
+.gradient-overlay-left {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(8, 22, 36, 0.85) 0%, rgba(10, 26, 41, 0.6) 45%, rgba(10, 26, 41, 0.15) 100%);
+    z-index: 2;
+}
+
+/* Dark top overlay to preserve visibility for transparent topbars */
+.gradient-overlay-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 180px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 100%);
+    z-index: 2;
+}
+
+.hero-content-wrapper {
+    position: relative;
+    z-index: 3;
+    padding-bottom: 100px
+}
+
+/* ========================================================
+   TYPOGRAPHY & ACCENTS
+=========================================================== */
+.text-healthcare-coral {
+    color: var(--secondary-color) !important;
+    /* Coral tint matching 'An Integrated Referral Lab' */
+}
+
+.slider-text-shadow {
+    text-shadow: rgba(0, 0, 0, 0.5) 0px 3px 10px;
+}
+
+.slider-text-shadow h1 {
+    text-shadow: rgba(0, 0, 0, 0.6) 0px 4px 15px, rgba(0, 0, 0, 0.4) 0px 1px 4px;
+    letter-spacing: -0.5px;
+}
+
+.text-white-90 {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.text-white-60 {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.text-xs {
+    font-size: 15px;
+}
+
+.tracking-wide {
+    letter-spacing: 0.08em;
+}
+
+/* Hotline elements setup */
+.hotline-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hover-secondary:hover {
+    color: #e57e65 !important;
+    transition: color 0.2s ease;
+}
+
+/* ========================================================
+   SLICK CAROUSEL ARROWS OVERRIDES
+=========================================================== */
+::ng-deep .slick-prev,
+::ng-deep .slick-next {
+    width: 48px !important;
+    height: 48px !important;
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 50%;
+    z-index: 10;
+    transition: all 0.3s ease-in-out !important;
+}
+
+::ng-deep .slick-prev {
+    left: 24px !important;
+}
+
+::ng-deep .slick-next {
+    right: 24px !important;
+}
+
+::ng-deep .slick-prev:hover,
+::ng-deep .slick-next:hover {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+    /* transform: scale(1.05); */
+}
+
+/* Customize stock clean arrows */
+::ng-deep .slick-prev:before,
+::ng-deep .slick-next:before {
+    font-family: 'bootstrap-icons' !important;
+    font-size: 22px !important;
+    opacity: 0.95 !important;
+    color: #ffffff !important;
+    display: block;
+    line-height: 48px;
+}
+
+::ng-deep .slick-prev:before {
+    content: "\F284" !important;
+}
+
+/* bi-chevron-left */
+::ng-deep .slick-next:before {
+    content: "\F285" !important;
+}
+
+/* bi-chevron-right */
+
+/* ========================================================
+   SLICK DOTS (Target indicator capsule styling)
+=========================================================== */
+::ng-deep .slick-dots {
+    bottom: 30px !important;
+    left: 50% !important;
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin: auto !important;
+    padding-right: 2rem !important;
+    padding-left: 2rem !important;
+    text-align: left !important;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+::ng-deep .slick-dots li {
+    margin: 0 5px !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+::ng-deep .slick-dots li button {
+    width: 10px !important;
+    height: 10px !important;
+    padding: 0 !important;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4) !important;
+    opacity: 1 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::ng-deep .slick-dots li button:before {
+    display: none !important;
+    /* Hide native layout dots string character */
+}
+
+/* Active indicator converts to wide pills capsule */
+::ng-deep .slick-dots li.slick-active button {
+    width: 32px !important;
+    border-radius: 30px !important;
+    background-color: #ffffff !important;
+}
+
+.hero-slide-item .slide-title,
+.hero-slide-item .slide-desc {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.hero-slide-item.slick-active .slide-title {
+    animation: fadeInUpCustom 0.8s forwards;
+    animation-delay: 0.3s;
+}
+
+.hero-slide-item.slick-active .slide-desc {
+    animation: fadeInUpCustom 0.8s forwards;
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeInUpCustom {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

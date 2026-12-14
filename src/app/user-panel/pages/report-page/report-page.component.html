@@ -1,0 +1,292 @@
+<app-subpages-header 
+    [breadcrumb]="'Report'"
+    [title]="'Find Your Reports'"
+    [description]="'Verify your phone number with OTP to view reports'"
+    [bgImage]="'assets/images/p2p-building.webp'">
+</app-subpages-header>
+
+
+
+<div class="report-page-stage py-5 min-vh-100">
+  <div class="container px-3">
+    <div class="mx-auto report-shell">
+
+      <nav class="report-stepper" aria-label="Report download steps">
+        <div class="report-step" [class.is-active]="currentStep >= 1" [attr.aria-current]="currentStep === 1 ? 'step' : null">
+          <span class="report-step-number">1</span>
+          <span>Phone</span>
+        </div>
+        <span class="report-step-connector" [class.is-active]="currentStep >= 2" aria-hidden="true"></span>
+        <div class="report-step" [class.is-active]="currentStep >= 2" [attr.aria-current]="currentStep === 2 ? 'step' : null">
+          <span class="report-step-number">2</span>
+          <span>OTP</span>
+        </div>
+        <span class="report-step-connector" [class.is-active]="currentStep >= 3" aria-hidden="true"></span>
+        <div class="report-step" [class.is-active]="currentStep >= 3" [attr.aria-current]="currentStep === 3 ? 'step' : null">
+          <span class="report-step-number">3</span>
+          <span>Reports</span>
+        </div>
+      </nav>
+
+      <!-- <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle report-hero-icon mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        </div>
+        <h1 class="h2 fw-500 text-body-emphasis mb-2">Find Your Report</h1>
+        <p class="muted-text-color small mb-0">Search with the mobile number registered at the hospital to view and download your reports.</p>
+      </div> -->
+
+      <div class="card border-0 rounded shadow-sm rounded-4 bg-body report-card">
+        <div class="card-body p-4 p-md-4 rounded-4">
+
+          <ng-container *ngIf="!otpVerified; else reportsPanel">
+
+            <section *ngIf="selectedPatient" class="otp-verification" aria-labelledby="otp-title">
+              <button type="button" class="btn btn-link text-decoration-none muted-text-color p-0 mb-4 d-inline-flex align-items-center gap-2 small fw-medium" (click)="backToPatientList()">
+                <span aria-hidden="true">&#8592;</span> Back to patients
+              </button>
+              <div class="text-center">
+                <div class="report-empty-icon otp-icon mx-auto mb-3" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="M9 6h6"/></svg>
+                </div>
+                <h2 id="otp-title" class="h5 fw-bold text-body-emphasis mb-2">{{ selectedPatient.patientName }}</h2>
+                <p class="muted-text-color small mb-2">HN: {{ selectedPatient.hospitalNumber }}</p>
+              </div>
+
+              <div *ngIf="isSendingOtp" class="report-status justify-content-center my-4" role="status" aria-live="polite">
+                <span class="spinner-border spinner-border-sm report-spinner" aria-hidden="true"></span>
+                <span class="muted-text-color small">Sending OTP...</span>
+              </div>
+
+              <p *ngIf="otpError" class="report-feedback report-feedback-danger text-center mb-3" role="alert">{{ otpError }}</p>
+              <button *ngIf="!otpRequested && !isSendingOtp" type="button" class="brand-btn brand-btn-info w-100 justify-content-center mb-3" (click)="onPatientSelect(selectedPatient)">
+                Try sending OTP again
+              </button>
+
+              <form *ngIf="otpRequested" (ngSubmit)="verifyOtp()" novalidate>
+                <p class="muted-text-color small text-center mb-4">{{ otpMessage }}</p>
+                <div class="otp-inputs mx-auto mb-3" role="group" aria-label="6-digit verification code">
+                  <input
+                    #otpInput
+                    *ngFor="let control of otpControls; let i = index"
+                    type="text"
+                    inputmode="numeric"
+                    [attr.autocomplete]="i === 0 ? 'one-time-code' : 'off'"
+                    maxlength="6"
+                    class="form-control otp-digit-input"
+                    [formControl]="control"
+                    [attr.aria-label]="'Digit ' + (i + 1)"
+                    (input)="onOtpInput($event, i)"
+                    (keydown)="onOtpKeydown($event, i)"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  class="brand-btn brand-btn-info w-100 justify-content-center"
+                  [disabled]="otpCode.length !== 6 || isVerifyingOtp"
+                >
+                  <span *ngIf="isVerifyingOtp" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                  {{ isVerifyingOtp ? 'Verifying...' : 'Verify OTP' }}
+                </button>
+              </form>
+
+              <div *ngIf="otpRequested" class="otp-resend text-center mt-4">
+                <span class="muted-text-color small" *ngIf="resendSeconds > 0">Resend code in {{ resendSeconds }}s</span>
+                <button
+                  *ngIf="resendSeconds === 0"
+                  type="button"
+                  class="btn btn-link text-decoration-none p-0 small fw-semibold"
+                  [disabled]="isSendingOtp"
+                  (click)="resendOtp()"
+                >
+                  <span *ngIf="isSendingOtp" class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                  Resend code
+                </button>
+              </div>
+            </section>
+
+            <ng-container *ngIf="!selectedPatient">
+            <div *ngIf="!otpVerified && !hasSearched">
+              <h2 class="report-entry-title mb-3">Enter your phone number</h2>
+            </div>
+
+            <form *ngIf="!otpVerified" [formGroup]="searchForm" (ngSubmit)="submitPhoneSearch()" novalidate>
+              <div class="report-search-row">
+                <div class="position-relative flex-grow-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="position-absolute start-0 top-50 translate-middle-y ms-3 report-field-icon" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <input
+                    type="tel"
+                    formControlName="phoneNo"
+                    (input)="onPhoneInput($event)"
+                    [disabled]="isSearching || isSendingOtp"
+                    maxLength="11"
+                    inputMode="numeric"
+                    autocomplete="tel"
+                    class="form-control ps-5 input-custom-height report-phone-input rounded-3"
+                    placeholder="01XXXXXXXXX"
+                    aria-label="Phone number"
+                    [class.is-invalid]="searchForm.get('phoneNo')?.touched && searchForm.get('phoneNo')?.invalid"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  [disabled]="isSearching || isSendingOtp"
+                  class="brand-btn brand-btn-info report-search-button px-3 fs-14 d-inline-flex align-items-center justify-content-center gap-2"
+                >
+                  <span *ngIf="isSearching || isSendingOtp" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                  <svg *ngIf="!isSearching && !isSendingOtp" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  {{ isSearching || isSendingOtp ? 'Please wait...' : 'Search reports' }}
+                </button>
+              </div>
+            </form>
+
+            <p *ngIf="!hasSearched && !searchError" class="report-entry-hint mt-3 mb-0">
+              A 6-digit OTP will be sent to verify your identity.
+            </p>
+
+            <p
+              *ngIf="searchForm.get('phoneNo')?.touched && searchForm.get('phoneNo')?.invalid && phoneNo"
+              class="report-feedback report-feedback-danger mt-3 mb-0"
+            >
+              Enter a valid 11 digit mobile number.
+            </p>
+
+            <p
+              *ngIf="searchError"
+              class="report-feedback report-feedback-danger mt-3 mb-0"
+              role="alert"
+            >
+              {{ searchError }}
+            </p>
+
+            <div *ngIf="isSearching || isSendingOtp" class="report-status mt-4" aria-live="polite">
+              <span class="spinner-border spinner-border-sm report-spinner" aria-hidden="true"></span>
+              <span class="muted-text-color small">{{ isSendingOtp ? 'Sending verification code...' : 'Searching for patients...' }}</span>
+            </div>
+
+            <div *ngIf="showNoPatientMessage" class="report-empty mt-4">
+              <div class="report-empty-icon mx-auto mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.7 21h7.3a5 5 0 0 0 5-5V8a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5"/><path d="M7 21v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/><path d="m14 11-3 3-2-2"/></svg>
+              </div>
+              <h3 class="h6 fw-bold text-body-emphasis mb-1">No patient found</h3>
+              <p class="muted-text-color small mb-0">No patient is registered against this number. Please check it and try again.</p>
+            </div>
+
+            <ng-container *ngIf="!selectedPatient && patients.length">
+              <div class="d-flex align-items-center justify-content-between mt-4 mb-3">
+                <h3 class="h6 fw-bold text-body-emphasis mb-0">
+                  Select a patient
+                  <span class="report-count ms-1">{{ patients.length }}</span>
+                </h3>
+                <button
+                  type="button"
+                  (click)="resetSearch()"
+                  class="btn btn-link text-decoration-none report-clear-btn p-0 xsmall-text"
+                >
+                  Clear
+                </button>
+              </div>
+
+              <ul class="report-list list-unstyled mb-0" aria-live="polite">
+                <li *ngFor="let patient of patients; trackBy: trackByHospitalNumber">
+                  <button type="button" class="report-list-item" (click)="onPatientSelect(patient)">
+                    <span class="report-avatar" aria-hidden="true">{{ getInitials(patient.patientName) }}</span>
+                    <span class="report-list-body">
+                      <span class="report-list-title d-block text-truncate">{{ patient.patientName }}</span>
+                      <span class="report-list-meta d-block">
+                        <span class="font-monospace">HN: {{ patient.hospitalNumber }}</span>
+                        <span *ngIf="patient.regNo" class="ms-2">Reg: {{ patient.regNo }}</span>
+                      </span>
+                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="report-list-arrow" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </li>
+              </ul>
+            </ng-container>
+            </ng-container>
+          </ng-container>
+
+          <ng-template #reportsPanel>
+            <button
+              type="button"
+              (click)="backToPatientList()"
+              class="btn btn-link text-decoration-none muted-text-color p-0 mb-3 d-inline-flex align-items-center gap-2 small fw-medium transition"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              Back to patients
+            </button>
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <span class="report-avatar report-avatar-lg" aria-hidden="true">{{ getInitials(selectedPatient?.patientName || '') }}</span>
+              <div class="min-width-0">
+                <h2 class="h6 fw-bold text-body-emphasis mb-1 text-truncate">{{ selectedPatient?.patientName }}</h2>
+                <p class="muted-text-color small mb-0 font-monospace">HN: {{ selectedPatient?.hospitalNumber }}</p>
+              </div>
+            </div>
+
+            <h3 class="h6 fw-bold text-body-emphasis mb-3">
+              Reports
+              <span *ngIf="!isReportsLoading && reports.length" class="report-count ms-1">{{ reports.length }}</span>
+            </h3>
+
+            <div *ngIf="isReportsLoading" class="report-status" aria-live="polite">
+              <span class="spinner-border spinner-border-sm report-spinner" aria-hidden="true"></span>
+              <span class="muted-text-color small">Loading reports...</span>
+            </div>
+
+            <p *ngIf="reportsError" class="report-feedback report-feedback-danger mb-0" role="alert">
+              {{ reportsError }}
+            </p>
+
+            <p *ngIf="downloadError" class="report-feedback report-feedback-danger mt-3 mb-0" role="alert">
+              {{ downloadError }}
+            </p>
+
+            <div *ngIf="!isReportsLoading && !reportsError && !reports.length" class="report-empty">
+              <div class="report-empty-icon mx-auto mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m9 15 6-6"/><path d="m15 15-6 6"/></svg>
+              </div>
+              <h4 class="h6 fw-bold text-body-emphasis mb-1">No report available</h4>
+              <p class="muted-text-color small mb-0">This patient does not have any report yet.</p>
+            </div>
+
+            <ul *ngIf="reports.length" class="report-list list-unstyled mb-0" aria-live="polite">
+              <li *ngFor="let report of reports; trackBy: trackByReportTitle">
+                <div class="report-list-item report-list-item-static">
+                  <span class="report-file-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/></svg>
+                  </span>
+                  <span class="report-list-body">
+                    <span class="report-list-title d-block">{{ report.title }}</span>
+                    <span class="report-list-meta d-block">
+                      <span class="report-kind-badge">{{ report.kind === 'pathology' ? 'Pathology' : 'Radiology' }}</span>
+                    </span>
+                    <span class="report-list-meta d-block">
+                      <span *ngIf="report.date">{{ report.date }}</span>
+                      <span *ngIf="report.referredBy" class="ms-2">Ref: {{ report.referredBy }}</span>
+                      <span *ngIf="!report.date && !report.referredBy" class="muted-text-color">No further details</span>
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    (click)="downloadReport(report)"
+                    [disabled]="!canDownload(report) || isDownloading(report) || (downloadingKey !== null && !isDownloading(report))"
+                    [title]="canDownload(report) ? null : 'Report download is unavailable'"
+                    class="brand-btn brand-btn-info report-download-btn"
+                  >
+                    <span *ngIf="isDownloading(report)" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    <svg *ngIf="!isDownloading(report)" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                    <span>{{ isDownloading(report) ? 'Opening' : (canDownload(report) ? 'View Report' : 'Unavailable') }}</span>
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </ng-template>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

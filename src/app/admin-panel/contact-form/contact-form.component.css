@@ -1,0 +1,7 @@
+/* Long messages wrap inside the cell instead of stretching the table */
+::ng-deep #contactFormTable td.contact-message-cell {
+    min-width: 260px;
+    max-width: 480px;
+    white-space: pre-line;
+    word-break: break-word;
+}

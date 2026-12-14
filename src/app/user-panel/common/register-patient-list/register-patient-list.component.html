@@ -1,0 +1,29 @@
+<div class="patient-list-modal" role="dialog" aria-modal="true" aria-labelledby="registered-patient-list-title">
+	<div class="patient-list-header">
+		<h2 id="registered-patient-list-title">Registered Patients</h2>
+		<button type="button" class="close-modal" aria-label="Close" (click)="bsModalRef.hide()">×</button>
+	</div>
+
+	<div class="patient-list-body">
+		<p class="patient-list-hint">Select a patient to populate the order form.</p>
+		<div class="patient-list-empty" *ngIf="!patients.length">No registered patient information was found.</div>
+		<button type="button" class="patient-option" *ngFor="let patient of patients" (click)="selectPatient(patient)">
+			<div class="patient-option-row">
+				<span class="patient-option-label">Patient Name</span>
+				<span class="patient-option-value">{{ getPatientName(patient) }}</span>
+			</div>
+			<div class="patient-option-row">
+				<span class="patient-option-label">Hospital Number</span>
+				<span class="patient-option-value">{{ getHospitalNumber(patient) }}</span>
+			</div>
+			<div class="patient-option-row">
+				<span class="patient-option-label">Mobile Number</span>
+				<span class="patient-option-value">{{ getMobileNumber(patient) }}</span>
+			</div>
+			<div class="patient-option-row">
+				<span class="patient-option-label">Registration Number</span>
+				<span class="patient-option-value">{{ getRegistrationNumber(patient) }}</span>
+			</div>
+		</button>
+	</div>
+</div>

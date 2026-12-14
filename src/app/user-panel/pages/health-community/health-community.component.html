@@ -1,0 +1,84 @@
+<app-subpages-header 
+    [breadcrumb]="'Health Community'"
+    [title]="'Health Community'"
+    [description]="'A place to talk, learn and connect through health talks, seminars and podcasts. Tell us what you would like to explore next.'"
+    [bgImage]="'assets/images/headers/community-health-talk.jpg'"
+></app-subpages-header>
+
+
+<section class="section community-section section-glass glass-strong" aria-label="Community formats">
+    <div class="container-xl container-fluid">
+
+        <div class="format-grid">
+            <article class="format-card" *ngFor="let f of formats"
+                [ngClass]="'theme-' + f.theme" [class.is-link]="!!f.route">
+
+                <span class="card-icon" aria-hidden="true"><i class="bi" [ngClass]="f.icon"></i></span>
+
+                <h3 class="card-title">{{ f.title }}</h3>
+                <p class="card-text">{{ f.description }}</p>
+
+                <div class="card-foot">
+                    <span class="tag" *ngFor="let t of f.tags">{{ t }}</span>
+                </div>
+
+                <a *ngIf="f.route" class="card-link" [routerLink]="f.route" [attr.aria-label]="f.title"></a>
+            </article>
+        </div>
+
+        <p class="disclaimer">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+            <span>{{ disclaimer }}</span>
+        </p>
+
+    </div>
+</section>
+
+
+
+<div class="container my-5 py-5">
+  <div class="row align-items-center g-5">
+    
+    <!-- Left Column: The Podcast Corner Info -->
+    <div class="col-lg-5">
+      <div class="podcast-info-area">
+        <div class="podcast-icon-box mb-3 text-secondary">
+          <i class="fa-solid fa-headphones fs-28"></i>
+        </div>
+        <h2 class="title-all fw-500 mb-3 text-primary">The podcast corner</h2>
+        <p class="muted-text-color fs-16 mb-3 lh-section">
+          Conversations with doctors and health professionals. Episodes will be available here once the first recording is published.
+        </p>
+        <p class="text-muted-text-color fs-14 fw-500 mb-0 opacity-75">
+          No episodes published yet.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Column: Discussion Topics Selector Grid -->
+    <div class="col-lg-7">
+      <div class="podcast-discussion-area">
+        <h3 class="fs-22 fw-500 mb-2 text-primary">What should we discuss next?</h3>
+        <p class="muted-text-color fs-14 mb-4">Choose a topic you care about, or suggest your own in the form.</p>
+
+        <div class="row g-3">
+          <div class="col-md-6" *ngFor="let topic of topics">
+            <div 
+              class="topic-card p-3 rounded-3 cursor-pointer d-flex align-items-center"
+              [class.active]="selectedTopic === topic.label"
+              (click)="selectTopic(topic.label)">
+              <i class="fa-regular fa-comment-dots me-3 text-secondary fs-16"></i>
+              <span class="fs-14 fw-500">{{ topic.label }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<section class="section join-section section-glass glass-strong" aria-label="Community formats">
+    <app-community-join-form #join [submitting]="joining" (joinCommunity)="onJoin($event, join)"></app-community-join-form>
+</section>

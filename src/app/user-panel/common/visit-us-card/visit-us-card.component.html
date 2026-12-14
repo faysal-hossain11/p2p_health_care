@@ -1,0 +1,37 @@
+<div class="hotline-section border shadow-sm d-flex align-items-stretch" [style.background-image]="bgImg ? 'url(' + bgImg + ')' : 'url(assets/images/package-bg.webp)'">
+    <div class="overlay w-100">
+        <div class="visit-us-card">
+            <div class="card-header-flex">
+                <h2 class="card-title">Visit Us</h2>
+                <div class="header-icon">
+                    <i class="bi bi-compass"></i>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="card-desc">
+                Plot - 1, Road - 5, Block - G, Halishahar, Boropole Circle, Chattogram, Bangladesh
+            </p>
+
+
+            <iframe 
+                [src]="safeMapUrl"
+                height="178" 
+                style="border:0; width: 100%;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                class="rounded"
+            ></iframe>
+
+
+            <div class="card-footer">
+                <a routerLink="/services" class="service-link">
+                    See All Our Services <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+

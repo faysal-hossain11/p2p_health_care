@@ -1,0 +1,39 @@
+<section class="section">
+    <div class="container-xl container-fluid">
+        <div class="row d-flex align-items-center">
+            <div class="col-xl-5 col-12 mb-xl-0 mb-5">
+                <app-page-intro-module 
+                    [label]="'Our Departments'" 
+                    [title]="'Specialized Departments for Advanced Treatment'"
+                    [subtitle]="'We provide specialized medical care across multiple departments, supported by experienced doctors, modern facilities, and advanced treatment methods to ensure comprehensive healthcare services for all patients.'"
+                    [linkTitle]="'All departments'"
+                    [link]="'/departments'"
+                    [alignment]="'left'"
+                >
+                    <description>
+                        <div class="mt-lg-5 mt-md-4 mt-3" style="max-width: 420px;">
+                            <p class="mb-0">Each department is equipped with experienced specialists, modern technology, and dedicated support staff.</p>
+                        </div>
+                    </description>
+                </app-page-intro-module>
+            </div>
+
+            <div class="col-xl-7 col-12">
+                <div class="w-100" *ngIf="depts">
+                    <ng-container *ngFor="let dept of depts | orderBy: 'order'">
+                        <app-department-card 
+                            *ngIf="dept.isActive"
+
+                            [title]="dept.name"
+                            [shortDescription]="dept.shortDescrption"
+                            [image]="dept.img"
+                            [slug]="dept.slug"
+                            [isSmallCard]="true"
+                        ></app-department-card>
+                    </ng-container>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

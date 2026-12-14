@@ -1,0 +1,6 @@
+.bg-left {
+    background: #00526f !important;
+    transition: .25s;
+    -webkit-transition: .25s;
+    -o-transition: .25s;
+}

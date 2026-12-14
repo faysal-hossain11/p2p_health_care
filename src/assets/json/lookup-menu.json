@@ -1,0 +1,232 @@
+
+{
+    "success": true,
+    "message": "Lookup Menu List Found",
+    "data": [{
+        "menuNo": 1,
+        "menuName": "Service & Facilities",
+        "submenuData": [
+            {
+                "moduleNo": 2,
+                "submenuName": "Emergency",
+                "lookupType": 8,
+                "submenu": []
+            },
+            {
+                "moduleNo": 2,
+                "lookupType": 9,
+                "submenuName": "OPD",
+                "submenu": [
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 9,
+                        "lookupTypeName": "OPD with all Facilities",
+                        "submenu2": []
+                    }
+                ]
+            },
+            {
+                "moduleNo": 2,
+                "lookupType": 10,
+                "submenuName": "IPD",
+                "submenu": [
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 10,
+                        "lookupTypeName": "IPD Word/Cabin",
+                        "submenu2": []
+                    }
+                ]
+            },
+            {
+                "moduleNo": 2,
+                "lookupType": 36,
+                "submenuName": "OT",
+                "submenu": []
+            },
+            {
+                "moduleNo": 2,
+                "lookupType": 11,
+                "submenuName": "Health Checkup & Package",
+                "submenu": [
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 11,
+                        "lookupTypeName": "Package & Promotion",
+                        "submenu2": []
+                    }
+                ]
+            },
+            {
+                "moduleNo": 2,
+                "submenuName": "Corporate",
+                "lookupType": 12,
+                "submenu": []
+            },
+            {
+                "moduleNo": 2,
+                "submenuName": "Excutive Health Checkup",
+                "lookupType": 13,
+                "submenu": []
+            },
+            {
+                "moduleNo": 2,
+                "submenuName": "OBS & Gynae",
+                "lookupType": 14,
+                "submenu": []
+            },
+            {
+                "moduleNo": 2,
+                "submenuName": "Blood bank",
+                "lookupType": 15,
+                "submenu": []
+            },
+            {
+                "moduleNo": 2,
+                "submenuName": "Vaccination",
+                "lookupType": 16,
+                "submenu": []
+            },
+            {
+                "moduleNo": 2,
+                "lookupType": 9,
+                "submenuName": "Diagonstic Service",
+                "submenu": [
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 17,
+                        "submenuName": "Radiology",
+                        "submenu2": [
+                            {
+                                "moduleNo": 2,
+                                "lookupType": 17,
+                                "lookupTypeName": "X-RAY"
+                            },
+                            {
+                                "moduleNo": 2,
+                                "lookupType": 18,
+                                "lookupTypeName": "Ultrasonography"
+                            },
+                            {
+                                "moduleNo": 2,
+                                "lookupType": 19,
+                                "lookupTypeName": "CT Scan"
+                            },
+                            {
+                                "moduleNo": 2,
+                                "lookupType": 20,
+                                "lookupTypeName": "MRI"
+                            }
+                        ]
+                    },
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 9,
+                        "submenuName": "Laboratory Services",
+                        "submenu2": [
+                            {
+                                "moduleNo": 2,
+                                "lookupType": 21,
+                                "lookupTypeName": "Clinical Bochemistry"
+                            },
+                            {
+                                "moduleNo": 2,
+                                "lookupType": 22,
+                                "lookupTypeName": "Pathology"
+                            },
+                            {
+                                "moduleNo": 2,
+                                "lookupType": 23,
+                                "lookupTypeName": "Immunology"
+                            },
+                            {
+                                "moduleNo": 2,
+                                "lookupType": 24,
+                                "lookupTypeName": "Microbiology"
+                            },
+                            {
+                                "moduleNo": 2,
+                                "lookupType": 25,
+                                "lookupTypeName": "Histopathology"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "moduleNo": 2,
+                "submenuName": "Daycare",
+                "lookupType": 25,
+                "submenu": []
+            },
+            {
+                "moduleNo": 2,
+                "submenuName": "Canteen & Kitchen",
+                "lookupType": 27,
+                "submenu": []
+            },
+            {
+                "moduleNo": 2,
+                "submenuName": "Parking",
+                "lookupType": 28,
+                "submenu": []
+            },
+            {
+                "moduleNo": 2,
+                "lookupType": 29,
+                "submenuName": "Critical Care",
+                "submenu": [
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 29,
+                        "lookupTypeName": "ICU",
+                        "submenu2": []
+                    },
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 30,
+                        "lookupTypeName": "HDU",
+                        "submenu2": []
+                    },
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 31,
+                        "lookupTypeName": "NICU",
+                        "submenu2": []
+                    },
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 32,
+                        "lookupTypeName": "Covid Care",
+                        "submenu2": []
+                    }
+                ]
+            },
+            {
+                "moduleNo": 2,
+                "lookupType": 33,
+                "submenuName": "24/7 Service",
+                "submenu": [
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 33,
+                        "lookupTypeName": "Ambulance",
+                        "submenu2": []
+                    },
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 34,
+                        "lookupTypeName": "Pharmacy",
+                        "submenu2": []
+                    },
+                    {
+                        "moduleNo": 2,
+                        "lookupType": 35,
+                        "lookupTypeName": "TeleMedicine",
+                        "submenu2": []
+                    }
+                ]
+            }
+        ]
+    }]
+}

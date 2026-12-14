@@ -1,0 +1,175 @@
+<nav class="navbar navbar-expand navbar-light navbar-bg">
+    <a class="sidebar-toggle" (click)="toggle()">
+        <i class="hamburger align-self-center"></i>
+    </a>
+
+    <!-- <form class="d-none d-sm-inline-block">
+        <div class="input-group input-group-navbar">
+            <input type="text" class="form-control" placeholder="Search projects…" aria-label="Search">
+            <button class="btn" type="button">
+                <i class="align-middle" data-feather="search"></i>
+            </button>
+        </div>
+    </form> -->
+
+    <ul class="navbar-nav">
+        <li class="nav-item px-2 dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" 
+                aria-haspopup="true" aria-expanded="false">
+                Quick Link
+            </a>
+            <div class="dropdown-menu dropdown-menu-start dropdown-mega p-3" aria-labelledby="servicesDropdown" style="min-width: 750px;">
+                <div class="row">
+                    <div class="col-md-4">
+                        <a class="dropdown-item" routerLink="/dashboard/dashboard-layout" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                            <i class="align-middle fas fa-home fa-fw me-2"></i>Dashboard
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/banner" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-sliders fa-fw me-2"></i>Banner
+                        </a>
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/admin-profile" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-user-tie fa-fw me-2"></i>Profile
+                        </a> -->
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/overview" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-eye fa-fw me-2"></i>Overview
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/Mission" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-bullseye fa-fw me-2"></i>Our Mission
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/vision" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-compass fa-fw me-2"></i>Our Vision
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/objectives" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-list-check fa-fw me-2"></i>Our Objectives
+                        </a> -->
+                        <a class="dropdown-item" routerLink="/dashboard/goals" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-trophy fa-fw me-2"></i>Our Goals
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/company/values" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-heart fa-fw me-2"></i>Our Values
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/company/our-promises" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-handshake fa-fw me-2"></i>Our Promises
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/company/how-we-work" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-gears fa-fw me-2"></i>How We Work
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/company/whats-next" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-forward fa-fw me-2"></i>Whats Next
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/company/logo-story" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-book-open fa-fw me-2"></i>The Story of Our Logo
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/company/why-choose-us" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-circle-check fa-fw me-2"></i>Why Choose Us
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/company-info" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-circle-info fa-fw me-2"></i>Company Info
+                        </a>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <a class="dropdown-item" routerLink="/dashboard/services" routerLinkActive="active">
+                            <i class="align-middle fa-brands fa-servicestack fa-fw me-2"></i>Services
+                        </a>
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/department" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-sitemap fa-fw me-2"></i>Department
+                        </a> -->
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/our-branch" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-building fa-fw me-2"></i>Our Branch
+                        </a> -->
+                        <a class="dropdown-item" routerLink="/dashboard/gallery" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-image fa-fw me-2"></i>Gallery
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/blogs" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-newspaper fa-fw me-2"></i>Blogs
+                        </a>
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/popup" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-window-restore fa-fw me-2"></i>Popup
+                        </a> -->
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/local-management" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-users-gear fa-fw me-2"></i>Local Management
+                        </a> -->
+                        <a class="dropdown-item" routerLink="/dashboard/career" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-briefcase fa-fw me-2"></i>Careers
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/job-applications" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-file-signature fa-fw me-2"></i>Job Applications
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/intern-applications" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-graduation-cap fa-fw me-2"></i>Internship Applications
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/lookup" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-arrows-to-dot fa-fw me-2"></i>Lookup
+                        </a> -->
+                        <a class="dropdown-item" routerLink="/dashboard/packages" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-box fa-fw me-2"></i>Package
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/faq" routerLinkActive="active">
+                            <i class="align-middle fa-regular fa-circle-question fa-fw me-2"></i>FAQ
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/testimonial" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-comment-dots fa-fw me-2"></i>Testimonial
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/patient-feedback" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-comments fa-fw me-2"></i>Patient Feedback
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/corporate-enrollment" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-building-user fa-fw me-2"></i>Corporate Enrollments
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/night-lab" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-moon fa-fw me-2"></i>Night Lab
+                        </a>
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/items" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-box fa-fw me-2"></i>Items Details
+                        </a> -->
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/packages" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-boxes-stacked fa-fw me-2"></i>Package Details
+                        </a> -->
+                        <a class="dropdown-item" routerLink="/dashboard/users" routerLinkActive="active">
+                            <i class="align-middle fas fa-users fa-fw me-2"></i>Users
+                        </a>
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/role" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-user-pen fa-fw me-2"></i>Role
+                        </a> -->
+                        <!-- <a class="dropdown-item" routerLink="/dashboard/permission" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-fingerprint fa-fw me-2"></i>Permission
+                        </a>
+                        <a class="dropdown-item" routerLink="/dashboard/features" routerLinkActive="active">
+                            <i class="align-middle fa-solid fa-layer-group fa-fw me-2"></i>Features
+                        </a> -->
+                    </div>
+                </div>
+            </div>
+        </li>
+    </ul>
+
+    <div class="navbar-collapse collapse">
+        <ul class="navbar-nav navbar-align">
+
+            <li class="nav-item dropdown">
+                <a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+                    <i class="align-middle" data-feather="settings"></i>
+                </a>
+
+                <a class="nav-link dropdown-toggle d-none d-sm-inline-block" href="#" data-bs-toggle="dropdown">
+                    <img src="assets/images/avatar.jpg" class="avatar img-fluid rounded-circle me-1" [alt]="loggedUserInfo?.userFullName" />
+                    <span class="text-dark username">{{loggedUserInfo?.userFullName}}</span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end">
+                    <a class="dropdown-item" href="pages-profile.html"><i class="align-middle me-1"
+                            data-feather="user"></i> Profile</a>
+                    <a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="pie-chart"></i>
+                        Analytics</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="pages-settings.html">Settings & Privacy</a>
+                    <a class="dropdown-item" href="#">Help</a>
+                    <a class="dropdown-item" href="#">Sign out</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</nav>

@@ -1,0 +1,536 @@
+.order-confirmation-modal {
+  font-size: 14px;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(22, 48, 43, 0.18);
+  border: 1px solid #e4ece9;
+}
+
+.order-confirmation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid #e7eeeb;
+  background: linear-gradient(135deg, #f8fbfa, #eff7f3);
+}
+
+.order-confirmation-header h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #183d35;
+}
+
+.close-modal {
+  border: 0;
+  background: transparent;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  color: #527068;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.close-modal:hover {
+  background: rgba(14, 122, 82, 0.1);
+  color: #0e7a52;
+}
+
+.order-confirmation-body {
+  padding: 22px 24px 4px;
+}
+
+.order-confirmation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 27px;
+  align-items: start;
+}
+
+.order-confirmation-form {
+  min-width: 0;
+}
+
+.payment-mode-panel {
+  position: sticky;
+  top: 0;
+  padding: 18px;
+  border: 1px solid #d4e4dc;
+  border-radius: 10px;
+  background: #f7fbf9;
+}
+
+.order-summary-block {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dce9e3;
+}
+
+.order-summary-heading,
+.selected-item,
+.order-total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.order-summary-heading {
+  margin-bottom: 10px;
+  color: #34574b;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.order-summary-heading span:last-child {
+  color: #0e7a52;
+}
+
+.selected-item-list {
+  display: grid;
+  gap: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.selected-item {
+  color: #536b62;
+  font-size: 12px;
+}
+
+.selected-item span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selected-item strong {
+  flex: 0 0 auto;
+  color: #34574b;
+  font-size: 12px;
+}
+
+.selected-item-empty {
+  color: #8a9590;
+  font-size: 12px;
+}
+
+.order-total-row {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid #dce9e3;
+  color: #183d35;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.order-total-row strong {
+  color: #0e7a52;
+}
+
+.payment-mode-kicker {
+  color: #0e7a52;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.payment-mode-heading h3 {
+  margin: 5px 0 6px;
+  color: #183d35;
+  font-size: 17px;
+}
+
+.payment-mode-heading p {
+  margin: 0 0 16px;
+  color: #687c75;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.payment-mode-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 15px;
+}
+
+.payment-mode-select {
+  display: block;
+  width: 100%;
+}
+
+.payment-mode-empty {
+  margin: 0;
+  color: #b42318;
+  font-size: 12px;
+}
+
+.captcha-hint {
+  color: #b42318;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.payment-mode-select-wrap {
+  background: var(--primary-color);
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.required-label-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.required-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #687c75;
+  font-size: 12px;
+}
+
+.required-mark {
+  display: inline-block;
+  width: 3px;
+  height: 18px;
+  background: #ef5b5b;
+  border-radius: 2px;
+}
+
+.check-row {
+  margin: 12px 0 22px;
+}
+
+.custom-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: #30453e;
+  cursor: pointer;
+}
+
+.custom-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: #0e7a52;
+}
+
+.confirmation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.registered-patient-panel {
+  margin: -6px 0 22px;
+  padding: 14px 16px;
+  border: 1px solid #cfe2da;
+  border-radius: 8px;
+  background: #f7fcf9;
+}
+
+.registered-patient-entry {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.registered-patient-entry .field-group {
+  flex: 1;
+}
+
+.registered-patient-results {
+  margin-top: 14px;
+}
+
+.btn-enter {
+  flex: 0 0 auto;
+  min-width: 92px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: #0d7ec7;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-enter:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.registered-patient-results>label {
+  display: block;
+  margin-bottom: 7px;
+  color: #3a5149;
+  font-weight: 600;
+}
+
+.patient-result {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #d4e0db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #263c35;
+}
+
+.patient-result-empty {
+  color: #687c75;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-group label {
+  margin: 0;
+  font-size: 14px;
+  color: #3a5149;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid #d4e0db;
+  border-radius: 8px;
+  outline: none;
+  background: #fbfdfc;
+  color: #263c35;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-control:hover {
+  border-color: #a9c5b9;
+}
+
+.form-control:focus {
+  border-color: #16805b;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(22, 128, 91, 0.12);
+}
+
+.required-field .form-control,
+.required-field select {
+  box-shadow: inset 3px 0 0 #ef5b5b;
+}
+
+.age-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.radio-field .radio-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 42px;
+  padding: 6px 0;
+}
+
+.radio-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2d3d38;
+}
+
+.radio-item input {
+  accent-color: #0d7ec7;
+}
+
+.more-info-toggle {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #dce9e3;
+  border-radius: 9px;
+  background: #f4faf7;
+  color: #17664a;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.more-info-toggle:hover {
+  border-color: #a9cdbb;
+  background: #eaf7f0;
+  transform: translateY(-1px);
+}
+
+.more-info-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.25s ease;
+  margin: 0;
+}
+
+.more-info-panel.open {
+  max-height: 1000px;
+  opacity: 1;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.more-info-grid {
+  margin-bottom: 0;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.lower-grid {
+  margin-top: 10px;
+}
+
+.order-confirmation-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 24px 22px;
+  border-top: 1px solid #e7eeeb;
+  background: #f8fbfa;
+}
+
+.order-confirmation-footer p {
+  margin: 0;
+  color: #647a72;
+  font-size: 13px;
+}
+
+.order-confirmation-footer .booking-error {
+  flex: 1 1 100%;
+  color: #b42318;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.order-confirmation-footer>p:not(.booking-error) {
+  flex: 1 1 auto;
+}
+
+.order-confirmation-footer a {
+  color: #0b6fb6;
+  text-decoration: none;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-save,
+.btn-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 110px;
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  appearance: none;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #16805b, #0e6b4b);
+  color: white;
+  box-shadow: 0 8px 16px rgba(14, 107, 75, 0.18);
+}
+
+.btn-close {
+  background: #e7efeb;
+  color: #2e3f39;
+  opacity: 1;
+  background-image: none;
+}
+
+.btn-save:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
+.btn-save:hover,
+.btn-close:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 767px) {
+  .order-confirmation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-mode-panel {
+    position: static;
+  }
+
+  .confirmation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-confirmation-body,
+  .order-confirmation-header,
+  .order-confirmation-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .registered-patient-entry {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .btn-enter {
+    width: 100%;
+  }
+
+  .order-confirmation-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .order-confirmation-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer-actions {
+    justify-content: flex-end;
+  }
+}

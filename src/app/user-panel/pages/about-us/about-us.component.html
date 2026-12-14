@@ -1,0 +1,305 @@
+<!-- @let loopupDatas = missionData || visionData || goalData || objectiveData || ourValuesData || ourTechnologyData; -->
+
+<app-subpages-header [breadcrumb]="'About Us'" [icon]="''" [title]="'About Us'"
+    [description]="'We are committed to ensuring world-class diagnostic services'"
+    [bgImage]="'assets/images/p2p-building.webp'">
+    <!-- <p>Departments 94+ Tests 500+</p> -->
+</app-subpages-header>
+
+
+<section class="numbers-band" aria-labelledby="in-numbers-title">
+    <div class="container-xl container-fluid">
+        <p id="in-numbers-title" class="numbers-eyebrow">In Numbers</p>
+        <div class="row justify-content-center text-center g-4">
+            <div class="col-12 col-sm-4 col-lg-3" *ngFor="let item of stats">
+                <p class="numbers-value">{{ item.value }}</p>
+                <p class="numbers-label">{{ item.label }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Card used by Mission / Vision and Patient & Staff Rights.
+     Even cards get the blue accent, odd cards the orange one. -->
+<ng-template #accentCard let-card let-i="index">
+    <article class="accent-info-card h-100" [class.accent-orange]="i % 2 === 1">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="accent-info-icon" aria-hidden="true">
+                <i [class]="card.icon"></i>
+            </div>
+            <h3 class="accent-info-title mb-0">{{ card.title }}</h3>
+        </div>
+        <div *ngIf="card.isHtml" class="accent-info-text" [innerHTML]="card.description"></div>
+        <p *ngIf="!card.isHtml" class="accent-info-text mb-0">{{ card.description }}</p>
+    </article>
+</ng-template>
+
+<!-- Our Mission & Our Vision -->
+<section class="section mission-vision-section" *ngIf="missionVisionCards.length">
+    <div class="container-xl container-fluid">
+        <div class="row g-4 align-items-stretch justify-content-center">
+            <div class="col-12 col-md-6" *ngFor="let card of missionVisionCards; let i = index">
+                <ng-container *ngTemplateOutlet="accentCard; context: { $implicit: card, index: i }"></ng-container>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Patient & Staff Rights -->
+<app-section-layout *ngIf="rightsItems.length"
+    [title]="'Patient & Staff Rights'"
+    [subtitle]="'The rights of those we serve and those who serve'"
+    [applyGlassBgEffect]="false">
+    <div class="container-xl container-fluid px-0">
+        <div class="row g-4 align-items-stretch justify-content-center">
+            <div class="col-12 col-md-6" *ngFor="let card of rightsItems; let i = index">
+                <ng-container *ngTemplateOutlet="accentCard; context: { $implicit: card, index: i }"></ng-container>
+            </div>
+        </div>
+    </div>
+</app-section-layout>
+
+
+<app-section-layout [title]="ourPromisesData?.lookupTitle || 'Our Promises'"
+    [subtitle]="ourPromisesData?.shortDescription || 'What every patient can count on'"
+    [applyGlassBgEffect]="false">
+    <section class="">
+        <div class="container-xl container-fluid">
+            <div class="row mb-3 mb-lg-4">
+                <div class="col-12">
+                    <app-page-intro-module [alignment]="'center'"
+                        [labelIcon]="'bi bi-patch-check'"></app-page-intro-module>
+                </div>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-12 col-sm-6 col-xl-3" *ngFor="let feature of aboutFeatures">
+                    <app-about-us-card [title]="feature.title" [description]="feature.description" [icon]="feature.icon"
+                        [image]="feature.image"></app-about-us-card>
+                </div>
+            </div>
+        </div>
+    </section>
+</app-section-layout>
+
+<app-section-layout [title]="howWeWorkData?.lookupTitle || 'How We Work'"
+    [subtitle]="howWeWorkData?.shortDescription || 'From booking to report — five simple steps'"
+    [applyGlassBgEffect]="false">
+    <section aria-labelledby="how-we-work-title">
+        <div class="container-xl container-fluid">
+            <ol class="work-steps">
+                <li class="work-step" *ngFor="let step of workSteps; let i = index">
+                    <div class="work-step-visual">
+                        <span class="work-step-icon">
+                            <i class="bi" [ngClass]="step.icon" aria-hidden="true"></i>
+                        </span>
+                        <span class="work-step-number">{{ i + 1 }}</span>
+                    </div>
+                    <h3>{{ step.title }}</h3>
+                    <p>{{ step.description }}</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+</app-section-layout>
+
+
+
+<app-section-layout [title]="whatsNextData?.lookupTitle || 'Whats Next'"
+    [subtitle]="whatsNextData?.shortDescription || 'Where we are heading'" [applyGlassBgEffect]="false">
+    <section class="" aria-labelledby="whats-next-title">
+        <div class="container-xl container-fluid">
+            <div class="whats-next-grid">
+                <article class="future-card" *ngFor="let focus of futureFocus">
+                    <img class="future-card-image" [src]="focus.image" alt="" loading="lazy">
+                    <div class="future-card-overlay"></div>
+                    <div class="future-card-content">
+                        <span class="future-card-icon">
+                            <i class="bi" [ngClass]="focus.icon" aria-hidden="true"></i>
+                        </span>
+                        <h3>{{ focus.title }}</h3>
+                        <p>{{ focus.description }}</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</app-section-layout>
+
+
+
+<!-- <app-company *ngIf="aboutData && aboutData.activeStatus" [data]="aboutData"></app-company> -->
+
+<app-section-layout *ngIf="!logoStoryData || logoStoryData.activeStatus"
+    [title]="logoStoryData?.lookupTitle || 'The Story of Our Logo'"
+    [subtitle]="logoStoryData?.shortDescription || 'Every part of our mark carries a promise'"
+    [applyGlassBgEffect]="false">
+    <section class="logo-story-section" aria-labelledby="logo-story-title">
+        <div class="container-xl container-fluid">
+            <div class="logo-story-intro">
+                <div class="logo-showcase">
+                    <img [src]="logoStoryData?.photo || 'assets/images/logo.png'" alt="P2P Health Care PLC logo">
+                </div>
+
+                <div class="logo-story-copy">
+                    <div *ngIf="logoStoryData?.id && logoStoryData?.lookupDescription"
+                        [innerHTML]="logoStoryData.lookupDescription"></div>
+                    <ng-container *ngIf="!logoStoryData?.id">
+                        <p>
+                            P2P Health Care PLC stands for trust, scientific precision, professional integrity and
+                            compassionate healthcare. Our shield symbolizes protection and responsibility; our
+                            interconnected emblem reflects integrated diagnostic expertise; and our cyan blue, coral
+                            and grey colours communicate scientific confidence, human care and professionalism.
+                        </p>
+                        <p>
+                            Guided by our tagline, “Where Precision Meets Perfection,” we are committed to advancing
+                            diagnostic quality, strengthening clinical confidence and pursuing continuous improvement
+                            in healthcare services.
+                        </p>
+                        <p class="logo-story-tagline">
+                            P2P Health Care PLC — Precision in Every Process. Quality in Every Result. Care in Every
+                            Decision.
+                        </p>
+                    </ng-container>
+                </div>
+            </div>
+
+            <div class="logo-meaning-grid">
+                <ng-container *ngIf="logoStoryData?.id; else defaultLogoMeaning">
+                    <article class="logo-meaning-card" *ngFor="let item of logoStoryKeyPoints">
+                        <div class="logo-meaning-icon">
+                            <img *ngIf="item.photo" [src]="item.photo" [alt]="item.keyTitle">
+                            <i *ngIf="!item.photo && item.icon" [class]="item.icon" aria-hidden="true"></i>
+                        </div>
+                        <h3>{{ item.keyTitle }}</h3>
+                        <p>{{ item.shortDescription }}</p>
+                    </article>
+                </ng-container>
+                <ng-template #defaultLogoMeaning>
+                    <article class="logo-meaning-card">
+                        <div class="logo-meaning-icon">
+                            <img src="assets/images/logo-icon.svg" alt="" aria-hidden="true">
+                        </div>
+                        <h3>The Shield</h3>
+                        <p>Protection and responsibility</p>
+                    </article>
+
+                    <article class="logo-meaning-card">
+                        <div class="logo-meaning-icon emblem-icon">
+                            <img src="assets/images/logo-icon.svg" alt="" aria-hidden="true">
+                        </div>
+                        <h3>The Interconnected Emblem</h3>
+                        <p>Integrated diagnostic expertise</p>
+                    </article>
+
+                    <article class="logo-meaning-card">
+                        <div class="logo-meaning-icon logo-color-icon" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <h3>The Colours</h3>
+                        <p>Cyan blue — scientific confidence, coral — human care, grey — professionalism</p>
+                    </article>
+                </ng-template>
+            </div>
+        </div>
+    </section>
+</app-section-layout>
+
+
+<div class="section" *ngIf="ourValuesData && ourValuesData.activeStatus">
+    <div class="about-values-section">
+        <div class="container-xl container-fluid">
+            <div class="about-values-layout">
+                <aside class="about-values-intro">
+                    <span class="values-accent" aria-hidden="true"></span>
+                    <h2>{{ ourValuesData.lookupTitle || 'Our Values' }}</h2>
+                    <span class="values-accent values-accent-short" aria-hidden="true"></span>
+                    <div class="values-icon-list" aria-hidden="true">
+                        @for (item of ourValuesKeyPoints; track item.id) {
+                            @if (item.icon) {
+                                <span><i [class]="item.icon"></i></span>
+                            }
+                        }
+                    </div>
+                </aside>
+
+                <div class="about-values-cards">
+                    <app-values [data]="ourValuesData" (keyPointsLoaded)="ourValuesKeyPoints = $event"></app-values>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<ng-container *ngFor="let organizationSection of organizationSections">
+    <app-section-layout [title]="organizationSection.title"
+        [subtitle]="organizationSection.subtitle || ''" [applyGlassBgEffect]="false">
+        <section class="organization-section">
+            <div class="container-xl container-fluid">
+                <div class="row g-3 align-items-stretch mb-3"
+                    *ngIf="organizationSection.members?.length">
+                    <div class="col-12 col-sm-6"
+                        [ngClass]="organizationSection.members.length <= 3 ? 'col-xl-4' : 'col-xl-3'"
+                        *ngFor="let member of organizationSection.members">
+                        <app-management-team-card [data]="toManagementCard(member)"></app-management-team-card>
+                    </div>
+                </div>
+                <div class="organization-group" *ngFor="let group of organizationSection.groups">
+                    <div class="organization-group-heading" *ngIf="organizationSection.groups.length > 1">
+                        <h3>{{ group.title }}</h3>
+                        <p *ngIf="group.subtitle">{{ group.subtitle }}</p>
+                    </div>
+                    <div class="row g-3 align-items-stretch" *ngIf="group.members.length">
+                        <div class="col-12 col-sm-6"
+                            [ngClass]="group.members.length <= 3 ? 'col-xl-4' : 'col-xl-3'"
+                            *ngFor="let member of group.members">
+                            <app-management-team-card [data]="toManagementCard(member)"></app-management-team-card>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </app-section-layout>
+</ng-container>
+
+
+
+<!-- <div class="section" *ngIf="loopupDatas">
+    <div class="container-xl container-fluid">
+        <div class="row">
+            <div class="col-md-6 mb-4" *ngIf="missionData && missionData.activeStatus">
+                <app-mission [data]="missionData"></app-mission>
+            </div>
+            <div class="col-md-6 mb-4" *ngIf="visionData && visionData.activeStatus">
+                <app-vision [data]="visionData"></app-vision>
+            </div>
+            <div class="col-md-6 mb-4" *ngIf="goalData && goalData.activeStatus">
+                <app-our-goals [data]="goalData"></app-our-goals>
+            </div>
+            <div class="col-md-6 mb-md-0" *ngIf="objectiveData && objectiveData.activeStatus">
+                <app-our-objectives [data]="objectiveData"></app-our-objectives>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+
+
+
+<!-- <app-our-technology-equipment *ngIf="ourTechnologyData && ourTechnologyData.activeStatus"
+    [data]="ourTechnologyData"></app-our-technology-equipment> -->
+
+
+
+<app-section-layout [title]="'Image Gallery'" [applyGlassBgEffect]="false">
+    <app-gallery-section [photoGallery]="photoGallery"></app-gallery-section>
+</app-section-layout>
+
+
+<app-certifications-and-accreditation></app-certifications-and-accreditation>

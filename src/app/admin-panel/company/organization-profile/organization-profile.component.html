@@ -1,0 +1,335 @@
+<div class="all-wrapper-dashboard">
+    <div class="row">
+        <div class="col-12">
+            <h3 class="h3 fw-bold mb-3">Company Information</h3>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-4 d-flex align-items-stretch">
+            <div class="card profile-preview-card border-0 shadow-sm w-100">
+                <div class="card-body text-center pt-5">
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <div class="profile-img-container mx-auto mb-3 border rounded-2" style="min-height: 80px">
+                                <img [src]="companyInfoObject.photo || 'assets/images/img-placeholder.png'" alt="Company Logo" class="img-fluid shadow-sm object-fit-contain">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="profile-img-container mx-auto mb-3 border rounded-2 bg-dark" style="min-height: 80px">
+                                <img *ngIf="companyInfoObject.photoDark" [src]="companyInfoObject.photoDark || 'assets/images/img-placeholder.png'" alt="Company Logo Dark" class="img-fluid shadow-sm object-fit-contain">
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="fw-bold mb-2 text-dark-navy">{{ companyInfoObject.branchMsg || 'Company Name' }}</h4>
+                    <p class="mb-1 text-dark-navy fs-12" *ngIf="companyInfoObject.shortDescription">{{ companyInfoObject.shortDescription}}</p>
+                    <!-- <span *ngIf="companyInfoObject.isActive" class="badge bg-soft-success text-success px-3 py-2 rounded-pill mb-4">
+                        Active
+                    </span>
+
+                    <span *ngIf="!companyInfoObject.isActive" class="badge bg-soft-danger text-danger px-3 py-2 rounded-pill mb-4">
+                         Inactive
+                    </span> -->
+
+                    <hr class="my-4 opacity-50">
+                    
+                    <h5 class="text-start fw-bold mb-3 text-dark-navy"><i class="fa-solid fa-share-nodes me-2 text-primary"></i>Social Links</h5>
+                    <div class="profile-info-list text-start mb-4">
+                        <div class="info-item mb-2" *ngIf="companyInfoObject.facebookUrl">
+                            <small class="text-muted d-block fw-500">Facebook</small>
+                            <a [href]="companyInfoObject.facebookUrl" target="_blank" class="fw-300 text-primary text-decoration-none text-truncate d-block fs-13">
+                                <i class="fa-brands fa-facebook text-primary me-1"></i> {{ companyInfoObject.facebookUrl }}
+                            </a>
+                        </div>
+
+                        <div class="info-item mb-2" *ngIf="companyInfoObject.linkedinUrl">
+                            <small class="text-muted d-block fw-500">Linkedin</small>
+                            <a [href]="companyInfoObject.linkedinUrl" target="_blank" class="fw-300 text-info text-decoration-none text-truncate d-block fs-13">
+                                <i class="fa-brands fa-linkedin text-info me-1"></i> {{ companyInfoObject.linkedinUrl }}
+                            </a>
+                        </div>
+
+                        <div class="info-item mb-2" *ngIf="companyInfoObject.youtubeUrl">
+                            <small class="text-muted d-block fw-500">Youtube</small>
+                            <a [href]="companyInfoObject.youtubeUrl" target="_blank" class="fw-300 text-danger text-decoration-none text-truncate d-block fs-13">
+                                <i class="fa-brands fa-youtube text-danger me-1"></i> {{ companyInfoObject.youtubeUrl }}
+                            </a>
+                        </div>
+
+                        <div class="info-item mb-2" *ngIf="companyInfoObject.whatsapp">
+                            <small class="text-muted d-block fw-500">Whatsapp</small>
+                            <a [href]="'https://wa.me/'+companyInfoObject.whatsapp+'?text=Hi'" target="_blank" class="fw-300 text-info text-decoration-none text-truncate d-block fs-13">
+                                <i class="fa-brands fa-square-whatsapp text-info me-1"></i> {{ companyInfoObject.whatsapp }}
+                            </a>
+                        </div>
+
+                        <div class="info-item mb-2" *ngIf="companyInfoObject.twitterUrl">
+                            <small class="text-muted d-block fw-500">Twitter / X</small>
+                            <a [href]="companyInfoObject.twitterUrl" target="_blank" class="fw-300 text-dark text-decoration-none text-truncate d-block fs-13">
+                                <i class="fa-brands fa-x-twitter text-dark me-1"></i> {{ companyInfoObject.twitterUrl }}
+                            </a>
+                        </div>
+
+                        <div class="info-item mb-2" *ngIf="companyInfoObject.pinterestUrl">
+                            <small class="text-muted d-block fw-500">Pinterest</small>
+                            <a [href]="companyInfoObject.pinterestUrl" target="_blank" class="fw-300 text-danger text-decoration-none text-truncate d-block fs-13">
+                                <i class="fa-brands fa-pinterest text-danger me-1"></i> {{ companyInfoObject.pinterestUrl }}
+                            </a>
+                        </div>
+
+                        <div class="info-item mb-2" *ngIf="companyInfoObject.instagramUrl">
+                            <small class="text-muted d-block fw-500">Instagram</small>
+                            <a [href]="companyInfoObject.instagramUrl" target="_blank" class="fw-300 text-danger text-decoration-none text-truncate d-block fs-13">
+                                <i class="fa-brands fa-instagram text-danger me-1"></i> {{ companyInfoObject.instagramUrl }}
+                            </a>
+                        </div>
+                        
+                        <div class="info-item text-muted fs-13" *ngIf="!companyInfoObject.facebookUrl && !companyInfoObject.linkedinUrl && !companyInfoObject.youtubeUrl">
+                            No social links added yet.
+                        </div>
+                    </div>
+
+                    <hr class="my-4 opacity-50">
+
+                    <h5 class="text-start fw-bold mb-3 text-dark-navy"><i class="fa-solid fa-address-book me-2 text-primary"></i>Contacts</h5>
+                    <div class="profile-info-list text-start">
+                        <div class="info-item d-flex align-items-center mb-3">
+                            <div class="icon-box me-3">
+                                <!-- <i class="fa-solid fa-headset"></i> -->
+                                <i class="bi bi-headset"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block fw-500">Hotline</small>
+                                <span class="fw-500 text-dark-navy text-decoration-none text-truncate d-block fs-13">{{ companyInfoObject.hotline || 'N/A' }}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item d-flex align-items-center mb-3">
+                            <div class="icon-box me-3"><i class="bi bi-envelope-at"></i></div>
+                            <div>
+                                <small class="text-muted d-block fw-500">Email Address</small>
+                                <span class="fw-500 text-dark-navy text-decoration-none text-truncate d-block fs-13">{{ companyInfoObject.email || 'N/A' }}</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap">
+                            <div class="info-item d-flex align-items-center mb-3 flex-grow-1">
+                                <div class="icon-box me-3"><i class="bi bi-phone-vibrate"></i></div>
+                                <div>
+                                    <small class="text-muted d-block fw-500">Phone 1</small>
+                                    <span class="fw-500 text-dark-navy text-decoration-none text-truncate d-block fs-13">{{ companyInfoObject.phone1 || 'N/A' }}</span>
+                                </div>
+                            </div>
+
+                            <div class="info-item d-flex align-items-center mb-3 flex-grow-1">
+                                <div class="icon-box me-3"><i class="bi bi-phone-vibrate"></i></div>
+                                <div>
+                                    <small class="text-muted d-block fw-500">Phone 2</small>
+                                    <span class="fw-500 text-dark-navy text-decoration-none text-truncate d-block fs-13">{{ companyInfoObject.phone2 || 'N/A' }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap">
+                            <div class="info-item d-flex align-items-center mb-3 flex-grow-1">
+                                <div class="icon-box me-3"><i class="bi bi-telephone-inbound"></i></div>
+                                <div>
+                                    <small class="text-muted d-block fw-500">Telephone 1</small>
+                                    <span class="fw-500 text-dark-navy text-decoration-none text-truncate d-block fs-13">{{ companyInfoObject.telPhone1 || 'N/A' }}</span>
+                                </div>
+                            </div>
+
+                            <div class="info-item d-flex align-items-center mb-3 flex-grow-1">
+                                <div class="icon-box me-3"><i class="bi bi-telephone-inbound"></i></div>
+                                <div>
+                                    <small class="text-muted d-block fw-500">Telephone 2</small>
+                                    <span class="fw-500 text-dark-navy text-decoration-none text-truncate d-block fs-13">{{ companyInfoObject.telPhone2 || 'N/A' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+
+                        <div class="info-item d-flex align-items-center mb-3">
+                            <div class="icon-box me-3"><i class="bi bi-whatsapp"></i></div>
+                            <div>
+                                <small class="text-muted d-block fw-500">WhatsApp</small>
+                                <span class="fw-500 text-dark-navy text-decoration-none text-truncate d-block fs-13">{{ companyInfoObject.whatsapp || 'N/A' }}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item d-flex align-items-center mb-3">
+                            <div class="icon-box me-3"><i class="bi bi-pin-map-fill"></i></div>
+                            <div>
+                                <small class="text-muted d-block fw-500">Address</small>
+                                <span class="fw-500 text-dark-navy text-decoration-none text-truncate d-block fs-13">{{ companyInfoObject.address || 'N/A' }}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item d-flex align-items-center">
+                            <div class="icon-box me-3"><i class="bi bi-globe-americas"></i></div>
+                            <div>
+                                <small class="text-muted d-block fw-500">Website</small>
+                                <a [href]="companyInfoObject.webisteUrl" target="_blank" class="fw-500 text-dark-navy text-decoration-none text-truncate d-block fs-13 text-decoration-none text-truncate d-block" style="max-width: 200px;">
+                                    {{ companyInfoObject.webisteUrl || 'N/A' }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-8 d-flex align-items-stretch">
+            <div class="card form-container-card border-0 shadow-sm w-100">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 fw-bold text-dark-navy">{{ title }}</h5>
+                </div>
+
+                <div class="card-body p-4">
+                    <form (ngSubmit)="onSave()" #companyForm="ngForm">
+                        
+                        <h6 class="fw-bold text-primary mb-3 text-uppercase">General & Contact Info</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold">Company Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control custom-input" [(ngModel)]="companyInfoObject.branchMsg" name="branchMsg" required placeholder="Organization Name">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Hotline <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control custom-input" [(ngModel)]="companyInfoObject.hotline" name="hotline" required placeholder="e.g. 8802997714433">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Email Address</label>
+                                <input type="email" class="form-control custom-input" [(ngModel)]="companyInfoObject.email" name="email" placeholder="example@domain.com">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">WhatsApp Number</label>
+                                <input type="text" class="form-control custom-input" [(ngModel)]="companyInfoObject.whatsapp" name="whatsapp" placeholder="WhatsApp number">
+                            </div>
+
+                            <div class="col-12">
+                                <div class="w-100 d-block p-3 pb-4 border border-dotted border-2 rounded-4">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Phone 1</label>
+                                            <input type="text" class="form-control custom-input" [(ngModel)]="companyInfoObject.phone1" name="phone1" placeholder="Primary phone">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Phone 2</label>
+                                            <input type="text" class="form-control custom-input" [(ngModel)]="companyInfoObject.phone2" name="phone2" placeholder="Secondary phone">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Telephone 1</label>
+                                            <input type="text" class="form-control custom-input" [(ngModel)]="companyInfoObject.telPhone1" name="telPhone1" placeholder="Primary Telephone">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Telephone 2</label>
+                                            <input type="text" class="form-control custom-input" [(ngModel)]="companyInfoObject.telPhone2" name="telPhone2" placeholder="Secondary Telephone">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            
+
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold">Website URL</label>
+                                <input type="url" class="form-control custom-input" [(ngModel)]="companyInfoObject.webisteUrl" name="webisteUrl" placeholder="https://example.com">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Company Logo <span class="text-secondary">(Light Mode)</span></label>
+                                <input type="file" class="form-control custom-input" (change)="fileChangeEvent($event)" accept="image/*">
+                                <!-- <div class="form-text text-muted">Upload a high-quality logo (Square format preferred).</div> -->
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Company Logo <span class="text-secondary">(Dark Mode)</span></label>
+                                <input type="file" class="form-control custom-input" (change)="fileChangeEventForDark($event)" accept="image/*">
+                                <!-- <div class="form-text text-muted">Upload a high-quality logo (Square format preferred).</div> -->
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold">Company Short Descriptions</label>
+                                <textarea class="form-control custom-input" [(ngModel)]="companyInfoObject.shortDescription" name="shortDescription" rows="2" placeholder="Enter Company short description.."></textarea>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold">Full Address</label>
+                                <textarea class="form-control custom-input" [(ngModel)]="companyInfoObject.address" name="address" rows="3" placeholder="Enter company physical address..."></textarea>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 opacity-50">
+                        <h6 class="fw-bold text-primary mb-3 text-uppercase">Social Media Links</h6>
+                        
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="fa-brands fa-facebook text-primary me-1"></i> Facebook URL</label>
+                                <input type="url" class="form-control custom-input" [(ngModel)]="companyInfoObject.facebookUrl" name="facebookUrl" placeholder="https://facebook.com/your-page">
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="fa-brands fa-linkedin text-info me-1"></i> LinkedIn URL</label>
+                                <input type="url" class="form-control custom-input" [(ngModel)]="companyInfoObject.linkedinUrl" name="linkedinUrl" placeholder="https://linkedin.com/company/your-page">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="fa-brands fa-youtube text-danger me-1"></i> YouTube URL</label>
+                                <input type="url" class="form-control custom-input" [(ngModel)]="companyInfoObject.youtubeUrl" name="youtubeUrl" placeholder="https://youtube.com/@your-channel">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="fa-brands fa-x-twitter text-dark me-1"></i> Twitter URL</label>
+                                <input type="url" class="form-control custom-input" [(ngModel)]="companyInfoObject.twitterUrl" name="twitterUrl" placeholder="https://twitter.com/your-handle">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="fa-brands fa-pinterest text-danger me-1"></i> Pinterest URL</label>
+                                <input type="url" class="form-control custom-input" [(ngModel)]="companyInfoObject.pinterestUrl" name="pinterestUrl" placeholder="https://pinterest.com/your-username">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="fa-brands fa-instagram text-danger me-1"></i> Instagram URL</label>
+                                <input type="url" class="form-control custom-input" [(ngModel)]="companyInfoObject.instagramUrl" name="instagramUrl" placeholder="https://instagram.com/your-username">
+                            </div>
+                        </div>
+                        
+
+                        <div class="row">
+                            <div class="col-md-12 mt-2">
+                                <!-- <div class="form-check form-switch custom-switch">
+                                    <input class="form-check-input" type="checkbox" id="isActiveSwitch" [(ngModel)]="companyInfoObject.isActive" name="isActive">
+                                    <label class="form-check-label fw-semibold ms-2" for="isActiveSwitch">Is Company Active?</label>
+                                </div> -->
+
+                                <div class="form-check form-switch">
+                                    <input name="activeStatus" checked type="checkbox" role="switch" id="switchCheckChecked" class="form-check-input mt-1" [disabled]="true">
+                                    <label for="switchCheckChecked" class="form-check-label">Active Status</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-3 mt-4 pt-3 border-top">
+                            <!-- <button type="button" class="btn btn-outline-warning" style="min-width: 150px" (click)="makeFormEmpty()">
+                                <i class="fa-solid fa-arrow-rotate-left"></i>
+                                Reset Forms
+                            </button> -->
+
+                            <button type="submit" class="btn btn-primary" style="min-width: 150px" [disabled]="!companyForm.form.valid">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Save Changes
+                            </button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,306 @@
+{
+    "departments" : [
+        {
+            "id": 0,
+            "name": "All Departments"
+        },
+        {
+            "id": 1,
+            "name": ""
+        },
+        {
+            "id": 2,
+            "name": ""
+        }
+    ],
+    "employment_types": [
+        {
+            "id": 0,
+            "name": "All"
+        },
+        {
+            "id": 1,
+            "name": "Full Time"
+        },
+        {
+            "id": 2,
+            "name": "Part Time"
+        },
+        {
+            "id": 3,
+            "name": "Contractual"
+        }
+    ],
+    "jobs": [
+        {
+            "id": 1,
+            "jobId": 1,
+            "order": 1,
+            "dept_id": 1,
+            "emp_type_id": 1,
+            "img":"assets/images/blogs/blog-banner-1.jpg",
+            "icon": "",
+            "job_title": "Front Desk cum Billing Officer/In-Charge",
+            "short_desc": "We are looking competent, smart, result-oriented, self-motivated, energetic, honest & sincere person for our Front Desk Cum Billing Department in our renowned Hospital Service",
+            "publish_date": "May 7, 2023",
+            "job_deadline": "June 7, 2023",
+            "employement_type":"Full-time",
+            "department": "Medical/Pharma",
+            "job_location": "Dhaka, Dhaka (Shyamoli)",
+            "apply_mail": "info@p2phc.health",
+            "route": "front-desk-cum-billing-officer",
+            "experience" : "2 to 3 year(s)",
+            "salary_min": "Negotiable",
+            "salary_max": "",
+            "isActive": false,
+            "details": [
+                {
+                    "id": 1,
+                    "order": 1,
+                    "name": "Key Responsibility Areas",
+                    "points":[
+                        {
+                            "list_item": "Responsible for Patient Bill."
+                        },
+                        {
+                            "list_item": "Responsible for undertaking admission and discharging procedures."
+                        },
+                        {
+                            "list_item": "Ability to handle clients and satisfy them with the set service policies of the organization."
+                        },
+                        {
+                            "list_item": "Should be able to understand prescription."
+                        },
+                        {
+                            "list_item": "Development of new clients and maintain good relationship with existing clients."
+                        },
+                        {
+                            "list_item": "Managing of Front Desk Operations."
+                        },
+                        {
+                            "list_item": "Attending calls on the reception."
+                        },
+                        {
+                            "list_item": "Visitor management."
+                        },
+                        {
+                            "list_item": "Handling courier inward/outward"
+                        },
+                        {
+                            "list_item": "Provide correct information to the clients over phone."
+                        },
+                        {
+                            "list_item": "Provide information to patients and visitor as required"
+                        },
+                        {
+                            "list_item": "Able to Supervising the Front desk/ Billing activities."
+                        },
+                        {
+                            "list_item": "Should have general knowledge about accounts and basic accounts."
+                        },
+                        {
+                            "list_item": "To have excellent typing skill on software."
+                        }
+
+                    ]
+                },
+                {
+                    "id": 2,
+                    "order": 2,
+                    "name": "Qualification",
+                    "points":[
+                        {
+                            "list_item": "Bachelor degree in any discipline, Masters degree in any discipline"
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "order": 3,
+                    "name": "Experience",
+                    "points":[
+                        {
+                            "list_item": "2 to 3 year(s)"
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "order": 4,
+                    "name": "Additional Requiments",
+                    "points":[
+                        {
+                            "list_item":"Age 25 to 35 years"
+                        },
+                        {
+                            "list_item":"The applicants should have experience in the following area(s): Diagnostic"
+                        },
+                        {
+                            "list_item":"Having more than 2 years experience in Hospital/Diagnostic center."
+                        },
+                        {
+                            "list_item":"Should have enough knowledge about different investigation and procedures."
+                        },
+                        {
+                            "list_item":"Basic Computer Knowledge"
+                        },
+                        {
+                            "list_item":"Patient and doctors handling capacity."
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "order": 5,
+                    "name": "Apply Procedure",
+                    "points" : [
+                        {
+                            "list_item": "Send your CV to info@p2phc.health or to Email CV from MY BDJOBS account Click here Application Deadline: 20 July 2026"
+                        }
+                        
+                    ]
+                }
+            
+        
+            ]
+        },
+
+        {
+            "id": 2,
+            "jobId": 2,
+            "order": 2,
+            "dept_id": 2,
+            "emp_type_id": 1,
+            "img":"assets/images/blogs/blog-banner-1.jpg",
+            "icon": "",
+            "job_title": "Sr. Staff Nurse ( General & ICU )",
+            "short_desc": "We are looking competent, smart, result-oriented, self-motivated, energetic, honest & sincere Nurses in our renowned Hospital Service",
+            "publish_date": "16 Sep 2023",
+            "job_deadline": "OCT 16, 2023",
+            "employement_type":"Full-time",
+            "department": "Medical/Pharma",
+            "job_location": "Dhaka, Dhaka (Shyamoli)",
+            "apply_mail": "info@p2phc.health",
+            "route": "staff-nurse-general-and-icu",
+            "experience" : "2 to 5 year(s)",
+            "salary_min": "Negotiable",
+            "salary_max": "",
+            "isActive": false,
+            "details": [
+                {
+                    "id": 1,
+                    "order": 1,
+                    "name": "Key Responsibility Areas",
+                    "points":[
+                        {
+                            "list_item": "For Nurse (General Section)"
+                        },
+                        {
+                            "list_item": "Ensure effective communication."
+                        },
+                        {
+                            "list_item": "Understand the hospital and nursing policy and procedure and implementing of it."
+                        },
+                        {
+                            "list_item": "Welcome new patients to the ward and provides information of schedule and activities identify patients needs, plan implement care accordingly."
+                        },
+                        {
+                            "list_item": "Ensure Proper waste management and infection control policy."
+                        },
+                        {
+                            "list_item": "Ensure proper use and handle with care of all hospital equipment's."
+                        },
+                        {
+                            "list_item": "Ensure proper use of hospital information system ."
+                        },
+                        {
+                            "list_item": "For Nurse ( ICU Section )"
+                        },
+                        {
+                            "list_item": "Collaborating with fellow members of the critical care team."
+                        },
+                        {
+                            "list_item": "Ensure confident enough and able to manage in stressful situation at work."
+                        },
+                        {
+                            "list_item": "Keep Proper documentation."
+                        },
+                        {
+                            "list_item": "Medication administration"
+                        },
+                        {
+                            "list_item": "Participate in our initiates CPR when needed."
+                        },
+                        {
+                            "list_item": "Ensure the ventilators, cardiac monitor and all types of medical equipments function properly."
+                        }
+
+                    ]
+                },
+                {
+                    "id": 2,
+                    "order": 2,
+                    "name": "Qualification",
+                    "points":[
+                        {
+                            "list_item": "Diploma in Nursing in in Nursing Science, Bachelor of Science (BSc) in Nursing Science"
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "order": 3,
+                    "name": "Experience",
+                    "points":[
+                        {
+                            "list_item": "2 to 3 year(s)"
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "order": 4,
+                    "name": "Additional Requiments",
+                    "points":[
+                        {
+                            "list_item":"Age 22 to 35 years"
+                        },
+                        {
+                            "list_item":"Basic Computer Skill. Guiding, teaching and inspiring the nurses on respective work area.Good technical Knowledge and skills on Specialty/area wise medical equipment and machines."
+                        },
+                        {
+                            "list_item":"Behavioral Competencies"
+                        },
+                        {
+                            "list_item":"Discipline, Commitment, Team Player, Dynamic"
+                        },
+                        {
+                            "list_item":"Valid Registration and License from BNMC"
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "order": 5,
+                    "name": "Apply Procedure",
+                    "points" : [
+                        {
+                            "list_item": "Send your CV to info@p2phc.health or to Email CV from MY BDJOBS account Click here Application Deadline: 6 Jun 2023"
+                        }
+                        
+                    ]
+                }
+            
+        
+            ]
+        }
+
+       
+      
+
+    ]
+}
+    
+
+
+

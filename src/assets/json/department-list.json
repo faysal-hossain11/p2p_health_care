@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "name": "Oncology",
+        "deptNo": 5,
+        "img": "",
+        "icon": "assets/images/depts/oncology.webp",
+        "route": "oncology",
+        "short_desc": ""
+    },
+    {
+        "id": 2,
+        "name": "Gastroenterology / Hepatology",
+        "deptNo": 1,
+        "img": "",
+        "icon": "assets/images/depts/gastroenterology.webp",
+        "route": "gastroenterology-hepatology",
+        "short_desc": ""
+    },
+    {
+        "id": 3,
+        "name": "Infertility & Gynaecology",
+        "deptNo": 2,
+        "img": "",
+        "icon": "assets/images/depts/infertility.webp",
+        "route": "infertility-gynaecology",
+        "short_desc": ""
+    },
+    {
+        "id": 4,
+        "name": "Endrocrine Hormone",
+        "deptNo": 7,
+        "img": "",
+        "icon": "assets/images/depts/endrocrine.webp",
+        "route": "endrocrine-hormone",
+        "short_desc": ""
+    },
+    {
+        "id": 5,
+        "name": "Pediatrics Neurology",
+        "deptNo": 3,
+        "img": "",
+        "icon": "assets/images/depts/pediatrics.webp",
+        "route": "pediatrics-neurology",
+        "short_desc": ""
+    },
+    {
+        "id": 6,
+        "name": "Cardiology",
+        "deptNo": 8,
+        "img": "",
+        "icon": "assets/images/depts/cardiology.webp",
+        "route": "cardiology",
+        "short_desc": ""
+    },
+    {
+        "id": 7,
+        "name": "Hematology",
+        "deptNo": 9,
+        "img": "",
+        "icon": "assets/images/depts/hematology.webp",
+        "route": "hematology",
+        "short_desc": ""
+    },
+    {
+        "id": 8,
+        "name": "Histopathology / Cytopathology",
+        "deptNo": 6,
+        "img": "",
+        "icon": "assets/images/depts/histopathology.webp",
+        "route": "histopathology-cytopathology",
+        "short_desc": ""
+    }
+]

@@ -1,0 +1,109 @@
+<app-subpages-header 
+    [breadcrumb]="selectedTestType ? 'Packages' : 'Book'"
+    [title]="selectedTestType ? 'Health Packages' : 'Book a Test'"
+    [description]="'Select your tests, choose a date and time to book'"
+    [bgImage]="'assets/images/headers/book-hero.jpg'">
+</app-subpages-header>
+
+
+<!-- <section class="booking-header">
+	<div class="container">
+		<p class="eyebrow mb-2">Diagnostics</p>
+		<h1>Test Booking</h1>
+		<p class="mb-0">Choose the tests you need and review them in your booking summary.</p>
+	</div>
+</section> -->
+
+<main class="booking-page container py-4 py-lg-5">
+	<div class="row g-4 align-items-start">
+		<section class="col-12 col-lg-8">
+			<div class="toolbar">
+				<label class="toolbar-field">
+					<span>Test type</span>
+					<select [(ngModel)]="selectedTestType" (ngModelChange)="onFilterChange()" aria-label="Filter by test type">
+						<option [ngValue]="null">All test types</option>
+						<option *ngFor="let testType of testTypes" [ngValue]="testType.id ?? testType.itemTypeNo ?? testType.no">
+							{{ testType.itemTypeName || testType.name }}
+						</option>
+					</select>
+				</label>
+				<label class="toolbar-field">
+					<span>Department</span>
+					<select [(ngModel)]="selectedDepartment" (ngModelChange)="onFilterChange()" aria-label="Filter by department">
+						<option [ngValue]="null">All departments</option>
+						<option *ngFor="let department of departments" [ngValue]="department.id ?? department.buNo ?? department.departmentNo">
+							{{ department.buName || department.departmentName || department.name }}
+						</option>
+					</select>
+				</label>
+				<button class="search-button" type="button" (click)="searchTests()" aria-label="Search tests">
+					<i class="fa-solid fa-magnifying-glass"></i>
+				</button>
+				<label class="toolbar-search">
+					<span>Search tests</span>
+					<input type="search" [(ngModel)]="searchValue" (keydown.enter)="searchTests()"
+						placeholder="Search by test name" aria-label="Search by test name">
+				</label>
+			</div>
+
+			<div class="list-meta">
+				<label>Show
+					<select [(ngModel)]="pageSize" (ngModelChange)="page = 1; loadTests()" aria-label="Tests per page">
+						<option [ngValue]="9">9</option>
+						<option [ngValue]="20">20</option>
+						<option [ngValue]="50">50</option>
+					</select>
+					tests
+				</label>
+				<span *ngIf="totalItems">Showing {{ firstItemNumber }} to {{ lastItemNumber }} of {{ totalItems }}
+					tests</span>
+			</div>
+
+			<app-ripple-loader *ngIf="loading"></app-ripple-loader>
+			<p class="state-message error" *ngIf="!loading && errorMessage">{{ errorMessage }}</p>
+			<p class="state-message" *ngIf="!loading && !errorMessage && !filteredTests.length">No tests found.</p>
+
+			<div class="test-grid" *ngIf="!loading && filteredTests.length">
+				<app-test-booking-card *ngFor="let test of filteredTests" [test]="test" [added]="isInCart(test)"
+					(add)="addToCart(test)"></app-test-booking-card>
+			</div>
+
+			<nav class="pagination" *ngIf="!loading && totalPages > 1" aria-label="Test pages">
+				<button type="button" [disabled]="page === 1" (click)="goToPage(page - 1)">Previous</button>
+				<button type="button" *ngFor="let pageNumber of pageNumbers" [class.active]="page === pageNumber"
+					(click)="goToPage(pageNumber)">{{ pageNumber }}</button>
+				<button type="button" [disabled]="page === totalPages" (click)="goToPage(page + 1)">Next</button>
+			</nav>
+		</section>
+
+		<aside class="col-12 col-lg-4">
+			<div class="booking-summary">
+				<div class="summary-title">Booking summary <span>({{ cart.length }})</span></div>
+				<div class="summary-body">
+					<div class="summary-heading"><span>Item name</span><span>Price (TK)</span></div>
+					<div class="summary-items" *ngIf="cart.length">
+						<div class="summary-item" *ngFor="let item of cart">
+							<span>{{ item.itemName }}</span>
+							<span>{{ item.salesPrice | number:'1.0-0' }} <button type="button"
+									(click)="removeFromCart(item)" aria-label="Remove test"><i
+										class="fa-solid fa-xmark"></i></button></span>
+						</div>
+					</div>
+					<p class="empty-summary" *ngIf="!cart.length">Your selected tests will appear here.</p>
+					<div class="summary-line"><span>Subtotal</span><strong>{{ cartTotal | number:'1.0-0' }} TK</strong>
+					</div>
+					<div class="summary-line"><span>Discount</span><strong>0.00 TK</strong></div>
+					<div class="summary-line total"><span>Total</span><strong>{{ cartTotal | number:'1.0-0' }}
+							TK</strong></div>
+					<div class="mt-5 mb-3 d-flex justify-content-center flex-column align-items-center">
+						<re-captcha [(ngModel)]="declarativeFormCaptchaValue" name="testBookingCaptcha"
+							required></re-captcha>
+					<p class="captcha-hint" *ngIf="!declarativeFormCaptchaValue">Complete the check to continue.</p>
+					</div>
+					<button class="confirm-button" type="button" [disabled]="!canConfirmBooking"
+						(click)="confirmBooking()">Confirm booking</button>
+				</div>
+			</div>
+		</aside>
+	</div>
+</main>

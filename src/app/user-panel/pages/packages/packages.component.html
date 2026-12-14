@@ -1,0 +1,72 @@
+<app-subpages-header 
+    [breadcrumb]="'Medical Packages'"
+    [title]="'Popular Health Packages'"
+    [description]="'Choose the right package for your needs'"
+    [bgImage]="'assets/images/headers/packages-hero.webp'"
+>
+    <div class="d-flex">
+        <span class="badge rounded-pill chip chip-default">{{packages.length}} Packages</span>
+        
+        <span class="badge rounded-pill chip chip-default">৳ {{lowestPackagePrice}} Starting</span>
+    </div>
+</app-subpages-header>
+
+
+<div class="section package-catalog">
+    <!-- <div class="container-xl container-fluid mb-3 mb-lg-4">
+        <div class="row mb-3 mb-lg-4">
+            <div class="col-12">
+                <app-page-intro-module
+                    [alignment]="'center'"
+                    [label]="'Health Packages'"
+                    [labelIcon]="'bi bi-heart-pulse'"
+                    [title]="'Popular Health Packages'"
+                    [subtitle]="'Popular Health Packages'"
+                ></app-page-intro-module>
+            </div>
+        </div>
+    </div> -->
+
+
+    <!-- <app-search-bar
+        [departmentList]="depts"
+        (onSearch)="handleSearchEvent($event)"
+    ></app-search-bar> -->
+    
+
+    <div class="container-xl container-fluid">
+
+        <div class="row justify-content-center" *ngIf="packages && packages.length > 0">
+            <ng-container *ngFor="let package of packages | orderBy: 'order'; let i = index">
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 col-12 my-3" *ngIf="package.isActive">
+                    <app-package-card [data]="package" [index]="i" [lowestPackagePrice]="lowestPackagePrice"></app-package-card>
+                </div>
+            </ng-container>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Hotline -->
+<div class="section">
+    <div class="container">
+        <div class="row d-flex justify-content-center">
+            <div class="col-12 text-center">
+                <h2 class="section-title fs-4">Need a Custom Package?</h2>
+                <p class="section-description muted-text-color mb-4">Call us to create a custom package based on your doctor's prescription</p>
+                <!-- <a href="mailto: " class="btn brand-btn brand-btn-info lh-base inline-flex align-items-center justify-content-center gap-2 px-4 py-2 fw-medium transition-all shadow-sm" href="#">
+                    <i class="bi bi-telephone cta-phone-icon me-1"></i>
+                    <span>Book a Test</span>
+                </a> -->
+
+                <a [href]="'tel:'+companyData.hotline" class="btn brand-btn brand-btn-info lh-base inline-flex align-items-center justify-content-center gap-2 px-4 py-2 fw-medium transition-all shadow-sm">
+                    <i class="bi bi-telephone cta-phone-icon me-1"></i>
+                    <span>Call Now</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,350 @@
+<app-subpages-header 
+    [breadcrumb]="'Career & Training'"
+    [title]="'Work with us'"
+    [description]="'Start your career at Bangladesh\'s leading diagnostic lab. We\'re looking for skilled and passionate professionals.'"
+    [bgImage]="'assets/images/headers/career-hero.jpg'">
+</app-subpages-header>
+
+<!-- <section class="subpage-header">
+    <div class="container-xl container-fluid h-100">
+        <app-page-intro-module 
+            [alignment]="'center'" 
+            [labelIcon]="'bi bi-briefcase'" 
+            [label]="'Career'"
+            [title]="careerData?.lookupTitle ? careerData?.lookupTitle : 'Join Our Team'" 
+            [subtitle]="careerData?.shortDescription ? careerData?.shortDescription : subtitleText"
+        ></app-page-intro-module>
+    </div>
+</section> -->
+
+
+<section class="career-benefits-section" aria-labelledby="careerBenefitsTitle">
+    <div class="container-xl container-fluid">
+        <h2 class="career-benefits-title" id="careerBenefitsTitle">Why Work with P2P Health Care?</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 justify-content-center">
+            @for (item of keyObjectGrid | orderBy: 'orderNo'; track item.id ) {
+                @if(item.activeStatus){
+                    <div class="col">
+                        <div class="card career-benefit-card h-100 text-center">
+                            <div class="card-body d-flex flex-column align-items-center justify-content-center p-0">
+                                <div class="career-benefit-icon mb-3 d-flex align-items-center justify-content-center rounded-4">
+                                    <i class="{{ item?.icon }}" aria-hidden="true"></i>
+                                </div>
+
+                                @if(item?.keyTitle){
+                                    <h3 class="career-benefit-heading mb-2">{{ item.keyTitle }}</h3>
+                                }
+                                @if(item?.shortDescription){ 
+                                    <p class="career-benefit-description mb-0">
+                                        {{ item?.shortDescription }}
+                                    </p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                }
+            }
+        </div>
+    </div>
+</section>
+
+
+
+<section class="career-application-section" aria-labelledby="careerApplicationTitle">
+    <div class="container-xl container-fluid">
+        <div class="career-application-card">
+            <h2 class="career-application-title" id="careerApplicationTitle">
+                {{ activeApplicationType === 'job' ? 'Job application' : 'Internship application' }}
+            </h2>
+
+            <div class="application-type-switch" role="group" aria-label="Choose application type">
+                <button type="button" class="application-type-button"
+                    [class.active]="activeApplicationType === 'job'"
+                    [attr.aria-pressed]="activeApplicationType === 'job'"
+                    (click)="setApplicationType('job')">
+                    <i class="bi bi-briefcase" aria-hidden="true"></i>
+                    Job application
+                </button>
+                <button type="button" class="application-type-button"
+                    [class.active]="activeApplicationType === 'internship'"
+                    [attr.aria-pressed]="activeApplicationType === 'internship'"
+                    (click)="setApplicationType('internship')">
+                    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    Internship application
+                </button>
+            </div>
+
+            <p *ngIf="activeApplicationType === 'internship'" class="internship-note">
+                For college and university students
+            </p>
+
+            <form *ngIf="activeApplicationType === 'job'" #jobApplicationForm="ngForm"
+                (ngSubmit)="submitJobApplication(jobApplicationForm, jobResumeInput)" novalidate>
+                <h3 class="application-section-heading">Personal details</h3>
+                <div class="application-form-grid">
+                    <div class="application-field">
+                        <label for="jobApplicantName">Full Name <span aria-hidden="true">*</span></label>
+                        <input id="jobApplicantName" class="form-control" type="text" name="fullName"
+                            [(ngModel)]="jobApplication.fullName" autocomplete="name" required
+                            aria-required="true" #jobName="ngModel"
+                            [attr.aria-invalid]="jobName.invalid && (jobName.touched || jobApplicationForm.submitted)"
+                            [attr.aria-describedby]="jobName.invalid && (jobName.touched || jobApplicationForm.submitted) ? 'jobNameError' : null">
+                        <small id="jobNameError" class="application-field-error"
+                            *ngIf="jobName.invalid && (jobName.touched || jobApplicationForm.submitted)">
+                            Please enter your full name.
+                        </small>
+                    </div>
+                    <div class="application-field">
+                        <label for="jobApplicantEmail">Email <span aria-hidden="true">*</span></label>
+                        <input id="jobApplicantEmail" class="form-control" type="email" name="email"
+                            [(ngModel)]="jobApplication.email" autocomplete="email" required
+                            aria-required="true" #jobEmail="ngModel"
+                            [attr.aria-invalid]="jobEmail.invalid && (jobEmail.touched || jobApplicationForm.submitted)"
+                            [attr.aria-describedby]="jobEmail.invalid && (jobEmail.touched || jobApplicationForm.submitted) ? 'jobEmailError' : null">
+                        <small id="jobEmailError" class="application-field-error"
+                            *ngIf="jobEmail.invalid && (jobEmail.touched || jobApplicationForm.submitted)">
+                            Enter a valid email address.
+                        </small>
+                    </div>
+                    <div class="application-field">
+                        <label for="jobApplicantPhone">Phone Number <span aria-hidden="true">*</span></label>
+                        <input id="jobApplicantPhone" class="form-control" type="tel" name="phoneNumber"
+                            [(ngModel)]="jobApplication.phoneNumber" autocomplete="tel"
+                            placeholder="01xxx xx xx xx" inputmode="numeric" pattern="[0-9]{11}"
+                            minlength="11" maxlength="11" required aria-required="true"
+                            #jobPhone="ngModel"
+                            [attr.aria-invalid]="jobPhone.invalid && (jobPhone.touched || jobApplicationForm.submitted)"
+                            [attr.aria-describedby]="jobPhone.invalid && (jobPhone.touched || jobApplicationForm.submitted) ? 'jobPhoneHelp jobPhoneError' : 'jobPhoneHelp'">
+                        <small id="jobPhoneHelp" class="form-text">Enter 11 digits.</small>
+                        <small id="jobPhoneError" class="application-field-error"
+                            *ngIf="jobPhone.invalid && (jobPhone.touched || jobApplicationForm.submitted)">
+                            Enter a valid 11-digit phone number.
+                        </small>
+                    </div>
+                    <div class="application-field">
+                        <label for="jobApplicantPosition">Position <span aria-hidden="true">*</span></label>
+                        <select id="jobApplicantPosition" class="form-select" name="position"
+                            [(ngModel)]="jobApplication.position" required aria-required="true"
+                            #jobPosition="ngModel"
+                            [attr.aria-invalid]="jobPosition.invalid && (jobPosition.touched || jobApplicationForm.submitted)"
+                            [attr.aria-describedby]="jobPosition.invalid && (jobPosition.touched || jobApplicationForm.submitted) ? 'jobPositionError' : null">
+                            <option value="" disabled>Select position</option>
+                            <option *ngFor="let job of displayJobs" [value]="job.careerTitle">
+                                {{ job.careerTitle }}
+                            </option>
+                        </select>
+                        <small id="jobPositionError" class="application-field-error"
+                            *ngIf="jobPosition.invalid && (jobPosition.touched || jobApplicationForm.submitted)">
+                            Select a position.
+                        </small>
+                        <small *ngIf="jobListError" class="application-field-error" role="alert">
+                            {{ jobListError }}
+                        </small>
+                    </div>
+                </div>
+
+                <div class="application-field application-field-full">
+                    <label for="jobApplicantResume">Resume / CV (PDF, DOC)</label>
+                    <input #jobResumeInput id="jobApplicantResume" class="form-control" type="file"
+                        accept=".pdf,.doc,.docx" (change)="onResumeSelected($event)">
+                </div>
+
+                <div class="application-field application-field-full">
+                    <label for="jobApplicantMessage">Cover Letter / Additional Info</label>
+                    <textarea id="jobApplicantMessage" class="form-control" name="applicantMessage" rows="4"
+                        [(ngModel)]="jobApplication.applicantMessage"
+                        placeholder="Tell us about yourself..."></textarea>
+                </div>
+
+                <p *ngIf="jobApplicationMessage" class="application-form-message"
+                    [class.application-form-error]="jobApplicationError"
+                    [class.application-form-success]="!jobApplicationError"
+                    [attr.role]="jobApplicationError ? 'alert' : 'status'" aria-live="polite">
+                    {{ jobApplicationMessage }}
+                </p>
+
+                <button type="submit" class="application-submit-button" [disabled]="isSubmittingJobApplication">
+                    <i class="bi bi-send" aria-hidden="true"></i>
+                    {{ isSubmittingJobApplication ? 'Submitting...' : 'Submit Application' }}
+                </button>
+            </form>
+
+            <form *ngIf="activeApplicationType === 'internship'" #internshipForm="ngForm"
+                (ngSubmit)="submitInternshipApplication(internshipForm, internResumeInput)" novalidate>
+                <h3 class="application-section-heading">Personal details</h3>
+                <div class="application-form-grid">
+                    <div class="application-field">
+                        <label for="internApplicantName">Full Name <span aria-hidden="true">*</span></label>
+                        <input id="internApplicantName" class="form-control" type="text" name="fullName"
+                            [(ngModel)]="internshipApplication.fullName" autocomplete="name" required
+                            aria-required="true" #internName="ngModel"
+                            [attr.aria-invalid]="internName.invalid && (internName.touched || internshipForm.submitted)"
+                            [attr.aria-describedby]="internName.invalid && (internName.touched || internshipForm.submitted) ? 'internNameError' : null">
+                        <small id="internNameError" class="application-field-error"
+                            *ngIf="internName.invalid && (internName.touched || internshipForm.submitted)">
+                            Please enter your full name.
+                        </small>
+                    </div>
+                    <div class="application-field">
+                        <label for="internApplicantEmail">Email <span aria-hidden="true">*</span></label>
+                        <input id="internApplicantEmail" class="form-control" type="email" name="email"
+                            [(ngModel)]="internshipApplication.email" autocomplete="email" required
+                            aria-required="true" #internEmail="ngModel"
+                            [attr.aria-invalid]="internEmail.invalid && (internEmail.touched || internshipForm.submitted)"
+                            [attr.aria-describedby]="internEmail.invalid && (internEmail.touched || internshipForm.submitted) ? 'internEmailError' : null">
+                        <small id="internEmailError" class="application-field-error"
+                            *ngIf="internEmail.invalid && (internEmail.touched || internshipForm.submitted)">
+                            Enter a valid email address.
+                        </small>
+                    </div>
+                    <div class="application-field">
+                        <label for="internApplicantPhone">Phone Number</label>
+                        <input id="internApplicantPhone" class="form-control" type="tel" name="phoneNumber"
+                            [(ngModel)]="internshipApplication.phoneNumber" autocomplete="tel"
+                            placeholder="01xxx xx xx xx" inputmode="numeric" pattern="[0-9]{11}"
+                            minlength="11" maxlength="11" #internPhone="ngModel"
+                            [attr.aria-invalid]="internPhone.invalid && (internPhone.touched || internshipForm.submitted)"
+                            [attr.aria-describedby]="internPhone.invalid && (internPhone.touched || internshipForm.submitted) ? 'internPhoneHelp internPhoneError' : 'internPhoneHelp'">
+                        <small id="internPhoneHelp" class="form-text">If provided, enter 11 digits.</small>
+                        <small id="internPhoneError" class="application-field-error"
+                            *ngIf="internPhone.invalid && (internPhone.touched || internshipForm.submitted)">
+                            Enter a valid 11-digit phone number.
+                        </small>
+                    </div>
+                    <div class="application-field">
+                        <label for="internAreaOfInterest">Area of interest <span aria-hidden="true">*</span></label>
+                        <select id="internAreaOfInterest" class="form-select" name="areaOfInterest"
+                            [(ngModel)]="internshipApplication.areaOfInterest" required aria-required="true"
+                            #internInterest="ngModel"
+                            [attr.aria-invalid]="internInterest.invalid && (internInterest.touched || internshipForm.submitted)"
+                            [attr.aria-describedby]="internInterest.invalid && (internInterest.touched || internshipForm.submitted) ? 'internInterestError' : null">
+                            <option value="" disabled>Select area of interest</option>
+                            <option *ngFor="let job of displayJobs" [value]="job.careerTitle">
+                                {{ job.careerTitle }}
+                            </option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <small id="internInterestError" class="application-field-error"
+                            *ngIf="internInterest.invalid && (internInterest.touched || internshipForm.submitted)">
+                            Select an area of interest.
+                        </small>
+                    </div>
+                </div>
+
+                <h3 class="application-section-heading application-section-heading-spaced">
+                    Education &amp; internship details
+                </h3>
+                <div class="application-form-grid">
+                    <div class="application-field application-field-full">
+                        <label for="internInstitutionType">Institution type <span aria-hidden="true">*</span></label>
+                        <select id="internInstitutionType" class="form-select" name="institutionType"
+                            [(ngModel)]="internshipApplication.institutionType" required aria-required="true"
+                            #internInstitutionType="ngModel"
+                            [attr.aria-invalid]="internInstitutionType.invalid && (internInstitutionType.touched || internshipForm.submitted)"
+                            [attr.aria-describedby]="internInstitutionType.invalid && (internInstitutionType.touched || internshipForm.submitted) ? 'internInstitutionTypeError' : null">
+                            <option value="" disabled>Select an option</option>
+                            <option value="College">College</option>
+                            <option value="University">University</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <small id="internInstitutionTypeError" class="application-field-error"
+                            *ngIf="internInstitutionType.invalid && (internInstitutionType.touched || internshipForm.submitted)">
+                            Select your institution type.
+                        </small>
+                    </div>
+                    <div class="application-field">
+                        <label for="internInstitutionName">Institution name <span aria-hidden="true">*</span></label>
+                        <input id="internInstitutionName" class="form-control" type="text" name="institutionName"
+                            [(ngModel)]="internshipApplication.institutionName" required aria-required="true"
+                            #internInstitution="ngModel"
+                            [attr.aria-invalid]="internInstitution.invalid && (internInstitution.touched || internshipForm.submitted)"
+                            [attr.aria-describedby]="internInstitution.invalid && (internInstitution.touched || internshipForm.submitted) ? 'internInstitutionError' : null">
+                        <small id="internInstitutionError" class="application-field-error"
+                            *ngIf="internInstitution.invalid && (internInstitution.touched || internshipForm.submitted)">
+                            Enter your institution name.
+                        </small>
+                    </div>
+                    <div class="application-field">
+                        <label for="internDepartment">Department / subject <span aria-hidden="true">*</span></label>
+                        <input id="internDepartment" class="form-control" type="text" name="department"
+                            [(ngModel)]="internshipApplication.department" required aria-required="true"
+                            #internDepartment="ngModel"
+                            [attr.aria-invalid]="internDepartment.invalid && (internDepartment.touched || internshipForm.submitted)"
+                            [attr.aria-describedby]="internDepartment.invalid && (internDepartment.touched || internshipForm.submitted) ? 'internDepartmentError' : null">
+                        <small id="internDepartmentError" class="application-field-error"
+                            *ngIf="internDepartment.invalid && (internDepartment.touched || internshipForm.submitted)">
+                            Enter your department or subject.
+                        </small>
+                    </div>
+                    <div class="application-field">
+                        <label for="internCurrentYear">Current year / semester <span aria-hidden="true">*</span></label>
+                        <input id="internCurrentYear" class="form-control" type="text" name="currentYear"
+                            [(ngModel)]="internshipApplication.currentYear" required aria-required="true"
+                            #internYear="ngModel"
+                            [attr.aria-invalid]="internYear.invalid && (internYear.touched || internshipForm.submitted)"
+                            [attr.aria-describedby]="internYear.invalid && (internYear.touched || internshipForm.submitted) ? 'internYearError' : null">
+                        <small id="internYearError" class="application-field-error"
+                            *ngIf="internYear.invalid && (internYear.touched || internshipForm.submitted)">
+                            Enter your current year or semester.
+                        </small>
+                    </div>
+                    <div class="application-field">
+                        <label for="internDuration">Preferred internship duration</label>
+                        <input id="internDuration" class="form-control" type="text" name="duration"
+                            [(ngModel)]="internshipApplication.duration">
+                    </div>
+                    <div class="application-field">
+                        <label for="internStartDate">Preferred start date</label>
+                        <input id="internStartDate" class="form-control" type="date" name="preferredStartDate"
+                            [(ngModel)]="internshipApplication.preferredStartDate">
+                    </div>
+                </div>
+
+                <div class="application-field application-field-full">
+                    <label for="internApplicantResume">Resume / CV (PDF, DOC)</label>
+                    <input #internResumeInput id="internApplicantResume" class="form-control" type="file"
+                        accept=".pdf,.doc,.docx" (change)="onInternshipResumeSelected($event)">
+                </div>
+                <div class="application-field application-field-full">
+                    <label for="internApplicantMessage">Cover Letter / Additional Info</label>
+                    <textarea id="internApplicantMessage" class="form-control" name="applicantMessage" rows="4"
+                        [(ngModel)]="internshipApplication.applicantMessage"
+                        placeholder="Tell us about yourself..."></textarea>
+                </div>
+
+                <p *ngIf="internshipValidationMessage" class="application-form-message"
+                    [class.application-form-error]="internshipValidationError"
+                    [class.application-form-success]="!internshipValidationError"
+                    [attr.role]="internshipValidationError ? 'alert' : 'status'" aria-live="polite">
+                    {{ internshipValidationMessage }}
+                </p>
+
+                <button type="submit" class="application-submit-button" [disabled]="isSubmittingInternshipApplication">
+                    <i class="bi bi-send" aria-hidden="true"></i>
+                    {{ isSubmittingInternshipApplication ? 'Submitting...' : 'Submit Application' }}
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- <div class="section">
+    <div class="container-xl container-fluid">
+
+        <div class="row mb-3 justify-content-center">
+            <div class="col-12 col-lg-8">
+                <h2 class="h2 fw-bold text-center" style="color: #414042;">Current Job Opennings</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <app-job-item *ngFor="let job of displayJobs" [job]="job"></app-job-item>
+            </div>
+        </div>
+    </div>
+</div> -->

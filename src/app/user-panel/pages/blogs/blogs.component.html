@@ -1,0 +1,136 @@
+<app-subpages-header 
+    [breadcrumb]="'Health Insight'"
+    [title]="'Health Insight'"
+    [description]="'Important health information for a healthy life'"
+    [bgImage]="'assets/images/headers/health-blog-hero.jpg'">
+</app-subpages-header>
+
+
+
+<!-- <section class="subpage-header">
+    <div class="container-xl container-fluid h-100 py-4 mb-3">
+        <app-page-intro-module [alignment]="'center'" [title]="'Health Insight'"
+            [subtitle]="'Important health information for a healthy life'"></app-page-intro-module>
+    </div>
+</section> -->
+
+
+<section class="section">
+    <div class="container-xl container-fluid">
+        <tabset type="pills" class="fs-14">
+
+
+
+            <tab class="mx-1">
+                <ng-template tabHeading>
+                    <i class="bi bi-journal-text blog-tab-icon"></i> Articles
+                    <!-- <span class="badge rounded-pill bg-success">1</span> -->
+                </ng-template>
+
+                <section class="section">
+
+                    <div class="container-xl container-fluid px-0">
+
+                        <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-2 row-cols-xl-3 row-cols-xxl-3"
+                            *ngIf="blogsData && blogsData.length > 0">
+                            <ng-container *ngFor="let blog of blogsData">
+                                <div class="col mb-4" *ngIf="!blog.hasVideo">
+                                    <app-blog-card [blog]="blog"></app-blog-card>
+                                </div>
+                            </ng-container>
+                        </div>
+
+                        <div class="text-center py-5" *ngIf="!blogsData">
+                            <div class="mb-3">
+                                <i class="fa-solid fa-face-frown fa-3x text-muted"></i>
+                            </div>
+                            <h4 class="text-muted">No blogs found!</h4>
+                        </div>
+
+
+                    </div>
+
+                </section>
+            </tab>
+
+
+
+
+
+
+
+
+
+
+            <tab class="mx-1">
+                <ng-template tabHeading>
+                    <i class="bi bi-play-btn blog-tab-icon"></i> Video Blog
+                    <span class="blog-tab-badge" *ngIf="videoCount">{{ videoCount }}</span>
+                </ng-template>
+
+                <section class="section">
+
+                    <div class="container-xl container-fluid px-0">
+                        <!-- <div class="row d-flex justify-content-center mb-5" *ngIf="selectedVideoUrl">
+                            <div class="col-12 col-lg-8">
+                                <iframe [src]="selectedVideoUrl | safe" width="100%" height="500" frameborder="0" autoplay
+                                    allowfullscreen class="rounded-4"></iframe>
+                            </div>
+                        </div> -->
+                        <div #bigPlayer class="row d-flex justify-content-center mb-5" *ngIf="selectedVideoUrl">
+                            <div class="col-12 col-lg-8">
+
+                                <!-- YouTube video -->
+                                <iframe *ngIf="selectedVideoType === 'youtube'" [src]="selectedVideoUrl | safe" width="100%"
+                                    height="500" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen
+                                    class="rounded-4">
+                                </iframe>
+
+                                <!-- Self-hosted mp4 -->
+                                <video *ngIf="selectedVideoType === 'video'" [src]="selectedVideoUrl" width="100%"
+                                    height="500" controls autoplay class="rounded-4">
+                                </video>
+
+                            </div>
+                        </div>
+
+                        <div class="row my-3" *ngIf="selectedVideoUrl">
+                            <div class="col-12">
+                                <a (click)="closeVideo()"
+                                    class="btn btn-view-all inline-flex align-items-center gap-2 fw-semibold transition-all text-decoration-none"
+                                    style="cursor: pointer;">
+                                    <i class="bi bi-chevron-left transition-transform duration-200 arrow-move me-2"></i>
+                                    <span>Watch All Videos</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-2 row-cols-xl-3 row-cols-xxl-3"
+                            *ngIf="blogsData && blogsData.length > 0">
+                            <ng-container *ngFor="let blog of blogsData">
+                                <div class="col mb-4" *ngIf="blog.hasVideo">
+                                    <app-blog-video-card [blog]="blog"
+                                        (playVideo)="handlePlayVideo($event)"></app-blog-video-card>
+                                </div>
+                            </ng-container>
+                        </div>
+
+                        <div class="text-center py-5" *ngIf="blogsData && blogsData.length === 0">
+                            <div class="mb-3">
+                                <i class="fa-solid fa-face-frown fa-3x text-muted"></i>
+                            </div>
+                            <h4 class="text-muted">No blogs found!</h4>
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+            </tab>
+
+
+
+        </tabset>
+    </div>
+</section>

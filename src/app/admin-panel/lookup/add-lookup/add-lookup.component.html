@@ -1,0 +1,232 @@
+<div class="modal-content">
+    <div class="modal-header bg-light border-bottom-0 justify-content-between align-items-center">
+        <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+        <button type="button" class="close btn btn-sm btn-danger " data-dismiss="modal" aria-label="Close"
+            (click)="lookuptbsModalRef.hide()">
+            <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="p-2">
+        <tabset>
+            <tab heading="Basic">
+                <div class="modal-body">
+                    <div class="modal-top-form-area pb-0 pt-2">
+                        <div class="col-md-12 p-4">
+                            <div class="row form-area">
+
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label for="DoctorName" class="form-label">Lookup Type</label>
+
+                                        <select class="form-control" [(ngModel)]="selectedLookupType"
+                                            (change)="changeLookupType($event)">
+
+                                            <optgroup label="About US" style="color: rebeccapurple">
+                                                <option *ngFor="let val of aboutusList" [ngValue]="val">
+                                                    {{val.lookupTypeName}}
+                                                </option>
+                                            </optgroup>
+
+                                            <!-- <optgroup label="Service & Facilities" style="color: royalblue;">
+                                                <option *ngFor="let val of servicefacilityList" [ngValue]="val">
+                                                    {{val.lookupTypeName}}
+                                            </optgroup> -->
+
+                                            <!-- <optgroup label="Notice Board" style="color: royalblue;">
+                                                <option *ngFor="let val of noticeBoardList" [ngValue]="val">
+                                                    {{val.lookupTypeName}}
+                                            </optgroup> -->
+
+                                            <!-- <optgroup label="Contacts" style="color: royalblue;">
+                                                <option *ngFor="let val of contactsList" [ngValue]="val">
+                                                    {{val.lookupTypeName}}
+                                            </optgroup> -->
+
+                                            <optgroup label="Blog" style="color: royalblue;">
+                                                <option *ngFor="let val of blogList" [ngValue]="val">
+                                                    {{val.lookupTypeName}}
+                                            </optgroup>
+
+                                            <!-- <optgroup label="Slider" style="color: royalblue;">
+                                                <option *ngFor="let val of sliderList" [ngValue]="val">
+                                                    {{val.lookupTypeName}}
+                                            </optgroup> -->
+
+                                            <!-- <optgroup label="News" style="color: royalblue;">
+                                                <option *ngFor="let val of sliderList" [ngValue]="val">
+                                                    {{val.lookupTypeName}}
+                                            </optgroup> -->
+
+                                            <!-- <optgroup label="Others">
+                                                <option> Add Others</option>
+                                            </optgroup> -->
+
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-10">
+                                    <div class="mb-3">
+                                        <label for="DoctorName" class="form-label">Lookup Title</label>
+                                        <input type="text" class="form-control" id="exampleFormControlInput1"
+                                            [(ngModel)]="lookupObject.lookupTitle" placeholder="">
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="mb-3">
+                                        <label for="DoctorName" class="form-label">Order No</label>
+                                        <input type="number" class="form-control" [(ngModel)]="lookupObject.orderNo"
+                                            placeholder="">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div>
+                                        <label for="Details" class="form-label">Short Description</label>
+                                        <editor [init]="dischargeTinyMceSettings"
+                                            [(ngModel)]="lookupObject.shortDescription">
+                                        </editor>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div>
+                                        <label for="Details" class="form-label">Description</label>
+                                        <editor [init]="dischargeTinyMceSettings"
+                                            [(ngModel)]="lookupObject.lookupDescription">
+                                        </editor>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                            <div class="col-md-12 p-4 pt-0 pb-0">
+                            <div class="row">
+                                <div class="col-md-3" *ngIf="jobLookupId !== 37">
+                                    <div class="company-pic">
+                                        <div class="com-pi-inner">
+                                            <img *ngIf="!lookupObject.photo" src="assets/images/hematoloy.jpg"
+                                                alt="Photo">
+                                            <img *ngIf="lookupObject.photo" [src]="lookupObject.photo">
+                                        </div>
+                                        <button class="upload-image btn btn-info">
+                                            <span>Upload Image</span>
+                                            <input type="file" class="form-control" id="" placeholder="">
+                                            <input (change)="fileChangeEvent($event)" accept=".png,.jpeg,.webp,.jpg"
+                                                type="file" class="form-control" id="" placeholder="" />
+
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox"
+                                            [(ngModel)]="lookupObject.activeStatus" id="flexCheckDefault">
+                                        <label class="form-check-label" for="flexCheckDefault">
+                                            Active Status
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label for="imageAltText" class="form-label mb-1">Image Alt Text</label>
+                                        <input type="text" id="imageAltText" class="form-control"
+                                            [(ngModel)]="lookupObject.imageAltText" placeholder="">
+                                    </div>
+                                </div>
+
+                                <ng-container *ngIf="jobLookupId == 36">
+                                    <div class="col-md-6 mt-3 pt-2">
+                                        <div class="form-check mb-3 border p-2 pl-borderr-2">
+                                            <input class="form-check-input" type="checkbox" value="" id="PromoFlag"
+                                                [(ngModel)]="lookupObject.promoFlag">
+                                            <label class="form-check-label " for="PromoFlag">
+                                                Promo Flag
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="Email" class="form-label">Promo End Date</label>
+                                            <input type="text" placement="top" placeholder="Date..."
+                                                class="form-control" bsDatepicker [(ngModel)]="lookupObject.promoEnd">
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+                <div class="modal-footer footer-custom border-top-0">
+                    <button type="button" class="btn btn-primary" (click)="onSave()">Save</button>
+                    <button type="button" class="btn btn-danger" (click)="lookuptbsModalRef.hide()">Close</button>
+                </div>
+
+
+            </tab>
+            <ng-container *ngIf="jobLookupId == 37 || jobLookupId == 36">
+                <tab heading="Details">
+                    <div class="modal-body">
+                        <div class="modal-top-form-area pb-0 pt-2">
+                            <div class="col-md-12 p-4">
+                                <div class="row form-area">
+
+                                    <div class="col-md-12">
+                                        <div class="mb-3">
+                                            <label for="DoctorName" class="form-label">Employee Department</label>
+                                            <input type="text" class="form-control" id="exampleFormControlInput1"
+                                                [(ngModel)]="lookupObject.department">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="DoctorName" class="form-label">Job Address</label>
+                                            <input type="text" class="form-control" id="exampleFormControlInput1"
+                                                [(ngModel)]="lookupObject.address">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="DoctorName" class="form-label">Job Type</label>
+                                            <input type="text" class="form-control" id="exampleFormControlInput1"
+                                                [(ngModel)]="lookupObject.jobType">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="DoctorName" class="form-label">Circular Publishing Date</label>
+                                        <input type="text" placeholder="Select A Date" class="form-control" bsDatepicker
+                                            [(ngModel)]="lookupObject.publishedDate">
+
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="DoctorName" class="form-label">Application Deadline</label>
+                                        <input type="text" placeholder="Select A Date" class="form-control" bsDatepicker
+                                            [(ngModel)]="lookupObject.deadline">
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer footer-custom border-top-0">
+                        <button type="button" class="btn btn-primary" (click)="onSave()">Save</button>
+                        <button type="button" class="btn btn-danger" (click)="lookuptbsModalRef.hide()">Close</button>
+                    </div>
+
+
+                </tab>
+
+            </ng-container>
+
+        </tabset>
+    </div>
+
+</div>

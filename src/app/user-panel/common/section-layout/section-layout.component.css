@@ -1,0 +1,117 @@
+/* --- Wrapper & Background --- */
+.section-wrapper {
+  /* Uses your theme variables for the background */
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: background-color 0.3s ease;
+}
+
+/* --- Glassmorphism Container --- */
+.glass-container {
+  /* background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(var(--primary-color-rgb), 0.16) 10%,
+    rgba(var(--secondary-color-rgb), 0.2) 100%
+  ); */
+  background: linear-gradient(135deg, rgba(var(--secondary-color-rgb), 0.05) 0%, rgba(var(--secondary-color-rgb), 0.15) 100%);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-20);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+/* Dark Mode Glass Container */
+:host-context(.dark-mode) .glass-container {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 26, 36, 0.68) 0%,
+    rgba(var(--primary-color-rgb), 0.18) 55%,
+    rgba(var(--secondary-color-rgb), 0.12) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* --- Typography --- */
+.title-all {
+  font-size: var(--fs-40);
+  color: var(--dark-color);
+  letter-spacing: -0.5px;
+}
+
+.subtitle-text {
+  color: var(--muted-text-color);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Accent Bar (The smooth blend) --- */
+.title-accent-bar {
+  width: 60px;
+  height: 5px; /* Reduced to match the screenshot better */
+  border-radius: var(--radius-5);
+  /* Smooth blend from Primary Blue to Secondary Orange */
+  background: linear-gradient(
+    90deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 100%
+  );
+}
+
+/* --- Action Button Slot --- */
+.view-all-btn {
+  /* Using your secondary color (orange) for the gradient */
+  background: linear-gradient(
+    135deg,
+    var(--secondary-color) 0%,
+    rgba(var(--secondary-color-rgb), 0.85) 100%
+  );
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-10);
+  padding: 12px 32px;
+  font-weight: var(--fw-500);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(var(--secondary-color-rgb), 0.3);
+}
+
+.view-all-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(var(--secondary-color-rgb), 0.4);
+  color: #ffffff;
+}
+
+/* Arrow Animation */
+.arrow-move {
+  transition: transform 0.2s ease-in-out;
+}
+
+.view-all-btn:hover .arrow-move {
+  transform: translateX(4px);
+}
+
+
+.section-btn {
+    display: flex;
+    /* min-height: 40px; */
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    padding: 15px 30px;
+    border-radius: 10px;
+    background-color: #ef8063;
+    color: #623e35;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all linear .3s;
+    min-width: 250px;
+}

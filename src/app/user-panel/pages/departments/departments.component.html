@@ -1,0 +1,124 @@
+<app-subpages-header 
+    [breadcrumb]="'Our Departments'"
+    [title]="'Our Departments'"
+    [description]="'We provide specialized medical care across multiple departments, supported by experienced doctors, modern facilities, and advanced treatment methods to ensure comprehensive healthcare services for all patients.'"
+    [bgImage]="'assets/images/headers/department-banner.webp'">
+</app-subpages-header>
+
+
+<div class="section">
+    <div class="container-xl container-fluid mb-3 mb-lg-4">
+        <div class="row">
+            <div class="col-12">
+                <app-page-intro-module 
+                    [alignment]="'center'"
+                    [label]="'Our Departments'" 
+                    [title]="'Specialized Departments for Advanced Treatment'"
+                    [subtitle]="'We provide specialized medical care across multiple departments, supported by experienced doctors, modern facilities, and advanced treatment methods to ensure comprehensive healthcare services for all patients.'"
+                ></app-page-intro-module>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-xl container-fluid px-0 mb-5">
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-10">
+                <app-search-bar
+                    (onSearch)="handleSearchEvent($event)"
+                ></app-search-bar>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="department-list-section">
+        <div class="container-xl container-fluid">
+            <div class="row d-flex justify-content-center">
+                <div class="col-md-10">
+                    <app-department-card 
+                        title="Orthopedic & Joint Care"
+                        shortDescription="Comprehensive Treatment For Bone, Joint, Spine, And Musculoskeletal Conditions, Including Trauma, Fractures, And Joint Replacement."
+                        icon="bi-box"
+                        image="assets/images/departments/department-image.jpg">
+                    </app-department-card>
+                    <app-department-card 
+                        title="Orthopedic & Joint Care"
+                        shortDescription="Comprehensive Treatment For Bone, Joint, Spine, And Musculoskeletal Conditions, Including Trauma, Fractures, And Joint Replacement."
+                        icon="bi-box"
+                        image="assets/images/departments/department-image.jpg">
+                    </app-department-card>
+                    <app-department-card 
+                        title="Orthopedic & Joint Care"
+                        shortDescription="Comprehensive Treatment For Bone, Joint, Spine, And Musculoskeletal Conditions, Including Trauma, Fractures, And Joint Replacement."
+                        icon="bi-box"
+                        image="assets/images/departments/department-image.jpg">
+                    </app-department-card>
+                    <app-department-card 
+                        title="Orthopedic & Joint Care"
+                        shortDescription="Comprehensive Treatment For Bone, Joint, Spine, And Musculoskeletal Conditions, Including Trauma, Fractures, And Joint Replacement."
+                        icon="bi-box"
+                        image="assets/images/departments/department-image.jpg">
+                    </app-department-card>
+                    <app-department-card 
+                        title="Orthopedic & Joint Care"
+                        shortDescription="Comprehensive Treatment For Bone, Joint, Spine, And Musculoskeletal Conditions, Including Trauma, Fractures, And Joint Replacement."
+                        icon="bi-box"
+                        image="assets/images/departments/department-image.jpg">
+                    </app-department-card>
+                    <app-department-card 
+                        title="Orthopedic & Joint Care"
+                        shortDescription="Comprehensive Treatment For Bone, Joint, Spine, And Musculoskeletal Conditions, Including Trauma, Fractures, And Joint Replacement."
+                        icon="bi-box"
+                        image="assets/images/departments/department-image.jpg">
+                    </app-department-card>
+                    <app-department-card 
+                        title="Orthopedic & Joint Care"
+                        shortDescription="Comprehensive Treatment For Bone, Joint, Spine, And Musculoskeletal Conditions, Including Trauma, Fractures, And Joint Replacement."
+                        icon="bi-box"
+                        image="assets/images/departments/department-image.jpg">
+                    </app-department-card>
+                    <app-department-card 
+                        title="Orthopedic & Joint Care"
+                        shortDescription="Comprehensive Treatment For Bone, Joint, Spine, And Musculoskeletal Conditions, Including Trauma, Fractures, And Joint Replacement."
+                        icon="bi-box"
+                        image="assets/images/departments/department-image.jpg">
+                    </app-department-card>
+                    <app-department-card 
+                        title="Orthopedic & Joint Care"
+                        shortDescription="Comprehensive Treatment For Bone, Joint, Spine, And Musculoskeletal Conditions, Including Trauma, Fractures, And Joint Replacement."
+                        icon="bi-box"
+                        image="assets/images/departments/department-image.jpg">
+                    </app-department-card>
+                    <app-department-card 
+                        title="Orthopedic & Joint Care"
+                        shortDescription="Comprehensive Treatment For Bone, Joint, Spine, And Musculoskeletal Conditions, Including Trauma, Fractures, And Joint Replacement."
+                        icon="bi-box"
+                        image="assets/images/departments/department-image.jpg">
+                    </app-department-card>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<section class="section">
+    <div class="container-xl container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <app-package-section
+                    [label]="'Health Packages'"
+                    [title]="'Comprehensive Check-Ups for a Healthier Life'"
+                    [subtitle]="'Our health packages are designed to support early detection, prevention, and overall well-being through accurate diagnostics and expert medical consultation.'"
+                    [link]="'/packages'"
+                ></app-package-section>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Hotline -->
+<app-hotline-cta></app-hotline-cta>

@@ -1,0 +1,188 @@
+/* ========================================================
+   GLOBAL COMPONENT DECORATORS
+=========================================================== */
+.doctor-card {
+    border-radius: var(--radius-15);
+    /* background-color: var(--bg-color); */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+.specialty-chip-container{
+    top: 10px;
+    left: 10px;
+}
+/* ========================================================
+   IMAGE & TOP OVERLAY STRUCTURAL CONTAINER
+=========================================================== */
+.doctor-image-container {
+    position: relative;
+    height: 208px;
+    /* equivalent to h-52 */
+    background: linear-gradient(135deg,
+            rgba(44, 136, 173, 0.1),
+            rgba(40, 167, 69, 0.05));
+}
+
+.object-cover {
+    object-fit: cover;
+}
+
+.group-hover-scale {
+    transform: scale(1);
+}
+
+.doctor-card:hover .group-hover-scale {
+    transform: scale(1.05);
+}
+
+.image-fade-overlay {
+    height: 40%;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.85), transparent);
+}
+
+/* ========================================================
+   BADGES & FLOATING LABELS
+=========================================================== */
+.specialty-chip {
+    background-color: var(--info-color);
+    color: var(--gray-100);
+    backdrop-filter: blur(4px);
+}
+
+.onilne-doc-chip{
+    color: var(--info-color)!important;
+    background-color: #E6E8E8!important;
+    border: 1px solid var(--info-color);
+    max-width: 75px;
+}
+
+.metrics-badge {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.clock-icon-sz {
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+/* ========================================================
+   TYPOGRAPHY SPECIFICS
+=========================================================== */
+.doctor-name {
+    font-size: var(--fs-16);
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+.doctor-card:hover .group-hover-text-primary {
+    color: var(--info-color) !important;
+}
+
+.text-muted-meta {
+    color: var(--gray-600);
+}
+
+.border-light-dim {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.doctor-position{
+    font-size: var(--fs-14);
+    color: #627384;
+}
+
+.doctor-experience{
+    font-size: 0.7rem;
+}
+
+.fs-14 {
+    font-size: var(--fs-14);
+}
+/* ========================================================
+   ACTION CONTROLS & INTERACTION BUTTONS
+=========================================================== */
+.btn-details {
+    background-color: var(--info-color);
+    color: #ffffff;
+    border: none;
+}
+
+.btn-details:hover {
+    background-color: #236d8c;
+    color: #ffffff;
+}
+
+.group-hover-arrow {
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.doctor-card:hover .group-hover-arrow {
+    transform: translateX(4px);
+}
+
+/* ========================================================
+   DARK THEME SPECIFIC IMPLEMENTATION
+=========================================================== */
+:host-context(.dark-mode) .doctor-card {
+    background-color: #0b151e !important;
+    border: 1px solid #1a2733 !important;
+}
+
+:host-context(.dark-mode) .doctor-card:hover {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4) !important;
+    border-color: #243547 !important;
+}
+
+:host-context(.dark-mode) .image-fade-overlay {
+    background: linear-gradient(to top, rgba(11, 21, 30, 0.9), transparent);
+}
+
+:host-context(.dark-mode) .specialty-chip {
+    /* background-color: rgba(0, 212, 255, 0.2); */
+    color: #ffffff;
+    /* border: 1px solid rgba(0, 212, 255, 0.3); */
+}
+
+:host-context(.dark-mode) .doctor-name {
+    color: #ffffff;
+}
+
+:host-context(.dark-mode) .doctor-card:hover .group-hover-text-primary {
+    color: #00d4ff !important;
+}
+
+:host-context(.dark-mode) .text-muted-meta {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+:host-context(.dark-mode) .metrics-badge {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+:host-context(.dark-mode) .border-light-dim {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+:host-context(.dark-mode) .currency-amount {
+    color: var(--primary-color) !important;
+}
+
+:host-context(.dark-mode) .btn-details {
+    background-color: var(--primary-color);
+    color: white;
+    /* border: 1px solid rgba(0, 212, 255, 0.2); */
+}
+
+:host-context(.dark-mode) .btn-details:hover {
+    background-color: var(--info-color);
+    color: white;
+    /* border-color: var(--primary-color); */
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}

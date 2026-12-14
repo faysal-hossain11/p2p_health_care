@@ -1,0 +1,203 @@
+<div class="all-wrapper-dashboard">
+  <div class="row flex-column flex-lg-row block-dashboard">
+    <div class="col-12">
+      <form (ngSubmit)="onSave()">
+        <div class="card">
+          <div class="card-header border-bottom d-flex justify-content-between align-items-center">
+            <h3 class="h3 fw-bold mb-0">Our Objectives</h3>
+            <div class="d-flex align-items-center justify-content-end gap-2 action-btn-group">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                [disabled]="!this.lookupObject.id"
+                (click)="removeLookup()"
+              >
+                <i class="fa-solid fa-trash"></i> Remove Objectives
+              </button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-5">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="company-pic" [class.green-border]="lookupObject?.mediaType == 'image'">
+                      <div class="com-pi-inner">
+                        <img
+                          *ngIf="!lookupObject.photo"
+                          src="assets/images/img-placeholder.png"
+                          alt="Photo"
+                        />
+                        <img *ngIf="lookupObject.photo" [src]="lookupObject.photo" />
+
+                        <div class="com-image-wrapper">
+                          <label
+                            class="image-dropzone"
+                            [class.drag-active]="isDragging"
+                            (dragover)="onDragOver($event)"
+                            (dragleave)="onDragLeave($event)"
+                            (drop)="onDrop($event)"
+                          >
+                            <div class="dropzone-content">
+                              <div class="dropzone-title">Drag & Drop Image</div>
+                              <div class="dropzone-subtitle">or click to upload</div>
+                            </div>
+
+                            <input
+                              #objectivesFileInput
+                              type="file"
+                              class="dropzone-input"
+                              (change)="fileChangeEvent($event)"
+                              accept=".png,.jpeg,.webp,.jpg"
+                            />
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="divider"> 
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="icon-area mt-3 p-3 border rounded-3 shadow-sm" [class.green-border]="lookupObject?.mediaType == 'icon'">
+                            <label class="form-label">Add Icon</label>
+                            
+                            <div class="mb-2">
+                                <div class="icon-preview p-2 me-3" style="font-size: 50px; min-width: 50px; text-align: center;">
+                                    <i [class]="lookupObject.icon"></i>
+                                </div>
+                                <input type="text" class="form-control" name="icon" [(ngModel)]="lookupObject.icon" 
+                                    (input)="extractIconClass($event)"
+                                    placeholder="Paste icon code or class (e.g. fa-solid fa-house)">
+                            </div>
+                            <small class="text-muted">Paste your icon tag (e.g. &lt;i class="fa-solid fa-house"&gt;&lt;/i&gt;)</small>
+                        </div>
+                    </div>
+                </div>
+
+              </div>
+
+              <div class="col-md-7">
+                <div class="row">
+                  <div class="col-md-10">
+                    <div class="mb-3">
+                      <label for="lookupTitle" class="form-label">Lookup Title <span class="text-danger">*</span></label>
+                      <input
+                        type="text"
+                        name="lookupTitle"
+                        required
+                        class="form-control form-control-sm rounded"
+                        id="lookupTitle"
+                        [(ngModel)]="lookupObject.lookupTitle"
+                        #lookupTitle="ngModel"
+                        placeholder="Enter the title"
+                        [class.is-invalid]="lookupTitle.invalid && (lookupTitle.dirty || lookupTitle.touched)"
+                      />
+                      <div
+                        class="invalid-feedback"
+                        *ngIf="lookupTitle.invalid && (lookupTitle.dirty || lookupTitle.touched)"
+                      >
+                        Lookup Title is required.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-2">
+                    <div class="mb-3">
+                      <label class="form-label">Order No</label>
+                      <input
+                        type="number"
+                        name="orderNo"
+                        steps="1"
+                        min="0"
+                        class="form-control form-control-sm rounded"
+                        [(ngModel)]="lookupObject.orderNo"
+                        placeholder=""
+                      />
+                    </div>
+                  </div>
+
+                  <div class="col-md-12">
+                    <div class="mb-3">
+                      <label class="form-label">Short Description <span class="text-danger">*</span></label>
+                      <editor
+                        name="shortDescription"
+                        required
+                        #shortDesc="ngModel"
+                        [init]="dischargeTinyMceSettings"
+                        [(ngModel)]="lookupObject.shortDescription"
+                      ></editor>
+                      <div
+                        class="text-danger small mt-1"
+                        *ngIf="shortDesc.invalid && (shortDesc.dirty || shortDesc.touched)"
+                      >
+                        Short Description is required.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12">
+                    <div class="mb-3">
+                      <label class="form-label">Description</label>
+                      <editor
+                        name="lookupDescription"
+                        [init]="dischargeTinyMceSettings"
+                        [(ngModel)]="lookupObject.lookupDescription"
+                      ></editor>
+                    </div>
+                  </div>
+
+                  
+                </div>
+
+                <div class="row align-items-end">
+                  <div class="col-md-4">
+                      <div class="mb-3 mb-md-0">
+                          <label class="form-label">Media Type <span class="text-danger">*</span></label>
+                          <select class="form-select form-select-sm" 
+                                  [(ngModel)]="lookupObject.mediaType" 
+                                  name="mediaType">
+                              <option value="icon">Show Icon</option>
+                              <option value="image">Show Image</option>
+                          </select>
+                      </div>
+                  </div>
+
+                  <div class="col-md-8">
+                      <div class="form-check form-switch">
+                          <input 
+                              class="form-check-input mt-1"
+                              name="activeStatus"
+                              [(ngModel)]="lookupObject.activeStatus" 
+                              type="checkbox" 
+                              role="switch" 
+                              id="switchCheckChecked"
+                              style="font-size: 16px;"
+                          >
+                          <label class="form-check-label" for="switchCheckChecked">Active Status</label>
+                      </div>
+                  </div>
+              </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer d-flex justify-content-end gap-3">
+            <button type="button" class="btn btn-outline-warning" style="min-width: 150px" (click)="makeFormEmpty()">
+                <i class="fa-solid fa-arrow-rotate-left"></i>
+                Reset Forms
+            </button>
+            <button type="submit" class="btn btn-primary" style="min-width: 150px">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,108 @@
+<div class="modal-content">
+    <div class="modal-header bg-light border-bottom-0 justify-content-between align-items-center">
+      <h4 class="modal-title" id="exampleModalLabel">{{title}}</h4>
+      <button type="button" class="close btn btn-sm btn-danger" data-dismiss="modal" aria-label="Close" (click)="userbsModalRef.hide()">
+        <i class="fas fa-arrow-left"></i> </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-top-form-area pb-0 pt-2">
+        <div class="row">
+            <div class="col-md-4 mb-3 mb-md-0">
+                <div class="card shadow-sm profile-card">
+                    <div class="card-header">
+                     <h6 class="text-center mb-0 text-dark">Profile Picture</h6>
+                    </div>
+                    <div class="card-body">
+                         <img src="assets/images/avr.png" alt="" class="mx-auto rounded-circle w-75 h-75 d-block"> 
+                         <div class="d-flex">
+                             <div class='file-input'>
+                                 <input type='file' class="form-control form-control-sm">
+                                 <!-- <span class='button'>Choose</span> -->
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+              <form [formGroup]="form"> 
+                <div class="form-group mb-3">
+                  <label class="form-label" for="inputUserId">User ID</label>
+                  <input type="text" class="form-control form-control-sm" [(ngModel)]="userObject.userId" formControlName="userId" value="userId" [class.is-invalid]="checkValidation('userId')">
+                  <span *ngIf="errorCheck('userId', 'required')"class="text-danger err-msg">User name required</span>
+                </div>
+                <div class="form-group mb-3">
+                  <label class="form-label" for="inputName">User Name</label>
+                  <input type="text" class="form-control form-control-sm" [(ngModel)]="userObject.userName" formControlName="userName" value="userName" [class.is-invalid]="checkValidation('userName')">
+                  <div class="error-group" *ngIf="checkValidation('userName')">
+                    <span *ngIf="errorCheck('userName', 'required')"class="text-danger err-msg">User name required</span>
+                    <span *ngIf="errorCheck('userName', 'minlength')"class="text-danger err-msg">User name must contain atleast 3 characters</span>
+                    <span *ngIf="errorCheck('userName', 'userNameTaken')" class="text-danger err-msg">This User Name is already taken.</span>
+                  </div>
+                </div>
+                <div class="form-group mb-3">
+                  <label class="form-label" for="inputLastName">Full Name</label>
+                  <input type="text" class="form-control form-control-sm" [(ngModel)]="userObject.fullName" formControlName="fullName">
+                </div>
+                <div class="form-group mb-3">
+                  <label class="form-label" for="exampleInputEmail1">Email address</label>
+                  <input type="email" class="form-control form-control-sm" [(ngModel)]="userObject.userEmail" formControlName="email" [class.is-invalid]="checkValidation('email')">
+                  <!-- email errors -->
+                    <div class="error-group" *ngIf="checkValidation('email')">
+                      <span *ngIf="errorCheck('email', 'email') || errorCheck('email', 'pattern')" class="text-danger err-msg">Please enter a valid email.</span>
+                    </div>
+                </div>
+                <!-- <div class="form-group mb-3">
+                  <label class="form-label" for="exampleInputEmail1">Job Role</label>
+                  <input type="text" class="form-control form-control-sm" [(ngModel)]="userObject.userJobTitle" formControlName="userJobTitle">
+                </div> -->
+              <!-- Password -->
+                <div class="form-group mb-3" *ngIf="!userObject.id">
+                  <label class="form-label" for="exampleInputPassword1">Password</label>
+                  <input type="password" class="form-control form-control-sm" 
+                  [(ngModel)]="userObject.password" 
+                  formControlName="password" 
+                  [class.is-invalid]="checkValidation('password')"
+                 
+                  required
+                  value="password">
+                  <!-- Password error -->
+                  <div class="error-group" *ngIf="checkValidation('password')">
+                    <span *ngIf="errorCheck('password', 'required')"class="text-danger err-msg">Enter Password</span>
+                    <span *ngIf="errorCheck('password', 'minlength')"class="text-danger err-msg">Password must contain 6 characters least!</span>
+                  </div>
+                </div>
+                <div class="form-group mb-3" *ngIf="!userObject.id">
+                  <label class="form-label" for="confirmPassword">Confirm Password</label>
+                  <input
+                    type="password"
+                    class="form-control form-control-sm"
+                    [(ngModel)]="userObject.confirmPassword"
+                    formControlName="confirmPassword"
+                    [class.is-invalid]="checkValidation('confirmPassword')"
+                  />
+                  <div class="error-group" *ngIf="checkValidation('confirmPassword')">
+                    <span *ngIf="errorCheck('confirmPassword', 'required')" class="text-danger err-msg">Confirm Password is required.</span>
+                    <span *ngIf="errorCheck('confirmPassword', 'mismatch')" class="text-danger err-msg">Passwords do not match.</span>
+                  </div>
+                </div>
+              
+                <div class="col-md-6">
+                  <div class="form-check" style="cursor: pointer;">
+                    <input class="form-check-input" type="checkbox" id="activeStatus" [(ngModel)]="userObject.activeStatus" formControlName="activeStatus">
+                    <label class="form-label" class="form-check-label" for="activeStatus">
+                      Active Status
+                    </label>
+                  </div>
+                </div>
+              </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer bg-light footer-custom border-top-0">
+        <button type="button" class="btn btn-outline-danger border-0 me-3 fw-bold px-4" (click)="userbsModalRef.hide()">Close</button>
+        <button type="button" class="btn btn-primary save-btn" (click)="onSave()">Save</button>
+    </div>
+  </div>

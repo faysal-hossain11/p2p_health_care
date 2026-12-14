@@ -1,0 +1,290 @@
+{
+    "catergories": [
+        {
+            "id": 0,
+            "order": 0,
+            "name": "All Categories",
+            "thumbnail": "",
+            "cat_description": "",
+            "slug": "",
+            "isActive": true
+        },
+        {
+            "id": 1,
+            "order": 1,
+            "name": "Diabetes",
+            "thumbnail": "",
+            "cat_description": "",
+            "slug": "",
+            "isActive": true
+        },
+        {
+            "id": 2,
+            "order": 2,
+            "name": "Thyroid",
+            "thumbnail": "",
+            "cat_description": "",
+            "slug": "",
+            "isActive": true
+        },
+        {
+            "id": 3,
+            "order": 3,
+            "name": "Heart disease",
+            "thumbnail": "",
+            "cat_description": "",
+            "slug": "",
+            "isActive": true
+        },
+        {
+            "id": 4,
+            "order": 4,
+            "name": "Nutrition",
+            "thumbnail": "",
+            "cat_description": "",
+            "slug": "",
+            "isActive": true
+        },
+        {
+            "id": 5,
+            "order": 5,
+            "name": "General health",
+            "thumbnail": "",
+            "cat_description": "",
+            "slug": "",
+            "isActive": true
+        },
+        {
+            "id": 6,
+            "order": 6,
+            "name": "Kidney",
+            "thumbnail": "",
+            "cat_description": "",
+            "slug": "",
+            "isActive": true
+        }
+    ],
+    "blogs": [
+        {
+            "id": 1,
+            "blogId": 1,
+            "order": 1,
+            "category_id": 1,
+            "category": "Diabetes",
+            "thumbnail": "",
+            "bannerImg": "assets/images/departments/department-image.jpg",
+            "icon": "",
+            "title": "The importance of regular check-ups in preventing diabetes",
+            "short_desc": "Diabetes is a silent killer. Regular blood sugar testing can keep you informed and healthy.",
+            "banner_desc": "",
+            "isActive": true,
+            "hasVideo": false,
+            "publish_date": "2026-04-01",
+            "authorImg": "",
+            "authorName": "",
+            "slug": "the-importance-of-regular-check-ups-in-preventing-diabetes",
+            "content": [
+                {
+                    "id": 1,
+                    "order": 1,
+                    "img": "",
+                    "title": "",
+                    "description": [
+                        {
+                            "img": "",
+                            "para": "Proper healthcare is our basic human right. Every patient deserves to be treated with care and respect. My own experience, and yours, compelled me to imagine health centers in Bangladesh where professionalism, expertise, and trust between physician and patient are not luxuries of the lucky few, but rights and realities for every citizen."
+                        }
+                    ],
+                    "list": [],
+                    "link": ""
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "blogId": 2,
+            "order": 2,
+            "category_id": 2,
+            "category": "Thyroid",
+            "thumbnail": "",
+            "bannerImg": "assets/images/departments/department-image.jpg",
+            "icon": "",
+            "title": "Thyroid problems: symptoms and tests",
+            "short_desc": "Thyroid hormone imbalance can cause many physical problems. Know when to get tested.",
+            "banner_desc": "",
+            "isActive": true,
+            "hasVideo": false,
+            "publish_date": "2026-03-25",
+            "authorImg": "",
+            "authorName": "",
+            "slug": "thyroid-problems-symptoms-and-tests",
+            "content": [
+                {
+                    "id": 1,
+                    "order": 1,
+                    "img": "",
+                    "title": "",
+                    "description": [],
+                    "list": [],
+                    "link": ""
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "blogId": 3,
+            "order": 3,
+            "category_id": 3,
+            "category": "Heart disease",
+            "thumbnail": "",
+            "bannerImg": "assets/images/departments/department-image.jpg",
+            "icon": "",
+            "title": "Lipid profile test for heart protection",
+            "short_desc": "Knowing your cholesterol levels is the first step in preventing heart disease.",
+            "banner_desc": "",
+            "isActive": true,
+            "hasVideo": false,
+            "publish_date": "2026-03-18",
+            "authorImg": "",
+            "authorName": "",
+            "slug": "lipid-profile-test-for-heart-protection",
+            "content": [
+                {
+                    "id": 1,
+                    "order": 1,
+                    "img": "",
+                    "title": "",
+                    "description": [],
+                    "list": [],
+                    "link": ""
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "blogId": 4,
+            "order": 4,
+            "category_id": 4,
+            "category": "Nutrition",
+            "thumbnail": "",
+            "bannerImg": "assets/images/departments/department-image.jpg",
+            "icon": "",
+            "title": "Vitamin D deficiency: Why is it important?",
+            "short_desc": "Vitamin D deficiency is a common problem in Bangladesh. Know its symptoms and solutions.",
+            "banner_desc": "",
+            "isActive": true,
+            "hasVideo": false,
+            "publish_date": "2026-03-10",
+            "authorImg": "",
+            "authorName": "",
+            "slug": "vitamin-d-deficiency-why-is-it-important",
+            "content": [
+                {
+                    "id": 1,
+                    "order": 1,
+                    "img": "",
+                    "title": "",
+                    "description": [
+                        {
+                            "img": "",
+                            "para": "Proper healthcare is our basic human right. Every patient deserves to be treated with care and respect. My own experience, and yours, compelled me to imagine health centers in Bangladesh where professionalism, expertise, and trust between physician and patient are not luxuries of the lucky few, but rights and realities for every citizen."
+                        }
+                    ],
+                    "list": [],
+                    "link": ""
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "blogId": 5,
+            "order": 5,
+            "category_id": 5,
+            "category": "General health",
+            "thumbnail": "",
+            "bannerImg": "assets/images/departments/department-image.jpg",
+            "icon": "",
+            "title": "Why is regular health check-ups important?",
+            "short_desc": "You should get a complete health checkup at least once a year. Find out why it could save your life.",
+            "banner_desc": "",
+            "isActive": false,
+            "hasVideo": false,
+            "publish_date": "2026-03-05",
+            "authorImg": "",
+            "authorName": "",
+            "slug": "why-is-regular-health-check-ups-important",
+            "content": [
+                {
+                    "id": 1,
+                    "order": 1,
+                    "img": "",
+                    "title": "",
+                    "description": [
+                        {
+                            "img": "",
+                            "para": "Proper healthcare is our basic human right. Every patient deserves to be treated with care and respect. My own experience, and yours, compelled me to imagine health centers in Bangladesh where professionalism, expertise, and trust between physician and patient are not luxuries of the lucky few, but rights and realities for every citizen."
+                        }
+                    ],
+                    "list": [],
+                    "link": ""
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "blogId": 6,
+            "order": 6,
+            "category_id": 6,
+            "category": "Kidney",
+            "thumbnail": "",
+            "bannerImg": "assets/images/departments/department-image.jpg",
+            "icon": "",
+            "title": "what-to-do-to-keep-your-kidneys-healthy",
+            "short_desc": "Awareness and regular checkups are essential to prevent kidney disease.",
+            "banner_desc": "",
+            "isActive": false,
+            "hasVideo": false,
+            "publish_date": "2026-02-28",
+            "authorImg": "",
+            "authorName": "",
+            "slug": "what-to-do-to-keep-your-kidneys-healthy",
+            "content": [
+                {
+                    "id": 1,
+                    "order": 1,
+                    "img": "",
+                    "title": "",
+                    "description": [
+                        {
+                            "img": "",
+                            "para": "Proper healthcare is our basic human right. Every patient deserves to be treated with care and respect. My own experience, and yours, compelled me to imagine health centers in Bangladesh where professionalism, expertise, and trust between physician and patient are not luxuries of the lucky few, but rights and realities for every citizen."
+                        }
+                    ],
+                    "list": [],
+                    "link": ""
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "blogId": 7,
+            "order": 7,
+            "category_id": 6,
+            "category": "Kidney",
+            "thumbnail": "",
+            "bannerImg": "assets/images/departments/department-image.jpg",
+            "icon": "",
+            "title": "Health Awareness Video",
+            "short_desc": "",
+            "banner_desc": "",
+            "isActive": true,
+            "hasVideo": true,
+            "videoLink" : "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            "publish_date": "1/4/2026",
+            "authorImg": "",
+            "authorName": "",
+            "slug": "",
+            "content": []
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+.doctor-section-state {
+	min-height: 180px;
+}
+
+.doctor-carousel {
+	margin: 0 -0.5rem;
+}
+
+.doctor-slide {
+	height: auto;
+}
+
+.doctor-carousel ::ng-deep .slick-list {
+	padding: 0.25rem 0;
+}
+
+.doctor-carousel ::ng-deep .slick-slide > div {
+	height: 100%;
+}
+
+@media (max-width: 575.98px) {
+	.doctor-carousel {
+		margin: 0;
+	}
+
+	.doctor-slide {
+		padding-right: 0.25rem !important;
+		padding-left: 0.25rem !important;
+	}
+}

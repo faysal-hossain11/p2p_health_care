@@ -1,0 +1,210 @@
+.body-login {
+    /* background-image: radial-gradient(rgba(255, 0, 0, 0.3), rgba(255, 0, 0, 0) 40vw), radial-gradient(rgba(0, 128, 0, 0.3), rgba(0, 128, 0, 0) 40vw), radial-gradient(rgba(0, 0, 255, 0.3), rgba(0, 0, 255, 0) 40vw), radial-gradient(rgba(255, 255, 0, 0.3), rgba(255, 255, 0, 0) 40vw), radial-gradient(rgba(255, 0, 0, 0.3), rgba(255, 0, 0, 0) 40vw) !important;
+    background-position: -40vw 14rem, 50% 10rem, 60vw 14rem, -10vw calc(14rem + 20vw), 30vw calc(14rem + 20vw); */
+    /* background-size: 80vw 80vw;
+    background-repeat: no-repeat;
+    height: 100vh; */
+    /* background: #092ea5 url(../../../../../assets/images/login.jpg); */
+
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    background-position: center;
+}
+.overlay{
+    background-color: rgba(0, 0, 0, 0.25);
+    width: 100%;
+    height: 100%;
+}
+
+.login-div {
+    background-color: white;
+    box-shadow: 0 6px 26px 0 rgb(0 0 0 / 24%);
+    padding: 18px !important;
+    /* border-radius: 15px; */
+    border: 14px solid #f2f3f5;
+}
+
+.btn.btn-hero {
+    color: #f5f5f5;
+    margin: 20px auto;
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 80px;
+    margin: 0px 0px;
+    padding: 8px 10px;
+    font-size: 18px;
+    font-weight: normal;
+    margin-top: 9px;
+    position: relative;
+    margin: auto;
+    min-width: 180px;
+    display: table;
+    line-height: 26px;
+    display: block;
+}
+
+p.text-center.for-create a {
+    border: solid 1px var(--primary-color);
+    padding: 6px 22px;
+    /* text-transform: lowercase; */
+    border-radius: 40px;
+    /* border: solid; */
+    /* margin-top: 10px; */
+}
+
+.btn-hero i {
+    background: #32538f;
+    float: right;
+    width: 30px;
+    height: 30px;
+    border-radius: 40px;
+    padding: 1px;
+    font-size: 16px;
+    line-height: 28px;
+    position: absolute;
+    right: 8px;
+    top: 7px;
+}
+
+img.logo-login {
+    width: 90px;
+    margin: 0px;
+
+}
+
+h2.sigb-h2 {
+    font-size: 22px;
+    margin-bottom: 17px;
+    margin-top: -17px;
+    border-left: solid 2px #32538f;
+    padding-left: 11px;
+}
+
+.logo-login-div {
+    margin: auto;
+    width: 130px;
+    height: 130px;
+    margin-bottom: 30px;
+    background: #ffffff;
+    margin-top: -82px;
+    border-radius: 100px;
+    padding: 11px;
+    line-height: 69px;
+    border: solid 10px #f2f3f5;
+    overflow: hidden;
+}
+
+.input-group-text {
+    display: flex;
+    align-items: center;
+    padding: 11px;
+    height: 41px;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    text-align: center;
+    white-space: nowrap;
+    background-color: #e9ecef;
+    border: 1px solid #ced4da;
+    border-radius: 0px 6px 6px 0px;
+}
+
+.login-btn {
+    border: none !important;
+    background: black !important;
+    color: white !important;
+
+    border-radius: 20px !important;
+    margin-top: 20px !important;
+    font-weight: 700 !important;
+}
+
+.for-create a {
+    color: var(--primary-color);
+    font-weight: 500;
+    transition: 0.25s;
+    /* margin-top: 15px; */
+    display: inline-block;
+}
+.for-create a:hover{
+    color: white;
+    background-color: var(--primary-color);
+}
+
+.login-box-msg {
+    font-size: 24px;
+
+}
+
+.facebook {
+    background: #1877f2;
+    color: white;
+    height: 35px;
+    width: 35px;
+    display: inline-block;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 35px;
+    text-align: center;
+    margin: 0 5px;
+}
+
+.google {
+    background: #ED2939;
+    color: white;
+    height: 35px;
+    width: 35px;
+    display: inline-block;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 35px;
+    text-align: center;
+    margin: 0 5px;
+}
+
+.twiter {
+    background: #1DA1F2;
+    color: white;
+    height: 35px;
+    width: 35px;
+    display: inline-block;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 35px;
+    text-align: center;
+    margin: 0 5px;
+}
+
+
+/* auth eror  */
+.authErrorArea {
+    width: 100%;
+    position: relative;
+}
+
+.authErrorArea .authError {
+    top: -13px;
+    bottom: inherit;
+    left: 0px;
+    width: 100%;
+
+}
+
+.lofinField {
+    position: relative;
+    margin-bottom: 2px !important;
+}
+
+.authError {
+    color: #da0505 !important;
+    font-size: 13px;
+}
+
+.errorMes {
+    width: 100%;
+    text-align: center;
+    color: red !important;
+
+}

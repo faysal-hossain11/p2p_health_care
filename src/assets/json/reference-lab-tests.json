@@ -1,0 +1,1297 @@
+[
+    {
+        "id": 1,
+        "icon": "assets/images/reference-lab/gastro.webp",
+        "route": "gastro-hepatology",
+        "name": "Gastro & Hepatology",
+        "testList": [
+            {
+                "id": 1,
+                "testName": "HBV DNA Real time PCR (Viral Load)",
+                "sampleType": "EDTA Plasma (3ml)"
+            },
+            {
+                "id": 2,
+                "testName": "HBsAg Surface Antigen Quantification",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 3,
+                "testName": "Serum Copper",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 4,
+                "testName": "HCV RNA Real time’PCR  ( Viral Load)",
+                "sampleType": "EDTA Plasma (3ml)"
+            },
+            {
+                "id": 5,
+                "testName": "Ceruloplasmin",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 6,
+                "testName": "ANA Blot Profile Screning (15 Parameter)",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 7,
+                "testName": "Celiac disease panel (Tissue Transglutaminase IgA, Total)",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 8,
+                "testName": "Parietal Cell Antibody",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 9,
+                "testName": "Anti Mitochrondial  antibody",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 10,
+                "testName": "Hepatitis E Virus RNA Qualitative PCR",
+                "sampleType": "EDTA Plasma (3ml)"
+            },
+            {
+                "id": 11,
+                "testName": "Intrinsic Factor IgG Antibody",
+                "sampleType": "Serum (1 ml)"
+            },
+            {
+                "id": 12,
+                "testName": "24 Hours Urine Copper",
+                "sampleType": "Urine (25 ml)"
+            },
+            {
+                "id": 13,
+                "testName": "Soluble Liver Antigen",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 14,
+                "testName": "Gliadin IgA IgG",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 15,
+                "testName": "Ttg(Tissue Transglutaminese) IgA",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 16,
+                "testName": "HCV Genotyping",
+                "sampleType": "EDTA Plasma (3ml)"
+            },
+            {
+                "id": 17,
+                "testName": "Auto ImmuneProfile-l (ANA AMA, AST, LKM-1)",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 18,
+                "testName": "Sm/RNP Antibody",
+                "sampleType": "Serum (2mI)"
+            },
+            {
+                "id": 19,
+                "testName": "HDV DNA",
+                "sampleType": "Serum(1ml)"
+            },
+            {
+                "id": 20,
+                "testName": "SCL/70 Antibody",
+                "sampleType": "Serum (2mI)"
+            },
+            {
+                "id": 21,
+                "testName": "Immunoglobulin Type 4 (IGG4)",
+                "sampleType": "Serum (2mI)"
+            },
+            {
+                "id": 22,
+                "testName": "Fecal Calprotectin test",
+                "sampleType": "Stool 5gm"
+            },
+            {
+                "id": 23,
+                "testName": "Echinococcus AB",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 24,
+                "testName": "U1-nRNP Antibody.",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 25,
+                "testName": "Willsons Disease Screening Panel (S.Cooper,U.Copper, Ceruloplasmin)",
+                "sampleType": "Serum(2ml) 24Hours Urine"
+            },
+            {
+                "id": 26,
+                "testName": "Hemochromatosis gene panel (BMP2, FTH1, HAMP, HFE, HFE2, SLC40A1, TFR2)TAT- 4 WEEKS",
+                "sampleType": "Peripheral Blood  in K2/K3 - EDTA"
+            },
+            {
+                "id": 27,
+                "testName": "Wilson disease (ATP7B) deletion/duplication analysis - (MLPA)-TAT- 4 WEEKS.",
+                "sampleType": "Peripheral Blood in K2/K3 - EDTA Lavender top ; DNA in"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "icon": "assets/images/reference-lab/gynea.webp",
+        "route": "gynae-infertility",
+        "name": "Gynae & Infertility",
+        "testList": [
+            {
+                "id": 1,
+                "testName": "RPL PANEL I, (For Repeatd Abortion) Lupus Anticogulant confirmatory, Beta 2 glycoprotein IgG, Beta 2 glycoprotein IgM,  Anti Nuclear antibody, Cardiolipin-lgG, Phospholipid-lgG,  Rubella IgG, PT,  APTT, TSH",
+                "sampleType": "Serum 2mI, Na -Citrate plasma"
+            },
+            {
+                "id": 2,
+                "testName": "RPL PANEL 2, (For Repeated Abortion)\nAnti Thrombin III (Antigenic), Protein C,  Protein S",
+                "sampleType": "Serum 2mI, Na- Citrate Plasma"
+            },
+            {
+                "id": 3,
+                "testName": "Non Invasive Prenatal Testing (NIPT)  (10 Weeks +Pregnancy) Chr-13,18, 21, X & Y with other all chromosome",
+                "sampleType": "Maternal Blood in Streak Tube"
+            },
+            {
+                "id": 4,
+                "testName": "BOH Panel: Thyroid Stimulating Hormone (TSH), Lupus Anticoagulant, Anti Nuclear Antibody, Anti Phospholipid IgG Antibody, cardiolipin IgG Antibody, TORCH IgG & IgM",
+                "sampleType": "Serum + Na- Citrate Palsma"
+            },
+            {
+                "id": 5,
+                "testName": "Non Invasive Prenatal Testing (NIPT}  (10 Weeks + Pregnancy)  All Chromosome With Microdelegon",
+                "sampleType": "Maternal Blood in Streak Tube"
+            },
+            {
+                "id": 6,
+                "testName": "POC (Product of Conception)",
+                "sampleType": "Product Of Conception"
+            },
+            {
+                "id": 7,
+                "testName": "MTHFR Mutation",
+                "sampleType": "WB-EDTA"
+            },
+            {
+                "id": 8,
+                "testName": "Dual Marker (Free beta HCG, PAPP-A) Firsat Trimester. (8-13.6 Weeks)",
+                "sampleType": "Serum2ml"
+            },
+            {
+                "id": 9,
+                "testName": "Triple Marker with graph (AFP, HCG, E3) (Latest USG Report with age and weight) (14-22.6 Weeks)",
+                "sampleType": "Serum 2ml"
+            },
+            {
+                "id": 10,
+                "testName": "Karyotyping of Peripheral blood cells",
+                "sampleType": "WB Na Heparin"
+            },
+            {
+                "id": 11,
+                "testName": "Lupus Anticoagulant (LA)",
+                "sampleType": "Na-Citrate Plasma"
+            },
+            {
+                "id": 12,
+                "testName": "Female infertility Panel (26 gene related to male infertility)",
+                "sampleType": "EDTA Blood"
+            },
+            {
+                "id": 13,
+                "testName": "Male infertility Panel (36 gene related to male infertility)",
+                "sampleType": "EDTA Blood"
+            },
+            {
+                "id": 14,
+                "testName": "Microarray analysis for Chromosome (CMA)",
+                "sampleType": "Blood /Amniotic FI / POC"
+            },
+            {
+                "id": 15,
+                "testName": "Anti Mullerian Hormone (AMH )",
+                "sampleType": "Serum 2ml"
+            },
+            {
+                "id": 16,
+                "testName": "Penta Screening (11-13 Weeks)",
+                "sampleType": "Serum 2mI"
+            },
+            {
+                "id": 17,
+                "testName": "TORCH 10 Profile",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 18,
+                "testName": "PND for b-Thai. (5 common mutations) of fetus By ARMS",
+                "sampleType": "Amniotic Fluid  + WB EDTA For Prenatal Blood"
+            },
+            {
+                "id": 19,
+                "testName": "Whole Exom Sequencing (WES) (For rare inherited Disease Diagnosis)",
+                "sampleType": "NGS"
+            },
+            {
+                "id": 20,
+                "testName": "BRCA 1&2 mutation (India) with NGS",
+                "sampleType": "EDTA Blood"
+            },
+            {
+                "id": 21,
+                "testName": "TB PCR Qualitative with fast prep technique (Meanstrual",
+                "sampleType": "Without blood , Any"
+            },
+            {
+                "id": 22,
+                "testName": "Y Chromosome Microdeletion   analysis By DNA Sequencing Methode",
+                "sampleType": "EDTA Blood"
+            },
+            {
+                "id": 23,
+                "testName": "Sperm DMA Fragmentation",
+                "sampleType": "Sperm"
+            },
+            {
+                "id": 24,
+                "testName": "β thal 5 common mutation both Husband & Wife",
+                "sampleType": "WB EDTA"
+            },
+            {
+                "id": 25,
+                "testName": "DMD   Dutchen Muscular Dystrophy for Prenatal ",
+                "sampleType": "Amniotic Fluid + WB EDTA"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "icon": "assets/images/reference-lab/pediatrics.webp",
+        "route": "pediatrics-tests",
+        "name": "Pediatrics Tests",
+        "testList": [
+            {
+                "id": 1,
+                "testName": "Whole Exome Sequencing (Illumina Platform) NGS",
+                "sampleType": "WB EDTA 3-5 ml"
+            },
+            {
+                "id": 2,
+                "testName": "Whole Exome Sequencing (Illumina Platform) NGS + Mitochondrial Whole Genome Seq",
+                "sampleType": "WB EDTA 3-5 ml"
+            },
+            {
+                "id": 3,
+                "testName": "Chromosomal Micro Array (CMA)",
+                "sampleType": "WB EDTA"
+            },
+            {
+                "id": 4,
+                "testName": "KARYOTYPING",
+                "sampleType": "NA- HEPARIN-WB"
+            },
+            {
+                "id": 5,
+                "testName": "Ri9htStart Basic (7 Conditions) CH, OAH. G6PD, Gal, PKU Biotinidase, CF",
+                "sampleType": "Heel Pr!ck Blood"
+            },
+            {
+                "id": 6,
+                "testName": "Non Invasive Prenatal Testing ( NIPT)",
+                "sampleType": "Maternal Blood in Streak Tubc"
+            },
+            {
+                "id": 7,
+                "testName": "FMR-1 GENE",
+                "sampleType": "WB EDTA"
+            },
+            {
+                "id": 8,
+                "testName": "RightStart Advanced (7 Biochemical +40 + Conditions on TMS + Hb Pathies) CH, CAH, G6PD, Gal, PKU, Biotinidase, CF+ 40+ TMS Conditions + Hb Pathies",
+                "sampleType": "Heel Prick Blood + Urine"
+            },
+            {
+                "id": 9,
+                "testName": "Spinal IV!uscular Atroph'y (Sanger Sequencing)",
+                "sampleType": "WBEDTA"
+            },
+            {
+                "id": 10,
+                "testName": "Insulin-Like Growth Factor-I ( IGF-I)",
+                "sampleType": "Serum(1ml)"
+            },
+            {
+                "id": 11,
+                "testName": "DMD-PCR (Duchenne Muscular Dystrophy)",
+                "sampleType": "WB EDTA"
+            },
+            {
+                "id": 12,
+                "testName": "DMD-PCR (Duchenne Muscular Dystrophy)",
+                "sampleType": "WB EDTA"
+            },
+            {
+                "id": 13,
+                "testName": "RightStart  (40+ Conditions on TMS)",
+                "sampleType": "Maternal Blood inStreak  fube"
+            },
+            {
+                "id": 14,
+                "testName": "Anti Aquaporin - 4 Anti body (NMU antiDody)",
+                "sampleType": "SERUM"
+            },
+            {
+                "id": 15,
+                "testName": "MOG antibody",
+                "sampleType": "SERUM"
+            },
+            {
+                "id": 16,
+                "testName": "PRADER- WILLI SYNDROME MS -  PCR",
+                "sampleType": "EDTA  Bloud"
+            },
+            {
+                "id": 17,
+                "testName": "ENCEPHALITIS  PANEL (VGKC, NMDA, GABA, AMPA )",
+                "sampleType": "CSF / Serum"
+            },
+            {
+                "id": 18,
+                "testName": "ANGLIOSIDE PROFILE -IgG antibody Panel  GIvi1, GM2, GM3, ED",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 20,
+                "testName": "G6PD (Sanger Sequencing)",
+                "sampleType": "WBEDTA"
+            },
+            {
+                "id": 21,
+                "testName": "Anti NMO-MOG antibody",
+                "sampleType": "SERUM"
+            },
+            {
+                "id": 22,
+                "testName": "Acetyl choline Receptor  Antibod‘y",
+                "sampleType": "SERUM"
+            },
+            {
+                "id": 23,
+                "testName": "Herpes Simplex V‹rus (HSV - I & II) PCR",
+                "sampleType": "WB EDTA/Urine/CSF"
+            },
+            {
+                "id": 24,
+                "testName": "Oligoclonalbands -CSF Anti Musk antibody ( Medcis)",
+                "sampleType": "CSF+ Serum\nPlasma- Na.He  arin"
+            },
+            {
+                "id": 25,
+                "testName": "Acetyl choline Receptor Antibody",
+                "sampleType": "SERUM"
+            },
+            {
+                "id": 26,
+                "testName": "IMD",
+                "sampleType": "Blood spot"
+            },
+            {
+                "id": 27,
+                "testName": "CMV DNA PCR",
+                "sampleType": "Urine"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "icon": "assets/images/reference-lab/medicine.webp",
+        "route": "medicine",
+        "name": "Medicine",
+        "testList": [
+            {
+                "id": 1,
+                "testName": "HBV DNA Real time PCR (Viral Load)",
+                "sampleType": "EDTAPlasma(3ml)"
+            },
+            {
+                "id": 2,
+                "testName": "HBsAg Surface Antigen Quantification",
+                "sampleType": "Serum(2ml)"
+            },
+            {
+                "id": 3,
+                "testName": "HCV RNA Real time’PCR (Viral Load)",
+                "sampleType": "EDTAPlasma(3ml)"
+            },
+            {
+                "id": 4,
+                "testName": "HCV Genotyping",
+                "sampleType": "EDTAPlasma(3ml)"
+            },
+            {
+                "id": 5,
+                "testName": "ANA Blot Profile Screning (15 Parameter)",
+                "sampleType": "Senum 2 ml"
+            },
+            {
+                "id": 6,
+                "testName": "Celiac disease panel (Tissue Transglutaminase IgA, Total",
+                "sampleType": "Serum 2 nd"
+            },
+            {
+                "id": 7,
+                "testName": "Gliadin IgA IgG",
+                "sampleType": "Serum 2 ml"
+            },
+            {
+                "id": 8,
+                "testName": "Anti Mitochrondial  antibody",
+                "sampleType": "Serum 2 ml"
+            },
+            {
+                "id": 9,
+                "testName": "Hepatitis E Virus RNA Qualitative PCR",
+                "sampleType": "EDTA Plasma f3ml)"
+            },
+            {
+                "id": 10,
+                "testName": "HDVDNA",
+                "sampleType": "Serum(1ml)"
+            },
+            {
+                "id": 11,
+                "testName": "24 Hours Urine Copper",
+                "sampleType": "Urine (25 ml)"
+            },
+            {
+                "id": 12,
+                "testName": "SerumCopper",
+                "sampleType": "Serum 2 ml"
+            },
+            {
+                "id": 13,
+                "testName": "Ceruloplasmin",
+                "sampleType": "Serum(2m1)"
+            },
+            {
+                "id": 14,
+                "testName": "Intrinsic Factor IgGAntibody",
+                "sampleType": "Serum (1 ml)"
+            },
+            {
+                "id": 15,
+                "testName": "Ttg(Tissue Transglutaminese) IgA",
+                "sampleType": "Serum 2ml)"
+            },
+            {
+                "id": 16,
+                "testName": "Willsons Disease Screening Panel S.Cooper,U.Copper,Ceruloplasmin)",
+                "sampleType": "Serum 2ml) 24 Hours Urine"
+            },
+            {
+                "id": 17,
+                "testName": "Auto ImmuneProfile-l (ANA AMA, AST LKM-1)",
+                "sampleType": "Serum 2ml)"
+            },
+            {
+                "id": 18,
+                "testName": "Echinococcus AB",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 19,
+                "testName": "Soluble Liver Antigen",
+                "sampleType": "Serum 2ml)"
+            },
+            {
+                "id": 20,
+                "testName": "Parietal Cell Antibody",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 21,
+                "testName": "Immunoglobulin Type 4 (IGG4)",
+                "sampleType": "Serum (2mI)"
+            },
+            {
+                "id": 22,
+                "testName": "Sm/RNP Antibody",
+                "sampleType": "Serum (2mI)"
+            },
+            {
+                "id": 23,
+                "testName": "SCL/70 Antibody",
+                "sampleType": "Serum (2mI)"
+            },
+            {
+                "id": 24,
+                "testName": "U1-nRNP Antibody.",
+                "sampleType": "Serum (2ml)"
+            },
+            {
+                "id": 25,
+                "testName": "Fecal Calprotectin test",
+                "sampleType": "Stool Sgm"
+            },
+            {
+                "id": 26,
+                "testName": "Hemochromatosis gene panel ( BMP2, FTH1, HAMP, HFE, HFE2, SLC40A1, TFR2)TAT- 4 WEEKS",
+                "sampleType": "Peripheral Blood  n K2/K3 - EDTA"
+            },
+            {
+                "id": 27,
+                "testName": "Wilson disease (ATP7B) deletion/duplication analysis - (MLPA)-TAT- 4 WEEKS.",
+                "sampleType": "Peripheral Blood in K2/K3 - EDTA Lavender top ; DNA in"
+            },
+            {
+                "id": 28,
+                "testName": "Wilson disease (ATP7B) gene analysis - SANGER Sequescing TAT- 4 WEEKS.",
+                "sampleType": "Peripheral Blood i K2/K3 - EDTA"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "icon": "assets/images/reference-lab/oncology.webp",
+        "route": "oncology",
+        "name": "Oncology",
+        "testList": [
+            {
+                "id": 1,
+                "testName": "IHC Diagnosis Panel",
+                "sampleType": "Tissue Block",
+                "method": "IHC"
+            },
+            {
+                "id": 2,
+                "testName": "BRCA 1 / 2 Mutation",
+                "sampleType": "Blood",
+                "method": "NGS"
+            },
+            {
+                "id": 3,
+                "testName": "Breast Cancer Panel 2 (ER, PR, HER-2, Ki-67)",
+                "sampleType": "Tissue Block",
+                "method": "IHC"
+            },
+            {
+                "id": 4,
+                "testName": "Microsatelity Instability MSI  for Colon Cancer",
+                "sampleType": "Tissue Block",
+                "method": "IHC Base"
+            },
+            {
+                "id": 5,
+                "testName": "Liquid Biopsy EGFR Response Test (Sensitivity & Registance Mutation) (T790M, LB58R, Exon 19 Deletion)",
+                "sampleType": "Streck Tube Blood",
+                "method": "DDPCR in Streak Tube"
+            },
+            {
+                "id": 6,
+                "testName": "Liquid Biopsy T790M",
+                "sampleType": "Streck Tube Blood",
+                "method": "NGS, WB in Streak tube"
+            },
+            {
+                "id": 7,
+                "testName": "Oncoce pt  Sol 1d Compl  heTtSl ve (.4n› s‹›iid-T)",
+                "sampleType": "Tissue Block",
+                "method": "NGs"
+            },
+            {
+                "id": 8,
+                "testName": "HER-2/neu By FISH (Herceptin Responsive Test for Breast Canaer 1",
+                "sampleType": "Tissue Block",
+                "method": "FISH"
+            },
+            {
+                "id": 9,
+                "testName": "PDL-1 by IHC (For  Immunotherapy)",
+                "sampleType": "Tissue Block",
+                "method": "IHC"
+            },
+            {
+                "id": 10,
+                "testName": "ALK BY FISH",
+                "sampleType": "Tissue Block",
+                "method": "FISH"
+            },
+            {
+                "id": 11,
+                "testName": "Germline Mutation Panel (For Breast & Ovarian)",
+                "sampleType": "",
+                "method": "FFPE"
+            },
+            {
+                "id": 12,
+                "testName": "EGFR by PCR, ALK & ROS1 by FISH",
+                "sampleType": "Tissue Block",
+                "method": "DNA PCR + FISH"
+            },
+            {
+                "id": 13,
+                "testName": "Human Papilloma Virus (HPV)",
+                "sampleType": "Cervical Swab",
+                "method": "PCR"
+            },
+            {
+                "id": 14,
+                "testName": "Colo - Comprehensive Panel",
+                "sampleType": "Tissue Block",
+                "method": "NGS"
+            },
+            {
+                "id": 15,
+                "testName": "MGMT Methylation Test",
+                "sampleType": "Tissue Block",
+                "method": "MSPCR"
+            },
+            {
+                "id": 16,
+                "testName": "Colo - Essential ( BRAF+MSI)",
+                "sampleType": "Tissue Block",
+                "method": "NGS"
+            },
+            {
+                "id": 17,
+                "testName": "ROS-1 by FISH",
+                "sampleType": "Tissue Block",
+                "method": "FISH"
+            },
+            {
+                "id": 18,
+                "testName": "Oncocept Solid - (52 Gene)",
+                "sampleType": "Tissue Block",
+                "method": "NGs"
+            },
+            {
+                "id": 19,
+                "testName": "IDH 1& 2 Mutation",
+                "sampleType": "Tissue Block",
+                "method": "NGS"
+            },
+            {
+                "id": 20,
+                "testName": "KRAS, NRAS, BRAF  Mutation Analysis, MSI by IHC      ",
+                "sampleType": "Tissue Block",
+                "method": "Nested PCR & Seauencing"
+            },
+            {
+                "id": 21,
+                "testName": "Glioma Panel ( IHC,MGMT, IDH 1&2, 1p19q Deletion)",
+                "sampleType": "Tissue Block",
+                "method": "PCR, FISH,IHC"
+            },
+            {
+                "id": 22,
+                "testName": "lp19q Deletion",
+                "sampleType": "Tissue Block",
+                "method": "FISH"
+            },
+            {
+                "id": 23,
+                "testName": "K RAS Mutation  Analysis",
+                "sampleType": "Tissue Block",
+                "method": "Nested PCR & Sequencing"
+            },
+            {
+                "id": 24,
+                "testName": "EGFR  Hot Spot  Mutation (Exon-18,19,20,21):(Tissue Block Erlotinib Responsive  Test)",
+                "sampleType": "WB EDTA",
+                "method": "Nested PCR & Sequencing"
+            },
+            {
+                "id": 25,
+                "testName": "B RAF Mutation Analysis",
+                "sampleType": "Tissue Block",
+                "method": "Nested PCR & Sequencing"
+            },
+            {
+                "id": 26,
+                "testName": "Breast Cancer Panel 1 (ER, PR, HER-2)",
+                "sampleType": "Tissue Block",
+                "method": "IHC"
+            },
+            {
+                "id": 27,
+                "testName": " N RAS Mutation Analysis",
+                "sampleType": "Tissue Block",
+                "method": "Nested PCR & Sequencing"
+            },
+            {
+                "id": 28,
+                "testName": "UGT1A1 Genotyping Test (irririnotican dose)",
+                "sampleType": "Blood",
+                "method": "DNA PCR + PCR 1"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "icon": "assets/images/reference-lab/histo.webp",
+        "route": "histo-cyto-test",
+        "name": "Histo, Cyto Test",
+        "testList": [
+            {
+                "id": 1,
+                "testName": "CORE BIOPSY (NORMAL)",
+                "sampleType": ""
+              },
+              {
+                "id": 2,
+                "testName": "CITY GUIDED CORE BIOPSY",
+                "sampleType": ""
+              },
+              {
+                "id": 3,
+                "testName": "CITY GUIDED FNAC",
+                "sampleType": ""
+              },
+              {
+                "id": 4,
+                "testName": "NORMAL FNAC",
+                "sampleType": ""
+              },
+              {
+                "id": 5,
+                "testName": "USG GUIDED FNAC",
+                "sampleType": ""
+              },
+              {
+                "id": 6,
+                "testName": "USG GUIDED CORE BIOPSY",
+                "sampleType": ""
+              },
+              {
+                "id": 7,
+                "testName": "CITY GUIDED ASPIRATION",
+                "sampleType": ""
+              },
+              {
+                "id": 8,
+                "testName": "USG GUIDED GUIDED ASPIRATION",
+                "sampleType": ""
+              },
+              {
+                "id": null,
+                "testName": "",
+                "sampleType": ""
+              },
+              {
+                "id": null,
+                "testName": "HISTOPATHOLOGY",
+                "sampleType": ""
+              },
+              {
+                "id": 1,
+                "testName": "SAMPLE SIZE ( LARGE)",
+                "sampleType": ""
+              },
+              {
+                "id": 2,
+                "testName": "SAMPLE SIZE ( MEDIUM)",
+                "sampleType": ""
+              },
+              {
+                "id": 3,
+                "testName": "SAMPLE SIZE ( SMALL)",
+                "sampleType": ""
+              },
+              {
+                "id": 4,
+                "testName": "( V.SMALL) Liver Biopsy",
+                "sampleType": ""
+              },
+              {
+                "id": 5,
+                "testName": "V.SMALL",
+                "sampleType": ""
+              },
+              {
+                "id": 6,
+                "testName": "Core Biopsy Slide",
+                "sampleType": ""
+              },
+              {
+                "id": 7,
+                "testName": "FNAC Slide",
+                "sampleType": ""
+              }
+        ]
+    },
+    {
+        "id": 7,
+        "icon": "assets/images/reference-lab/endrorine.webp",
+        "route": "endrocrine-hormone",
+        "name": "Endrocrine Hormone",
+        "testList": [
+            {
+                "id": 1,
+                "testName": "IHC Diagnosis Panel",
+                "sampleType": "Tumor containing FFPE block & slide"
+              },
+              {
+                "id": 2,
+                "testName": "Acute Leaukemia Comprehensive Panel",
+                "sampleType": "Bone Marrow or Blood in EDTA & Na- Hepatin"
+              },
+              {
+                "id": 3,
+                "testName": "Immunophenotyping MRD Panel",
+                "sampleType": "Bone Marrow or Blood in EDTA & Na-Hepatin + Previous Flo report"
+              },
+              {
+                "id": 4,
+                "testName": "Immunophenotyping PNH Panel",
+                "sampleType": "Bone Marrow or Blood in EDTA & Na-Hepatin"
+              },
+              {
+                "id": 5,
+                "testName": "AML PCR Panel",
+                "sampleType": ""
+              },
+              {
+                "id": 6,
+                "testName": "AML Combo Panel-B (NPM, FLT3(ITD and D835), CEBPA Mutation)",
+                "sampleType": "Bone Marrow or Blood in EDTA"
+              },
+              {
+                "id": 7,
+                "testName": "AML Combo Panel-C (AML1/ETO qPCR, Inv-16 qPCR)",
+                "sampleType": "Bone Marrow or Blood in EDTA"
+              },
+              {
+                "id": 8,
+                "testName": "AML Combo Panel-D (AML1/ETO qPCR, Inv-16, qPCR, and PML/RaRa qPCR, FLT3 Mutation)",
+                "sampleType": "Bone Marrow or Blood in EDTA"
+              },
+              {
+                "id": 9,
+                "testName": "AML Combo Panel-E (AML1/ETO qPCR, Inv-16 qPCR, and PML/RaRa qPCR, FLT3 Mutation, CEBPA.)",
+                "sampleType": "Bone Marrow or Blood in EDTA"
+              },
+              {
+                "id": 10,
+                "testName": "CLL Panel by FISH (13q 14.3, 17p13.1, 11q22.3 deletion, and Trisomy 12).",
+                "sampleType": "Bone Marrow or Blood in Na-Heparin"
+              },
+              {
+                "id": 11,
+                "testName": "AML Panel by FISH (AML1/ETO (8;21), (Inv-16, and PML/RaRa (t15;17)",
+                "sampleType": ""
+              },
+              {
+                "id": 12,
+                "testName": "Karyotyping for Hematological Malignancy",
+                "sampleType": "Bone Marrow/ Blood in Na-Heparin, Clinical Histry, BM report, CBC report with Blast more than 60%"
+              },
+              {
+                "id": 13,
+                "testName": "BCR ABL Quantitative International Scale",
+                "sampleType": "Bone Marrow or Blood in EDTA"
+              },
+              {
+                "id": 14,
+                "testName": "BCR ABL Qualitative PCR",
+                "sampleType": "Bone Marrow or Bloor in EDTA"
+              },
+              {
+                "id": 15,
+                "testName": "BCR-ABL by FISH",
+                "sampleType": "Bone Marrow or Blood in Na-Heparin"
+              },
+              {
+                "id": 16,
+                "testName": "BCR ABL Mutation",
+                "sampleType": "EDTA WB"
+              },
+              {
+                "id": 17,
+                "testName": "PML/RaRa quantitative",
+                "sampleType": "Bone Marrow or Blood in EDTA"
+              },
+              {
+                "id": 18,
+                "testName": "PML/RaRa qualitative",
+                "sampleType": "Bone Marrow or Blood in EDTA"
+              },
+              {
+                "id": 19,
+                "testName": "PML/RaRa by FISH",
+                "sampleType": "Bone Marrow or Blood in EDTA"
+              },
+              {
+                "id": 20,
+                "testName": "Jak 2 Mutation",
+                "sampleType": ""
+              },
+              {
+                "id": 21,
+                "testName": "JAK2 Mutation (V617F & exon 12)",
+                "sampleType": ""
+              },
+              {
+                "id": 22,
+                "testName": "MPN Extended Panel (Jak 2 V617F & reflex exon 12, CALR and MPL)",
+                "sampleType": ""
+              },
+              {
+                "id": 23,
+                "testName": "MPL Mutation Detection",
+                "sampleType": "Bone Marrow or Blood in EDTA"
+              },
+              {
+                "id": 24,
+                "testName": "Multiple Myeloma Panel - FISH",
+                "sampleType": "Bone Marrow or Blood in Na- Heparin"
+              },
+              {
+                "id": 25,
+                "testName": "MDS Panel by FISH",
+                "sampleType": "Bone Marrow or Blood in Na-Heparin"
+              },
+              {
+                "id": 26,
+                "testName": "CMYC rearrangement by FISH",
+                "sampleType": ""
+              },
+              {
+                "id": 27,
+                "testName": "ALL by FISH",
+                "sampleType": ""
+              },
+              {
+                "id": 28,
+                "testName": "Immunophenotyping PNH Panel",
+                "sampleType": "Bone Marrow or Blood in EDTA & Na- Hepatin"
+              },
+              {
+                "id": 29,
+                "testName": "XX/XY (Chimerism) in Opposite Gender Bone Marrow Transplantation FISH",
+                "sampleType": "Bone Marrow or Blood in EDTA & Na- Hepatin"
+              }
+        ]
+    },
+    {
+        "id": 8,
+        "icon": "assets/images/reference-lab/cardiology.webp",
+        "route": "cardiology",
+        "name": "Cardiology",
+        "testList": [
+            {
+                "id": 1,
+                "testName": "125-Di Hydroxy Cholecaleiferol",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 2,
+                "testName": "C- Peptide",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 3,
+                "testName": "Dehydroepiandrosterone (DBEA)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 4,
+                "testName": "Dehydroepiandrosterone Sulphate (DBEAS)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 5,
+                "testName": "Estriol, Unconjugated (E3)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 6,
+                "testName": "Insulin - Like Growth Factor (TGF-I)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 7,
+                "testName": "Sex Hormone Biadiag Globulia (SHBG)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 8,
+                "testName": "Thyroxin Binding Globulin",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 9,
+                "testName": "Plasma Renin Activity",
+                "sampleType": "WB EDT Plasma"
+              },
+              {
+                "id": 10,
+                "testName": "Insulin - Fasting",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 11,
+                "testName": "Insulin - Post Prandial",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 12,
+                "testName": "Immunoglobulin A (IgA), G (IgG), M (IgM)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 13,
+                "testName": "Anti Thyroglobulin Antibody (ATG)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 14,
+                "testName": "5- Dihydrotestosterone",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 15,
+                "testName": "17 - Ketosteriods",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 16,
+                "testName": "17-alpha Hydroxy Progesterone (17-OBP)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 17,
+                "testName": "Anti Smnoth Muscle Antibody (ASMA)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 18,
+                "testName": "Caleitonin",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 19,
+                "testName": "24 Hour Urine Copper",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 20,
+                "testName": "Copper",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 21,
+                "testName": "Cortisol Serum (3 to 5 PM)f(7 TO 9 AM) Each.",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 22,
+                "testName": "Intact Parathyroid Hormon (iPTH)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 23,
+                "testName": "Valporic Acid (Sodium Valproate)",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 24,
+                "testName": "Zine",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 25,
+                "testName": "ANA Btot Profile - Immuno Blot ( 13 Parameter) {nRNP/SM, AntiSM, Anti SS-A,  SS-B, SCL-70, PM SCL, Jo-1, AntiCentromere, PCNA, ds&NA, Nuclaocomes, Histones, AII/",
+                "sampleType": "Serum 3 ml"
+              }
+        ]
+    },
+    {
+        "id": 9,
+        "icon": "assets/images/reference-lab/hematology.webp",
+        "route": "hematology",
+        "name": "Hematology",
+        "testList": [
+            {
+                "id": 1,
+                "testName": "Angiotensin Converting Enzyme (ACE)",
+                "sampleType": "Serum (1ml)"
+              },
+              {
+                "id": 2,
+                "testName": "C- Peptide",
+                "sampleType": "Serum (lml )"
+              },
+              {
+                "id": 3,
+                "testName": "Apolipoprotein Al  (APO-Al)",
+                "sampleType": "Serum (lm1)"
+              },
+              {
+                "id": 4,
+                "testName": "Apolipoprotein B (APO-B)",
+                "sampleType": "Serum (1ml)"
+              },
+              {
+                "id": 5,
+                "testName": "Calcitonin",
+                "sampleType": "Serum (lml)"
+              },
+              {
+                "id": 6,
+                "testName": "Procalcitonin",
+                "sampleType": "Serum I ml"
+              },
+              {
+                "id": 7,
+                "testName": "Catecholamines",
+                "sampleType": "Plasma -EDTA"
+              },
+              {
+                "id": 8,
+                "testName": "Catecholamines",
+                "sampleType": "Urine (25 ml)"
+              },
+              {
+                "id": 9,
+                "testName": "Factor -V Leiden Mutation",
+                "sampleType": "WB EDTA Plasma"
+              },
+              {
+                "id": 10,
+                "testName": "Homocvsteine",
+                "sampleType": "WB-EDTA (1ml)/Plasma (1ml)"
+              },
+              {
+                "id": 11,
+                "testName": "Innilin - LiLe Growth Factor  ( IGF-I)",
+                "sampleType": "Serum (lmJ)"
+              },
+              {
+                "id": 12,
+                "testName": "Lipoprotein a (Lp-a)",
+                "sampleType": "Serum (Inst)"
+              },
+              {
+                "id": 13,
+                "testName": "Lupus Anticoagulant",
+                "sampleType": "N a -Citrated Plasma"
+              },
+              {
+                "id": 14,
+                "testName": "Myoglobulin",
+                "sampleType": "Serum (lml)"
+              },
+              {
+                "id": 15,
+                "testName": "Oligoclonal Bands",
+                "sampleType": "CSF (1-2 ml) + Serum 2ml"
+              },
+              {
+                "id": 16,
+                "testName": "Parietal Cell Antibody",
+                "sampleType": "Serum (lml)"
+              },
+              {
+                "id": 17,
+                "testName": "Protein C",
+                "sampleType": "Citrated Plasma (1ml)"
+              },
+              {
+                "id": 18,
+                "testName": "Protein S",
+                "sampleType": "Citrated Plasma (lml)"
+              },
+              {
+                "id": 19,
+                "testName": "Plasma Renin Activity ( PRA)",
+                "sampleType": "WB-EDTA Plasma (3ml)"
+              },
+              {
+                "id": 20,
+                "testName": "TB-Gold Quantiferon",
+                "sampleType": "WB-EDTA (3mi)"
+              },
+              {
+                "id": 21,
+                "testName": "Cardiolipin Profile I",
+                "sampleType": "Serum (3mL)"
+              },
+              {
+                "id": 22,
+                "testName": "Cardiolipin-IgG, Phospholipid-IgG,",
+                "sampleType": "Serum (3mL)"
+              },
+              {
+                "id": 23,
+                "testName": "Lupus Anticogulant",
+                "sampleType": "Na-Citrated Plasma (3 ml)"
+              },
+              {
+                "id": 24,
+                "testName": "Cardiolipin Profile-II",
+                "sampleType": "Serum (3mL)"
+              },
+              {
+                "id": 25,
+                "testName": "Cardiolipin-IgG, IgM, IgA",
+                "sampleType": "Serum (3mL)"
+              },
+              {
+                "id": 26,
+                "testName": "Thrombosis Panel (Deep Vein ), Anti Thrombin III{Antigenic), Cardiolipin IgG Antibody, Cardiolipin lgM Antibody",
+                "sampleType": "Serum (1 ml)"
+              },
+              {
+                "id": 27,
+                "testName": "Anti Thrombin Ill (Antigenic),  Protein C, Protein S",
+                "sampleType": "Plasma -Na Citrate, Serum 1mI"
+              },
+              {
+                "id": 28,
+                "testName": "MTB PCR",
+                "sampleType": "Tissue/Any Fluid"
+              },
+              {
+                "id": 29,
+                "testName": "B 2 Microglobuline",
+                "sampleType": "Serum"
+              },
+              {
+                "id": 30,
+                "testName": "Anti Phospholipid  Antibody IgG",
+                "sampleType": "Serum 1 ml"
+              },
+              {
+                "id": 31,
+                "testName": "Anti Phospholipid Antibody IgM",
+                "sampleType": "Serum 1 mil"
+              },
+              {
+                "id": 32,
+                "testName": "Antithrombin III",
+                "sampleType": "Na-Citrated Plasma (3 ml)"
+              },
+              {
+                "id": 33,
+                "testName": "Thro  ibotic Risk Mutation Panel (Cardiac Risk Marker)Factor V Leiden , Prothombin -Factorll, 1\\ffHFR Mutation",
+                "sampleType": "EDTA Blood"
+              },
+              {
+                "id": 34,
+                "testName": "24 Hours Urine Copper",
+                "sampleType": "Urine (25 ml)"
+              }
+        ]
+    }
+]

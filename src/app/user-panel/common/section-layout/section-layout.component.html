@@ -1,0 +1,37 @@
+<div class="section">
+    <!-- The Glassmorphism Container -->
+    <div class="container  py-5 position-relative" [class.glass-container]="applyGlassBgEffect">
+
+        <!-- Title & Subtitle Header -->
+        <div class="row justify-content-center mb-4" *ngIf="title">
+            <div class="col-md-10 text-center">
+                <div class="all-title-area">
+                    <h2 class="title-all text-center fw-400 mb-3">{{ title }}</h2>
+
+                    <!-- Dual-color accent divider bar under title -->
+                    <div class="title-accent-bar mx-auto mb-4"></div>
+
+                    <p class="subtitle-text text-center fs-14 mb-0" *ngIf="subtitle">
+                        {{ subtitle }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Transclusion Slot (Where your cards go) -->
+        <div class="content-slot">
+            <ng-content></ng-content>
+        </div>
+
+        <!-- Action Button Slot -->
+        <div class="row justify-content-center mt-5" *ngIf="btnTitle">
+            <div class="col-auto text-center">
+                <a class="btn brand-btn view-all-btn fw-500 section-btn" [routerLink]="btnRoute ? btnRoute : '#'">
+                    {{ btnTitle }}
+                    <i class="fa-solid fa-arrow-right ms-2 arrow-move"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,88 @@
+<div class="border border-primary border-2 h-100 rounded-4 fs-7 lh-base doctor-card overflow-hidden ">
+    <div class="row h-100 g-0">
+        <div class="col-md-7 p-3">
+            <div class="row h-100">
+                <div class="col-sm-5 d-flex flex-column justify-content-between pe-sm-2 mb-3 mb-sm-0">
+                    <div class="position-relative h-100">
+                        <figure class="figure w-100 m-0 h-100">
+                            <img loading="lazy" class="img-fluid rounded-3 doctor-image w-100 h-100 shadow-sm" *ngIf="doc.photo"
+                                [src]="'data:image/jpeg;base64,'+doc.photo" [alt]="doc.doctorName" />
+                            
+                            <img loading="lazy" class="img-fluid rounded-3 doctor-image w-100 h-100 shadow-sm" *ngIf="!doc.photo"
+                                src="assets/images/doctors/doc-1.jpg" alt="Doctors Image" />
+                        </figure>
+                        <a class="view-details-link" [routerLink]="['/doctors', doc.doctorNo]">
+                            View Details <i class="fa-solid fa-arrow-right-long ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-sm-7 ps-sm-2 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <label class="fw-semibold small mb-1 text-secondary">
+                            {{doc.specializationName ? doc.specializationName : 'N/A'}}
+                        </label>
+                        <i class="bi bi-heart-pulse text-primary heart-icon"></i>
+                    </div>
+                    
+                    <h3 class="h6 fw-semibold mb-1 doctor-name">{{doc.doctorName}}</h3>
+                    <p class="small text-muted mb-3 doctor-degree" *ngIf="doc.docDegree">
+                        {{ docDegTruncate(doc.docDegree, 60) }}
+                    </p>
+
+                    <div class="info-list small">
+                        <div class="mb-1 doctor-department">
+                            <i class="bi bi-diagram-2 me-1"></i>
+                            <strong>Department :</strong> {{doc.departmentName || 'Neuro Surgery'}}
+                        </div>
+                        <div class="mb-3 doctor-fee">
+                            <i class="bi bi-currency-dollar me-1"></i>
+                            <strong>Consultation Fee :</strong> 500 (TK)
+                        </div>
+                    </div>
+
+                    <!-- <a *ngIf="doc.scheduleData?.length != 0" [href]="urls[11]?.href" -->
+                    <a
+                        class="btn btn-appointment w-100 rounded-2 py-2 fw-bold mt-auto text-uppercase" role="button">
+                        Book Appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5 border-start border-primary border-1 p-3 schedule-part">
+            <div class="d-flex flex-column h-100">
+                <div class="schedule flex-grow-1">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <label class="fw-semibold small mb-1 text-secondary">
+                            Consultation Time
+                        </label>
+                        <i class="bi bi-calendar2-check text-primary heart-icon"></i>
+                    </div>
+
+                    <div class="schedule-module mb-3" *ngFor="let group of $any(groupedSchedules)">
+                        <div class="d-flex align-items-center mb-1">
+                            <i [class]="group.icon + ' me-2'"></i>
+                            <h6 class="mb-0 small fw-bold text-dark text-decoration-underline">{{ group.title }}</h6>
+                        </div>
+
+                        <div class="ps-3 ms-1 border-start border-light border-2 mb-2 d-flex justify-content-between flex-wrap" *ngFor="let item of group.items">
+                            <div class="schedule-day fw-medium">{{ item.scheduleDayRange }}</div>
+                            <div class="schedule-time opacity-75">- {{ item.scheduleTime }}</div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="!doc.scheduleData || doc.scheduleData.length === 0" class="text-center py-4">
+                        <p class="text-danger small mb-0">No schedule available at this time</p>
+                    </div>
+                </div>
+
+                <!-- <a *ngIf="doc.scheduleData?.length == 0" [href]="urls[11]?.href" -->
+                <a *ngIf="doc.scheduleData?.length == 0"
+                    class="btn btn-danger w-100 rounded-pill py-2 fw-bold" role="button">
+                    <i class="fa-solid fa-phone-volume me-1"></i> Hotline
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

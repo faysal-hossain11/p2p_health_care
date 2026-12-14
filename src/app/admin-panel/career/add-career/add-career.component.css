@@ -1,0 +1,56 @@
+.form-area label.form-label {
+    margin-bottom: 0px;
+    color: #013833;
+}
+.mb-3 {
+    margin-bottom: 8px !important;
+}
+.form-label, .form-check-label{
+    font-weight: bold;
+}
+.company-pic {
+    width: 100%;
+    height: 170px;
+    border: solid 3px #fff;
+    padding: 4px;
+    position: relative;
+    box-shadow: 0px 0px 26px #c9c3c3;
+    background: #e3e4e5;
+}
+.com-pi-inner {
+    width: 100%;
+    height: 114px;
+    border-bottom: solid 1px #fff;
+    margin-bottom: 5px;
+}
+.com-pi-inner img {
+    width: 100%;
+    height: 114px;
+    object-fit: contain;
+}
+button.upload-image {
+    position: relative;
+    width: 96%;
+    color: #fff;
+    background: #0087a3;
+    border-color: #006e85;
+    padding: 4px;
+    margin: auto;
+    display: table;
+}
+button.upload-image.btn.btn-info input {
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    opacity: 0;
+    left: 0px;
+}
+
+.dashboard #activeStatus.form-check-input {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.form-label, .form-check-label {
+    font-weight: bold;
+}
