@@ -7,7 +7,9 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     border: 1px solid #f1f3f5 !important;
 }
-
+.blog_card {
+    background-color: #FCEBE6;
+}
 .blog-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06) !important;

@@ -25,6 +25,7 @@ import { ServiceDetailsComponent } from "./pages/services/service-details/servic
 import { ServicesComponent } from "./pages/services/services.component";
 import { TermsConditionsComponent } from "./pages/terms-conditions/terms-conditions.component";
 import { BlogsComponent } from "./pages/blogs/blogs.component";
+import { BlogDetailsComponent } from "./pages/blog-details/blog-details.component";
 import { ReportDownloadComponent } from "./pages/report-download/report-download.component";
 import { SymptompsCheckerComponent } from "./pages/symptomps-checker/symptomps-checker.component";
 import { LoginComponent } from "./pages/login/login.component";
@@ -63,6 +64,8 @@ const routes: Routes = [
 
       // Blogs
       { path: 'blogs', component: BlogsComponent },
+      { path: 'blog/:slug', component: BlogDetailsComponent },
+      { path: 'blogs/:slug', component: BlogDetailsComponent },
 
       // Services
       { path: 'services', component: ServicesComponent },

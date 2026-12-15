@@ -125,6 +125,7 @@ import { InvestigationCardComponent } from './pages/night-lab/investigation-card
 import { CorporateEnrollmentFormComponent } from './pages/corporate/corporate-enrollment-form/corporate-enrollment-form.component';
 import { PackageDetailsComponent } from './pages/package-details/package-details.component';
 import { RegisterComponent } from './pages/register/register.component';
+import { BlogDetailsComponent } from './pages/blog-details/blog-details.component';
 
 
 
@@ -230,7 +231,8 @@ import { RegisterComponent } from './pages/register/register.component';
     InvestigationCardComponent,
     CorporateEnrollmentFormComponent,
     PackageDetailsComponent,
-    RegisterComponent
+    RegisterComponent,
+    BlogDetailsComponent
   ],
   imports: [
     CommonModule,

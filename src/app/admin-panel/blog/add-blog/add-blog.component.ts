@@ -28,7 +28,7 @@ export class AddBlogComponent implements OnInit {
     metaTitle: null,
     metaDescription: null,
     metaKeywords: null,
-    mediaType: null,
+    mediaType: 'photo',
     category: null,
     video: null,
     isYoutube: 0
@@ -58,7 +58,17 @@ export class AddBlogComponent implements OnInit {
 
     if (this.token && this.token == 'E') {
       if (this.selectedblog && this.selectedblog.id) {
-        this.blogObject = this.selectedblog;
+        // work on a copy so cancelling the modal doesn't mutate the grid's object
+        this.blogObject = { ...this.selectedblog };
+        // <input type="date"> needs yyyy-MM-dd, backend returns an ISO datetime
+        if (this.blogObject.publishDate) {
+          this.blogObject.publishDate = String(this.blogObject.publishDate).substring(0, 10);
+        }
+        this.blogObject.isActive = this.blogObject.isActive ? 1 : 0;
+        this.blogObject.isYoutube = this.blogObject.isYoutube ? 1 : 0;
+        if (!this.blogObject.mediaType) {
+          this.blogObject.mediaType = this.blogObject.video ? 'video' : 'photo';
+        }
         this.isEdit = true;
         this.title = 'Edit Blog';
       }
@@ -93,19 +103,54 @@ export class AddBlogComponent implements OnInit {
 
   }
 
+  photoFileName: string | null = null;
+
+  removePhoto(): void {
+    this.blogObject.photo = null;
+    this.imgSrc = null;
+    this.photoFileName = null;
+  }
+
   public fileChangeEvent(event: any): void {
-    let reader: any = new FileReader();
-    if (event) {
-      reader.readAsDataURL(event.target.files[0]);
-      reader.onloadend = () => {
-        let image = new Image();
-        image.src = reader.result.toString();
-        image.onload = () => {
-          this.imgSrc = image.src;
-          this.blogObject.photo = this.imgSrc;
-        };
-      };
+    const input = event?.target as HTMLInputElement;
+    const file = input?.files?.[0];
+    if (!file) return;
+
+    // Windows sometimes reports an empty file.type, so check the extension too
+    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    const allowedExt = ['jpg', 'jpeg', 'png', 'webp'];
+    if (!allowedTypes.includes(file.type) && !allowedExt.includes(ext)) {
+      this.toastr.warning('Only JPG, PNG or WEBP images are allowed');
+      input.value = '';
+      return;
     }
+
+    const maxSizeMb = 10;
+    if (file.size > maxSizeMb * 1024 * 1024) {
+      this.toastr.warning(`Image must be smaller than ${maxSizeMb} MB`);
+      input.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      let result = reader.result ? reader.result.toString() : null;
+      if (!result) return;
+      // backend expects data:image/<jpeg|png|webp>;base64,...
+      if (!result.startsWith('data:image/')) {
+        const mime = ext === 'jpg' ? 'jpeg' : ext;
+        result = result.replace(/^data:[^;]*;base64,/, `data:image/${mime};base64,`);
+      }
+      this.imgSrc = result;
+      this.blogObject.photo = result;
+      this.photoFileName = file.name;
+    };
+    reader.onerror = () => this.toastr.warning('Could not read the selected image');
+    reader.readAsDataURL(file);
+
+    // allow picking the same file again later
+    input.value = '';
   }
 
 
@@ -184,21 +229,16 @@ export class AddBlogComponent implements OnInit {
 
           // console.log('res',res);
 
-          if (res.info.success) {
-
+          if (res?.info?.success) {
             this.toastr.success(res.info.message);
-            // this.onClose.next(true);
+            this.onClose?.next(true);
             this.clearFiled();
             this.blogModalRef.hide();
           } else {
-            //  console.log("response was not successful", res);
-            //  this.toastr.warning(res.message);
-            // this.checkIfDisabled = false;
+            this.toastr.warning(res?.info?.message || 'Blog could not be saved');
           }
         }, error: (error) => {
-          //  console.log('ERROR', error);
-          //  this.toastr.warning('service endpoint is not available', error);
-          //   this.checkIfDisabled = false;
+          this.toastr.warning(this.errorMessage(error, 'Blog could not be saved'));
         }
       });
 
@@ -210,22 +250,24 @@ export class AddBlogComponent implements OnInit {
 
         next: (res) => {
 
-          if (res.info.success) {
-
+          if (res?.info?.success) {
             this.toastr.success(res.info.message);
-            // this.onClose.next(true);
+            this.onClose?.next(true);
             this.clearFiled();
             this.blogModalRef.hide();
           } else {
-            //  console.log("response was not successful", res);
-            //  this.toastr.warning(res.message);
-            // this.checkIfDisabled = false;
+            this.toastr.warning(res?.info?.message || 'Blog could not be updated');
           }
         }, error: (error) => {
-          // console.log('ERROR', error);
-
+          this.toastr.warning(this.errorMessage(error, 'Blog could not be updated'));
         }
       });
+  }
+
+  private errorMessage(error: any, fallback: string): string {
+    const e = error?.error;
+    if (typeof e === 'string' && e.length < 200) return e;
+    return e?.message || e?.info?.message || error?.message || fallback;
   }
 
 
@@ -238,12 +280,13 @@ export class AddBlogComponent implements OnInit {
     this.blogObject.description = null;
     this.blogObject.order = null;
     this.blogObject.photo = null;
+    this.photoFileName = null;
     this.blogObject.isActive = 1;
     this.blogObject.imageAltText = null;
     this.blogObject.metaTitle = null;
     this.blogObject.metaDescription = null;
     this.blogObject.metaKeywords = null;
-    this.blogObject.mediaType = null;
+    this.blogObject.mediaType = 'photo';
     this.blogObject.category = null;
     this.blogObject.video = null;
     this.blogObject.isYoutube = 0;

@@ -63,19 +63,29 @@
                             </div>
 
                             <div class="col-md-9 mb-4" *ngIf="blogObject.mediaType === 'photo'">
-                                <label for="photo" class="form-label mb-1">Photo</label>
-                                <div class="company-pic">
-                                    <div class="com-pi-inner">
-                                        <img *ngIf="!blogObject.photo" src="assets/images/hematoloy.jpg" alt="logo">
-                                        <img *ngIf="blogObject.photo" [src]="blogObject.photo">
+                                <label class="form-label mb-1">Photo</label>
+                                <div class="photo-preview">
+                                    <img *ngIf="blogObject.photo" [src]="blogObject.photo" alt="Blog photo">
+                                    <div *ngIf="!blogObject.photo" class="photo-placeholder">
+                                        <i class="fas fa-image fa-2x mb-1"></i>
+                                        <div>No image selected</div>
                                     </div>
-                                    <button class="upload-image btn btn-info">
-                                        <span>Upload Image</span>
-                                        <input type="file" class="form-control" id="" placeholder="">
-                                        <input (change)="fileChangeEvent($event)" accept=".png,.jpeg,.webp,.jpg" type="file"
-                                            class="form-control" id="" placeholder="" />
-                                    </button>
                                 </div>
+
+                                <div class="d-flex align-items-center gap-2 mt-2">
+                                    <button type="button" class="btn btn-primary btn-sm px-3"
+                                        (click)="blogPhotoInput.click()">
+                                        <i class="fas fa-upload me-1"></i>
+                                        {{ blogObject.photo ? 'Change Image' : 'Upload Image' }}
+                                    </button>
+                                    <button *ngIf="blogObject.photo" type="button" class="btn btn-outline-danger btn-sm"
+                                        (click)="removePhoto()">
+                                        <i class="fas fa-trash me-1"></i> Remove
+                                    </button>
+                                    <small class="text-muted text-truncate">{{ photoFileName || 'JPG, PNG or WEBP, max 10 MB' }}</small>
+                                </div>
+                                <input #blogPhotoInput (change)="fileChangeEvent($event)"
+                                    accept=".png,.jpeg,.jpg,.webp" type="file" style="display: none;" />
                             </div>
 
                             <div class="col-md-9 mb-3" *ngIf="blogObject.mediaType === 'video'">

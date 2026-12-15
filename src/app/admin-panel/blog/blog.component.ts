@@ -71,12 +71,28 @@ export class BlogComponent implements OnInit {
           // console.log('DataTable Error:', xhr.responseText);
         }
       },
-      'order': [[2, 'asc']],
+      'order': [[4, 'asc']],
       columns: [
         {
           title: 'ID',
           data: 'id',
           visible: false
+        },
+        // Hidden columns: node-sequelize-datatable only SELECTs the columns
+        // listed here, so photo / isYoutube must be requested for the Media column.
+        {
+          title: 'Photo',
+          data: 'photo',
+          visible: false,
+          orderable: false,
+          searchable: false
+        },
+        {
+          title: 'Is Youtube',
+          data: 'isYoutube',
+          visible: false,
+          orderable: false,
+          searchable: false
         },
         {
           width: '60px',
@@ -113,8 +129,10 @@ export class BlogComponent implements OnInit {
               } else {
                 return '<video class="video-frame" src="' + that.blogsService.playVideoById({ videoName: row.video }) + '" controls crossorigin="anonymous" style="width: 160px!important; height: 90px!important;"></video>';
               }
+            } else if (row.photo) {
+              return '<img src="' + row.photo + '" alt="" style="width: 160px!important; height: 90px!important; object-fit: cover;">';
             } else {
-              return '<img src="' + row.photo + '" style="width: 160px!important; height: 90px!important;">';
+              return '<span class="text-muted small">No image</span>';
             }
           }
         },
@@ -249,6 +267,11 @@ export class BlogComponent implements OnInit {
 
     if (!this.selectedblog) {
       this.toastr.warning('Please select a Blog');
+      return;
+    }
+
+    if (!this.blogObject || this.blogObject.id !== this.selectedblog.id) {
+      this.toastr.warning('Blog details are still loading, please try again');
       return;
     }
 

@@ -2275,8 +2275,8 @@ screen and (-ms-high-contrast: active) {
 .dashboard .sidebar {
    background: #293042;
    direction: ltr;
-   max-width: 260px;
-   min-width: 260px;
+   max-width: 280px;
+   min-width: 280px;
 
    /* Pin the sidebar to the viewport so the nav scrolls inside itself while
       the page content scrolls independently. `align-self` overrides the
