@@ -24,35 +24,35 @@ export class NightLabComponent implements OnInit {
 
   investigations: NightLabInvestigation[] = [
     {
-      iconClass: 'bi-bounding-box', // Placeholder for CT Scan icon
+      iconClass: 'bi bi-fullscreen',
       title: 'Emergency CT scan',
       subtitle: 'Stroke & head injury',
       description: 'Helps assess brain bleeding and head injuries. Sudden weakness or slurred speech needs emergency care.',
       alertText: 'A normal early CT does not rule out stroke.'
     },
     {
-      iconClass: 'bi-heart-pulse',
+      iconClass: 'bi bi-heart-pulse',
       title: 'Electrocardiogram (ECG)',
       subtitle: 'Initial MI screening',
       description: 'An initial test for heart rhythm and signs of a heart attack when there is chest pain, pressure or palpitations.',
       alertText: 'A normal ECG does not rule out MI; repeat ECG and troponin I may be needed.'
     },
     {
-      iconClass: 'bi-eyedropper', // Placeholder for Pathology
+      iconClass: 'bi bi-flask',
       title: 'Pathology tests',
       subtitle: 'Critical blood tests',
       description: 'Troponin I, creatinine, electrolytes and blood glucose support assessment of heart injury, kidney function and urgent conditions.',
       alertText: 'Confirm specific tests and reporting times by phone.'
     },
     {
-      iconClass: 'bi-bounding-box', // Re-using CT scan icon for X-ray in this example
+      iconClass: 'bi bi-upc-scan',
       title: 'X-ray',
       subtitle: 'Accident injuries · RTA',
       description: 'Doctor-guided imaging for chest, bone and leg injuries or suspected fractures after a road traffic accident.',
       alertText: 'Abdominal injuries may need CT or ultrasound. Mention pregnancy before testing.'
     },
     {
-      iconClass: 'bi-activity', // Placeholder for Ultrasound (waves)
+      iconClass: 'bi bi-water',
       title: 'Ultrasound',
       subtitle: 'Abdominal & pregnancy assessment',
       description: 'Assesses abdominal pain, pregnancy location and fetal heartbeat when there is bleeding, suspected IVD or fetal distress, as advised by a doctor.',
@@ -63,15 +63,15 @@ export class NightLabComponent implements OnInit {
 
   visitSteps = [
     {
-      icon: 'fa-solid fa-phone-volume',
+      icon: 'bi bi-telephone',
       text: 'Confirm test availability, preparation and charges by phone.'
     },
     {
-      icon: 'fa-regular fa-file-lines',
+      icon: 'bi bi-file-earmark-text',
       text: 'Bring your prescription, previous reports and medicine list.'
     },
     {
-      icon: 'fa-solid fa-clipboard-list',
+      icon: 'bi bi-clipboard2-pulse',
       text: 'Mention pregnancy, kidney problems or allergies. Do not stop medicines on your own.'
     }
   ];  
@@ -122,6 +122,13 @@ export class NightLabComponent implements OnInit {
     });
   }
 
+  /** Accepts "bi bi-flask", "bi-flask" or a Font Awesome class ("fa-solid fa-flask"). */
+  private normalizeIcon(icon: string | null | undefined): string {
+    const value = (icon || '').trim();
+    if (!value) return 'bi bi-activity';
+    return /^bi-/.test(value) ? `bi ${value}` : value;
+  }
+
   private toInvestigation(item: any): NightLabInvestigation {
     const descriptionParts = (item.shortDescription || '')
       .split(/\r?\n/)
@@ -131,7 +138,7 @@ export class NightLabComponent implements OnInit {
 
     return {
       id: item.id,
-      iconClass: (item.icon || 'bi bi-activity').replace(/^bi\s+/, ''),
+      iconClass: this.normalizeIcon(item.icon),
       title: item.keyTitle || '',
       subtitle: descriptionParts[0] || '',
       description: descriptionParts[1] || '',

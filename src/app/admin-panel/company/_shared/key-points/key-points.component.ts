@@ -267,13 +267,18 @@ export class KeyPointsComponent {
   }
 
   clearForm(){
-    this.keyObject.orderNo = null;
-    this.keyObject.keyTitle = null;
-    this.keyObject.shortDescription = null;
-    this.keyObject.icon = '';
-    this.keyObject.photo = null;
-    this.keyObject.photoId = null;
-    this.keyObject.activeStatus = 1;
+    // Reset to "create" mode so the next save adds a new record instead of updating the last edited one
+    this.keyObject = {
+      orderNo: null,
+      lookupId: this.lookupId,
+      lookupType: this.lookupTypeNo,
+      keyTitle: null,
+      shortDescription: null,
+      icon: '',
+      photo: null,
+      photoId: null,
+      activeStatus: 1,
+    };
     if (this.keyPointFileInput?.nativeElement) {
       this.keyPointFileInput.nativeElement.value = '';
     }

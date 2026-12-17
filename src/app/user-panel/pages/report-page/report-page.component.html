@@ -113,7 +113,19 @@
 
             <form *ngIf="!otpVerified" [formGroup]="searchForm" (ngSubmit)="submitPhoneSearch()" novalidate>
               <div class="report-search-row">
-                <div class="position-relative flex-grow-1">
+                <div class="position-relative">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="position-absolute start-0 top-50 translate-middle-y ms-3 report-field-icon" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5"/><path d="M13 14h5"/></svg>
+                  <input
+                    type="text"
+                    formControlName="patientId"
+                    (input)="onPatientIdInput()"
+                    autocomplete="off"
+                    class="form-control ps-5 input-custom-height report-phone-input rounded-3"
+                    placeholder="Patient ID (on your receipt)"
+                    aria-label="Patient ID (on your receipt)"
+                  />
+                </div>
+                <div class="position-relative">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="position-absolute start-0 top-50 translate-middle-y ms-3 report-field-icon" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   <input
                     type="tel"
@@ -129,6 +141,13 @@
                     [class.is-invalid]="searchForm.get('phoneNo')?.touched && searchForm.get('phoneNo')?.invalid"
                   />
                 </div>
+              </div>
+
+              <p *ngIf="!hasSearched && !searchError" class="report-entry-hint mt-3 mb-0">
+                A 6-digit OTP will be sent to verify your identity
+              </p>
+
+              <div class="report-search-actions">
                 <button
                   type="submit"
                   [disabled]="isSearching || isSendingOtp"
@@ -140,10 +159,6 @@
                 </button>
               </div>
             </form>
-
-            <p *ngIf="!hasSearched && !searchError" class="report-entry-hint mt-3 mb-0">
-              A 6-digit OTP will be sent to verify your identity.
-            </p>
 
             <p
               *ngIf="searchForm.get('phoneNo')?.touched && searchForm.get('phoneNo')?.invalid && phoneNo"

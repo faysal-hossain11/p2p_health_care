@@ -1,74 +1,65 @@
 /* =========================================================
-   SECTION WRAPPER
-   Uses your project's background variables. 
-   If this is inside a card, it will adapt automatically.
+   HERO (inside app-subpages-header)
 ========================================================= */
-.night-lab-hero {
-    background-color: var(--bg-color);
-    color: var(--dark-color);
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-
 @media (min-width: 992px) {
     ::ng-deep app-night-lab app-subpages-header .subpage-header {
-        min-height: 650px !important;
+        min-height: 600px !important;
     }
 }
 
-/* =========================================================
-   TYPOGRAPHY & COLORS
-========================================================= */
+.night-hero {
+    color: #fff;
+}
 
-/* Top Label */
 .clinic-label {
     display: flex;
     align-items: center;
-    font-size: var(--fs-14);
+    font-size: 14px;
     font-weight: var(--fw-500);
-    color: var(--muted-text-color);
+    color: #fff;
 }
 
 .clinic-label i {
     color: var(--secondary-color);
-    /* Orange icon */
-    font-size: var(--fs-16);
+    font-size: 16px;
 }
 
-/* Main Title */
 .hero-title {
-    font-size: var(--fs-56);
-    font-weight: var(--fw-600);
+    font-size: 50px;
+    font-weight: var(--fw-400);
     color: var(--secondary-color);
-    /* The distinct Orange from the screenshot */
     line-height: 1.1;
-    letter-spacing: -1px;
+    letter-spacing: -0.5px;
 }
 
-/* Subtitle */
 .hero-subtitle {
-    font-size: var(--fs-28);
-    font-weight: var(--fw-600);
-    color: var(--dark-color);
+    font-size: 24px;
+    font-weight: var(--fw-500);
+    color: #fff;
     line-height: 1.3;
 }
 
-/* Description */
 .hero-description {
-    font-size: var(--fs-16);
-    font-weight: var(--fw-400);
-    color: var(--dark-color);
-    opacity: 0.85;
-    max-width: 620px;
-    line-height: 1.6;
+    font-size: 16px;
+    color: #fff;
+    opacity: 0.92;
+    max-width: 520px;
+    line-height: 1.55;
 }
 
-/* =========================================================
-   TIME & LOCATION
-========================================================= */
+.hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+}
+
 .time-info {
-    font-size: var(--fs-18);
-    color: var(--dark-color);
+    display: inline-flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: var(--fw-500);
+    color: #fff;
 }
 
 .time-info i {
@@ -76,407 +67,332 @@
 }
 
 .location-info {
-    font-size: var(--fs-16);
-    color: var(--muted-text-color);
-    font-weight: var(--fw-400);
+    font-size: 14px;
+    color: #fff;
 }
 
-/* =========================================================
-   CALL BUTTON
-========================================================= */
 .call-btn {
-    background-color: var(--secondary-color);
-    color: #ffffff;
-    border: none;
-    border-radius: var(--radius-10);
-    padding: 12px 24px;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 12px;
+    padding: 10px 26px;
+    color: #2b2b2b;
     text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(var(--secondary-color-rgb), 0.2);
+    background-color: var(--secondary-color);
+    border-radius: var(--radius-10);
+    box-shadow: 0 4px 15px rgba(var(--secondary-color-rgb), 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .call-btn:hover {
+    color: #2b2b2b;
     background-color: rgba(var(--secondary-color-rgb), 0.9);
-    color: #ffffff;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(var(--secondary-color-rgb), 0.3);
+    box-shadow: 0 6px 20px rgba(var(--secondary-color-rgb), 0.35);
 }
 
 .call-btn i {
-    font-size: var(--fs-22);
-    /* Slightly larger icon */
+    font-size: 15px;
 }
 
-/* Button Text Layout */
 .btn-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    line-height: 1.2;
+    line-height: 1.25;
 }
 
-.call-label {
-    font-size: var(--fs-12);
-    /* Smaller label */
-    font-weight: var(--fw-400);
-    opacity: 0.9;
-}
-
+.call-label,
 .call-number {
-    font-size: var(--fs-16);
+    font-size: 14px;
     font-weight: var(--fw-400);
-    letter-spacing: 0.5px;
-    opacity: 0.9;
 }
 
-/* =========================================================
-   DARK MODE OVERRIDES
-   (Only needed for things that don't auto-invert 
-   from the root variables)
-========================================================= */
-:host-context(.dark-mode) .hero-description {
-    color: var(--gray-200);
-    /* Ensure text is bright enough */
-    opacity: 1;
+.hero-caption {
+    margin-top: 28px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
 }
 
-:host-context(.dark-mode) .time-info {
-    color: var(--gray-100);
-}
-
-:host-context(.dark-mode) .call-btn {
-    /* Optional: Make the button pop a bit more in dark mode */
-    box-shadow: 0 4px 15px rgba(var(--secondary-color-rgb), 0.15);
-}
-
-/* =========================================================
-   RESPONSIVE ADJUSTMENTS
-========================================================= */
 @media (max-width: 768px) {
     .hero-title {
-        font-size: var(--fs-40);
+        font-size: 40px;
     }
 
     .hero-subtitle {
-        font-size: var(--fs-22);
-    }
-
-    .hero-description {
-        font-size: var(--fs-16);
+        font-size: 20px;
     }
 
     .call-btn {
         width: 100%;
+        justify-content: center;
     }
 }
 
 
-
-
-
 /* =========================================================
-   BANNER WRAPPER
-   Transparent by default so it sits nicely on your page.
-   If you want a slight background tint like the screenshot,
-   uncomment the background line below.
+   EMERGENCY WARNING BANNER
 ========================================================= */
 .emergency-warning-banner {
-    /* background-color: rgba(var(--danger-color-rgb), 0.03); */
-    padding: var(--gap-5) 0;
-    border-top: 1px solid transparent;
-    border-bottom: 1px solid transparent;
-    transition: all 0.3s ease;
-    background: linear-gradient(135deg, rgba(255, 255, 255, .62) 0%, rgba(236, 233, 230, .48) 100%);
+    padding: 22px 0;
+    background: rgba(250, 232, 226, 0.88);
+    border-bottom: 1px solid rgba(var(--danger-color-rgb), 0.08);
 }
 
-:host-context(.dark-mode) .emergency-warning-banner {
-    background: linear-gradient(135deg, rgba(30, 30, 30, .62) 0%, rgba(50, 50, 50, .48) 100%);
-    border-top: 1px solid rgba(var(--danger-color-rgb), 0.2);
-    border-bottom: 1px solid rgba(var(--danger-color-rgb), 0.2);
-}
-
-/* =========================================================
-   LAYOUT
-========================================================= */
 .warning-content {
     display: flex;
     align-items: flex-start;
-    gap: var(--gap-4);
-    /* 32px gap between icon and text */
+    gap: 14px;
 }
 
-/* =========================================================
-   ICON STYLING
-========================================================= */
 .warning-icon-wrapper {
     flex-shrink: 0;
     color: var(--danger-color);
-    /* The exact orange/red from your variables */
-    font-size: 28px;
-    /* Scaled to match the screenshot proportion */
+    font-size: 24px;
     line-height: 1;
     margin-top: 2px;
-    /* Slight optical adjustment to align with text */
 }
 
-/* =========================================================
-   TYPOGRAPHY
-========================================================= */
 .warning-text-wrapper {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-6);
-    /* 10px gap between title and description */
+    gap: 4px;
 }
 
 .warning-title {
-    font-size: var(--fs-18);
-    font-weight: var(--fw-500);
-    color: var(--dark-color);
     margin: 0;
+    font-size: 18px;
+    font-weight: var(--fw-400);
+    color: var(--dark-color);
     line-height: 1.4;
 }
 
 .warning-desc {
-    font-size: var(--fs-14);
-    font-weight: var(--fw-400);
-    color: var(--muted-text-color);
+    font-size: 14px;
+    color: var(--dark-color);
+    opacity: 0.85;
     line-height: 1.5;
 }
 
-/* =========================================================
-   DARK MODE OVERRIDES
-========================================================= */
 :host-context(.dark-mode) .emergency-warning-banner {
-    /* Optional: A very subtle dark red tint for dark mode */
-    /* background-color: rgba(var(--danger-color-rgb), 0.05); */
+    background: rgba(60, 30, 26, 0.7);
+    border-bottom-color: rgba(var(--danger-color-rgb), 0.2);
 }
 
 :host-context(.dark-mode) .warning-icon-wrapper {
     color: #ff6b6b;
-    /* Slightly brighter red/orange for dark mode visibility */
 }
-
-/* :host-context(.dark-mode) .warning-title {
-  color: var(--gray-100);
-} */
 
 :host-context(.dark-mode) .warning-desc {
     color: var(--gray-300);
-    /* Lighter muted text for readability */
 }
 
-/* =========================================================
-   RESPONSIVE
-========================================================= */
 @media (max-width: 768px) {
     .warning-content {
-        flex-direction: column;
-        gap: var(--gap-6);
-    }
-
-    .warning-icon-wrapper {
-        font-size: 24px;
-        margin-bottom: var(--gap-6);
+        gap: 10px;
     }
 }
 
 
-
-
 /* =========================================================
-   WRAPPER
-   Transparent so it sits on your existing background
-========================================================= */
-.night-lab-info-wrapper {
-    background-color: transparent;
-}
-
-/* =========================================================
-   GLASSMORPHISM CARD (Light Mode)
+   SHARED GLASS SURFACE
 ========================================================= */
 .glass-info-card {
-    background: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    border-radius: var(--radius-20);
-    padding: var(--gap-4) var(--gap-5);
-    /* 32px top/bottom, 20px left/right */
-    display: flex;
-    align-items: flex-start;
-    gap: var(--gap-5);
-    /* Space between icon and text */
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
-    transition: all 0.3s ease;
+    background: rgba(238, 238, 244, 0.62);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 10px 30px rgba(30, 60, 80, 0.08);
 }
 
+:host-context(.dark-mode) .glass-info-card {
+    background: rgba(15, 26, 36, 0.65);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+
 /* =========================================================
-   ICON STYLING
+   INTRO CARD
 ========================================================= */
+.night-lab-info-wrapper {
+    padding: 40px 0 0;
+}
+
+.glass-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 28px 32px 34px;
+    border-radius: var(--radius-15);
+}
+
 .info-icon-wrapper {
     flex-shrink: 0;
-    width: 56px;
-    height: 56px;
-    /* Light blue background matching the screenshot */
-    background-color: rgba(var(--primary-color-rgb), 0.1);
-    border-radius: var(--radius-15);
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 54px;
+    height: 54px;
+    font-size: 26px;
     color: var(--primary-color);
-    /* Primary blue icon */
-    font-size: 28px;
+    background-color: rgba(var(--primary-color-rgb), 0.1);
+    border: 1px solid rgba(var(--primary-color-rgb), 0.2);
+    border-radius: 12px;
 }
 
-/* =========================================================
-   TYPOGRAPHY
-========================================================= */
 .info-content {
     display: flex;
     flex-direction: column;
 }
 
 .info-title {
-    font-size: var(--fs-28);
-    font-weight: var(--fw-500);
+    margin-bottom: 8px;
+    font-size: 28px;
+    font-weight: var(--fw-400);
     color: var(--dark-color);
-    margin-bottom: var(--gap-4);
-    /* Space between title and first line */
 }
 
 .info-text {
-    font-size: var(--fs-16);
-    font-weight: var(--fw-400);
+    margin-bottom: 10px;
+    font-size: 16px;
     color: var(--dark-color);
-    line-height: 1.6;
-    margin-bottom: var(--gap-5);
-    /* Space between paragraphs */
+    line-height: 1.55;
 }
 
 .info-author {
-    font-size: var(--fs-14);
-    font-weight: var(--fw-500);
+    margin: 2px 0 0;
+    font-size: 14px;
     color: var(--secondary-color);
-    /* Orange text */
-    margin: 0;
-}
-
-/* =========================================================
-   DARK MODE OVERRIDES
-========================================================= */
-:host-context(.dark-mode) .glass-info-card {
-    background: rgba(15, 26, 36, 0.6);
-    /* Dark glass */
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
 :host-context(.dark-mode) .info-icon-wrapper {
     background-color: rgba(var(--primary-color-rgb), 0.15);
-    color: var(--primary-color);
 }
 
-/* :host-context(.dark-mode) .info-title,
-:host-context(.dark-mode) .info-text {
-  color: var(--gray-100);
-} */
-
-:host-context(.dark-mode) .info-author {
-    color: var(--secondary-color);
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
 @media (max-width: 768px) {
     .glass-info-card {
         flex-direction: column;
-        padding: var(--gap-5);
+        gap: 16px;
+        padding: 22px;
     }
 
     .info-title {
-        font-size: var(--fs-22);
+        font-size: 22px;
     }
 }
 
 
-
-
-
+/* =========================================================
+   INVESTIGATIONS
+========================================================= */
 .investigations-section {
-    background-color: transparent;
+    padding: 90px 0 50px;
 }
 
 .section-header {
-    text-align: left;
+    margin-bottom: 28px;
 }
 
 .section-title {
-    font-size: var(--fs-28);
+    margin-bottom: 4px;
+    font-size: 28px;
     font-weight: var(--fw-400);
     color: var(--dark-color);
-    margin-bottom: var(--gap-6);
 }
 
 .section-subtitle {
-    font-size: var(--fs-16);
-    color: var(--muted-text-color);
     margin: 0;
-    font-weight: var(--fw-400);
+    font-size: 16px;
+    color: var(--muted-text-color);
 }
 
-/* Dark Mode Overrides */
-/* :host-context(.dark-mode) .section-title {
-  color: var(--gray-100);
-}
-
-:host-context(.dark-mode) .section-subtitle {
-  color: var(--gray-300);
-} */
-
-
-
-
-/* Card Container - Light Mode */
-.before-visit.section {
-    background-color: rgba(var(--primary-color-rgb), 0.1);
-    transition: background-color 0.3s ease;
-}
-
-.before-visit-card {
-    /* background-color: var(--secondary-subtle-color); */
-    /* border: 1px solid rgba(var(--secondary-color-rgb), 0.25); */
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-/* Title */
-.before-visit-card .title-all {
-    font-size: var(--fs-28);
+.investigations-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 0;
+    font-size: 14px;
     color: var(--dark-color);
 }
 
-/* Icon box styling */
-.visit-icon-box {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.investigations-note i {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+    .investigations-section {
+        padding: 56px 0 36px;
+    }
+}
+
+
+/* =========================================================
+   BEFORE YOUR VISIT
+========================================================= */
+.before-visit {
+    padding: 44px 0 40px;
     background-color: rgba(var(--primary-color-rgb), 0.1);
+    border-top: 1px solid rgba(var(--primary-color-rgb), 0.12);
+}
+
+.before-visit-title {
+    margin-bottom: 18px;
+    font-size: 24px;
+    font-weight: var(--fw-400);
+    color: var(--dark-color);
+}
+
+.visit-steps {
+    margin-bottom: 26px;
+}
+
+.visit-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.visit-step-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 18px;
+    color: var(--primary-color);
+}
+
+.visit-step-text {
+    margin: 0;
+    font-size: 14px;
+    color: var(--dark-color);
+    line-height: 1.55;
+}
+
+.visit-call-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    font-size: 14px;
+    color: #2b2b2b;
+    text-decoration: none;
+    background-color: var(--secondary-color);
     border-radius: var(--radius-10);
+    transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
-/* Dark Mode Overrides */
-.dark-mode .before-visit-card {
-    background-color: var(--bg-card);
-    border: 1px solid #1a2733 !important;
+.visit-call-btn:hover {
+    color: #2b2b2b;
+    background-color: rgba(var(--secondary-color-rgb), 0.9);
+    transform: translateY(-2px);
 }
 
-.dark-mode .visit-icon-box {
-    background-color: rgba(var(--primary-color-rgb), 0.15);
-    color: var(--primary-color) !important;
+.visit-location {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: var(--muted-text-color);
+}
+
+:host-context(.dark-mode) .before-visit {
+    background-color: rgba(var(--primary-color-rgb), 0.08);
 }

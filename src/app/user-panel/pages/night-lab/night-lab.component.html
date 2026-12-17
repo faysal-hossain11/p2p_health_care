@@ -1,178 +1,132 @@
 <app-subpages-header [breadcrumb]="'Night Lab'" [bgImage]="'assets/images/headers/night-lab-hero.jpg'">
 
-    <div class="container px-0">
+    <div class="container px-0 night-hero">
 
         <!-- Top Label -->
-        <div class="clinic-label mb-3 text-light">
-            <i class="bi bi-clock-history me-2"></i>
+        <div class="clinic-label mb-2">
+            <i class="bi bi-moon me-2"></i>
             <span>P2P Health Care PLC · Chattogram's first night lab</span>
         </div>
 
         <!-- Main Title -->
-        <h1 class="hero-title mb-3 text-secondary fw-400">
-            Night Lab
-        </h1>
+        <h1 class="hero-title mb-2">Night Lab</h1>
 
         <!-- Subtitle -->
-        <h2 class="hero-subtitle mb-3 text-light fw-400">
-            Emergency diagnostic support through the night
-        </h2>
+        <h2 class="hero-subtitle mb-2">Emergency diagnostic support through the night</h2>
 
         <!-- Description -->
-        <p class="hero-description mb-4 text-light">
+        <p class="hero-description mb-4">
             CT, ECG, blood tests, X-ray and ultrasound—overnight diagnostics guided by your doctor.
         </p>
 
-        <!-- Bottom Row: Time/Location & Call Button -->
-        <div class="row align-items-center g-4 mt-lg-4">
-
-            <!-- Time & Location -->
-            <div class="col-12 col-md-7 col-lg-7">
-                <div class="time-location-wrapper d-flex flex-wrap align-items-center gap-3 gap-md-4 text-light">
-
-                    <div class="time-info d-flex align-items-center text-light">
-                        <i class="bi bi-clock me-2"></i>
-                        <span class="fw-500">11 PM — 7 AM</span>
-                    </div>
-
-                    <div class="location-info text-light">
-                        <span>Chattogram, Bangladesh</span>
-                    </div>
-
-                </div>
+        <!-- Time / Location / Call -->
+        <div class="hero-meta-row">
+            <div class="time-info">
+                <i class="bi bi-clock me-2"></i>
+                <span>11 PM — 7 AM</span>
             </div>
 
-            <!-- Call Button -->
-            <div class="col-12 col-md-5 col-lg-4 text-md-end">
-                <a href="tel:09643808080" class="btn call-btn w-100 w-md-auto text-dark">
-                    <i class="bi bi-telephone me-2"></i>
-                    <div class="btn-text">
-                        <span class="call-label">Call us</span>
-                        <span class="call-number">09643 80 80 80</span>
-                    </div>
-                </a>
-            </div>
+            <span class="location-info">Chattogram, Bangladesh</span>
 
+            <a href="tel:09643808080" class="call-btn">
+                <i class="bi bi-telephone"></i>
+                <span class="btn-text">
+                    <span class="call-label">Call us</span>
+                    <span class="call-number">09643 80 80 80</span>
+                </span>
+            </a>
         </div>
+
+        <p class="hero-caption mb-0">Illustrative image</p>
 
     </div>
 
 </app-subpages-header>
 
 
-
-
-
+<!-- Emergency warning -->
 <div class="emergency-warning-banner">
     <div class="container">
-
         <div class="warning-content">
-            <!-- Left Icon -->
             <div class="warning-icon-wrapper">
                 <i class="bi bi-exclamation-triangle"></i>
             </div>
-
-            <!-- Right Text -->
             <div class="warning-text-wrapper">
-                <h4 class="warning-title">
-                    Suspected stroke or heart attack? Do not wait.
-                </h4>
+                <h4 class="warning-title">Suspected stroke or heart attack? Do not wait.</h4>
                 <p class="warning-desc mb-0">
                     Go to a hospital emergency department or call 999 now. Do not delay care while waiting for tests or
                     a callback.
                 </p>
             </div>
         </div>
-
     </div>
 </div>
 
 
-
-<section class="night-lab-info-wrapper py-5">
+<!-- Intro card -->
+<section class="night-lab-info-wrapper">
     <div class="container">
-
         <div class="glass-info-card">
-
-            <!-- Left Icon -->
             <div class="info-icon-wrapper">
                 <i class="bi bi-moon"></i>
             </div>
-
-            <!-- Right Content -->
             <div class="info-content">
                 <h2 class="info-title">Chattogram's first night lab</h2>
-
                 <p class="info-text">We are opening Chattogram's first night lab.</p>
                 <p class="info-text">Your support and guidance will carry this service further.</p>
                 <p class="info-text">Our purpose is not business — it is service.</p>
-                <p class="info-text mb-4">There is no extra charge for Night Lab tests — the price is the same as in the
-                    day.</p>
-
+                <p class="info-text">There is no extra charge for Night Lab tests — the price is the same as in the day.</p>
                 <p class="info-author">— P2P Health Care PLC</p>
             </div>
-
         </div>
-
     </div>
 </section>
 
 
-
-
-<section class="investigations-section py-5">
+<!-- Investigations -->
+<section class="investigations-section">
     <div class="container">
 
-        <!-- Section Header -->
-        <div class="section-header mb-5">
+        <div class="section-header">
             <h2 class="section-title">{{ investigationsTitle }}</h2>
             <p class="section-subtitle">{{ investigationsSubtitle }}</p>
         </div>
 
-        <!-- Cards Grid Loop -->
-        <div class="row g-4">
+        <div class="row g-3">
             <div class="col-12 col-md-6 col-lg-4" *ngFor="let item of investigations">
                 <app-investigation-card [data]="item"></app-investigation-card>
             </div>
         </div>
 
+        <p class="investigations-note">
+            <i class="bi bi-shield-check"></i>
+            <span>Night Lab supports diagnosis; it does not replace emergency treatment.</span>
+        </p>
+
     </div>
 </section>
 
 
-<section class="section before-visit mt-lg-5 mt-4">
+<!-- Before your visit -->
+<section class="before-visit">
     <div class="container">
-        <div class="before-visit-card">
 
-            <!-- Section Title -->
-            <h2 class="title-all fw-400 mb-4">Before your visit</h2>
+        <h2 class="before-visit-title">Before your visit</h2>
 
-            <!-- Information Points Row -->
-            <div class="row g-4 align-items-center mb-4">
-                <div class="col-lg-4" *ngFor="let step of visitSteps">
-                    <div class="d-flex align-items-start gap-3">
-                        <div class="visit-icon-box flex-shrink-0 text-primary">
-                            <i [class]="step.icon + ' fs-22'"></i>
-                        </div>
-                        <p class="fs-14 mb-0 muted-text-color lh-section">
-                            {{ step.text }}
-                        </p>
-                    </div>
+        <div class="row g-3 visit-steps">
+            <div class="col-lg-4" *ngFor="let step of visitSteps">
+                <div class="visit-step">
+                    <i [class]="step.icon + ' visit-step-icon'"></i>
+                    <p class="visit-step-text">{{ step.text }}</p>
                 </div>
             </div>
-
-            <!-- Call to Action / Location Footer -->
-            <div
-                class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3">
-                <a href="tel:09643808080"
-                    class="btn brand-btn brand-btn-secondary px-4 py-2 d-inline-flex align-items-center gap-2 fw-500">
-                    <i class="fa-solid fa-phone"></i> 09643 80 80 80
-                </a>
-                <span class="muted-text-color fs-14">
-                    Chattogram, Bangladesh
-                </span>
-            </div>
-
         </div>
+
+        <a href="tel:09643808080" class="visit-call-btn">
+            <i class="bi bi-telephone"></i>
+            <span>09643 80 80 80</span>
+        </a>
+        <p class="visit-location">Chattogram, Bangladesh</p>
+
     </div>
 </section>

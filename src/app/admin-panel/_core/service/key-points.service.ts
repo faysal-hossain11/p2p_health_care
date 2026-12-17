@@ -31,7 +31,7 @@ export class KeyPointsService {
   private LOOKUP_TYPE_URL = `/assets/json/lookup-type.json`;
   private LOOKUP_MN_URL = `/assets/json/lookup-menu.json`;
 
-  constructor(
+  constructor(  
     private http: HttpClient
   ) { }
 

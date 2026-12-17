@@ -77,6 +77,7 @@ export class ReportPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     this.searchForm = this.fb.group({
+      patientId: [''],
       phoneNo: ['', [Validators.required, Validators.pattern(this.phonePattern)]]
     });
     this.loadUrls();
@@ -100,6 +101,27 @@ export class ReportPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
   get phoneNo(): string {
     return (this.searchForm.get('phoneNo')?.value || '').trim();
+  }
+
+  get patientId(): string {
+    return String(this.searchForm.get('patientId')?.value || '').trim();
+  }
+
+  onPatientIdInput(): void {
+    if (!this.isSearching && !this.isSendingOtp && !this.selectedPatient) {
+      this.patients = [];
+      this.hasSearched = false;
+      this.searchError = '';
+    }
+  }
+
+  /** Optional Patient ID (from the receipt) narrows the phone search to the matching HN / Reg no. */
+  private filterByPatientId(patients: any[]): any[] {
+    const id = this.patientId.toLowerCase();
+    if (!id) return patients;
+    return patients.filter((p: any) =>
+      [p?.hospitalNumber, p?.regNo].some((v) => String(v ?? '').trim().toLowerCase() === id)
+    );
   }
 
   get showNoPatientMessage(): boolean {
@@ -159,7 +181,7 @@ export class ReportPageComponent implements OnInit, AfterViewInit, OnDestroy {
             return;
           }
 
-          this.patients = this.normalizePatients(response);
+          this.patients = this.filterByPatientId(this.normalizePatients(response));
           this.isSearching = false;
         },
         error: (error: any) => {
