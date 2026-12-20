@@ -1,0 +1,140 @@
+<div class="purchase-backdrop" (click)="!paying && close()"></div>
+
+<div class="purchase-wrap">
+    <section #dialog class="purchase-dialog" role="dialog" aria-modal="true" aria-labelledby="purchase-title">
+        <button type="button" class="purchase-close" (click)="close()" [disabled]="paying" aria-label="Close">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+
+        <header class="purchase-header">
+            <h2 id="purchase-title"><i class="bi bi-patch-check" aria-hidden="true"></i> Purchase this package</h2>
+            <p>{{ packageName }} — ৳{{ packagePrice | number:'1.0-0' }}</p>
+        </header>
+
+        <p class="purchase-notice">Demo payment — no money will be charged.</p>
+
+        <!-- Step 1: details -->
+        <form *ngIf="step === 'details'" #detailsForm="ngForm" (ngSubmit)="goToPayment(detailsForm.valid)" novalidate>
+            <label class="field">
+                <span class="field-label">Your name</span>
+                <input type="text" name="name" [(ngModel)]="form.name" required maxlength="100" autocomplete="name">
+            </label>
+
+            <label class="field">
+                <span class="field-label">Your mobile</span>
+                <input type="tel" name="mobile" [(ngModel)]="form.mobile" #mobile="ngModel" required
+                    [pattern]="mobilePattern" placeholder="01XXXXXXXXX" autocomplete="tel" inputmode="tel">
+                <small class="field-error" *ngIf="mobile.invalid && mobile.touched && form.mobile">
+                    Enter a valid Bangladeshi mobile number.
+                </small>
+            </label>
+
+            <fieldset class="address-box">
+                <legend>Address</legend>
+
+                <label class="field">
+                    <span class="field-label small">Address line *</span>
+                    <input type="text" name="addressLine" [(ngModel)]="form.addressLine" required maxlength="255" autocomplete="street-address">
+                </label>
+
+                <div class="field-grid">
+                    <label class="field">
+                        <span class="field-label small">House no.</span>
+                        <input type="text" name="houseNo" [(ngModel)]="form.houseNo" maxlength="30">
+                    </label>
+                    <label class="field">
+                        <span class="field-label small">Road no.</span>
+                        <input type="text" name="roadNo" [(ngModel)]="form.roadNo" maxlength="30">
+                    </label>
+                    <label class="field">
+                        <span class="field-label small">Block no.</span>
+                        <input type="text" name="blockNo" [(ngModel)]="form.blockNo" maxlength="30">
+                    </label>
+                </div>
+
+                <div class="field-grid">
+                    <label class="field">
+                        <span class="field-label small">District *</span>
+                        <select name="districtNo" [ngModel]="form.districtNo" (ngModelChange)="onDistrictChange($event)"
+                            required [disabled]="loadingDistricts">
+                            <option [ngValue]="null">{{ loadingDistricts ? 'Loading…' : 'Select' }}</option>
+                            <option *ngFor="let d of districts" [ngValue]="d.id">{{ d.name }}</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span class="field-label small">Thana *</span>
+                        <select name="thanaNo" [(ngModel)]="form.thanaNo" required
+                            [disabled]="form.districtNo == null || loadingThanas">
+                            <option [ngValue]="null">
+                                {{ form.districtNo == null ? 'Select district' : (loadingThanas ? 'Loading…' : 'Select') }}
+                            </option>
+                            <option *ngFor="let t of thanas" [ngValue]="t.id">{{ t.name }}</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span class="field-label small">Country *</span>
+                        <select name="country" [(ngModel)]="form.country" required>
+                            <option *ngFor="let c of countries" [ngValue]="c">{{ c }}</option>
+                        </select>
+                    </label>
+                </div>
+
+                <p class="field-error" *ngIf="locationError">
+                    {{ locationError }}
+                    <button type="button" class="link-btn" *ngIf="!districts.length" (click)="loadDistricts()">Retry</button>
+                </p>
+            </fieldset>
+
+            <div class="field">
+                <span class="field-label">Free breakfast (after blood tests)</span>
+                <div class="choice-row two" role="radiogroup" aria-label="Breakfast">
+                    <button type="button" class="choice" role="radio"
+                        *ngFor="let b of ['Vegetarian', 'Non-vegetarian']"
+                        [class.active]="form.breakfast === b" [attr.aria-checked]="form.breakfast === b"
+                        (click)="form.breakfast = $any(b)">{{ b }}</button>
+                </div>
+            </div>
+
+            <button type="submit" class="primary-btn"
+                [disabled]="detailsForm.invalid || form.districtNo == null || form.thanaNo == null">
+                Continue to payment
+            </button>
+        </form>
+
+        <!-- Step 2: payment -->
+        <div *ngIf="step === 'payment'">
+            <div class="choice-row three" role="radiogroup" aria-label="Payment method">
+                <button type="button" class="choice pay-choice" role="radio" *ngFor="let m of payMethods"
+                    [class.active]="form.payMethod === m.key" [attr.aria-checked]="form.payMethod === m.key"
+                    (click)="form.payMethod = m.key" [disabled]="paying">
+                    <i class="bi" [ngClass]="m.icon" aria-hidden="true"></i>
+                    <span>{{ m.label }}</span>
+                </button>
+            </div>
+
+            <dl class="summary">
+                <div class="summary-row"><dt>Deliver to</dt><dd>{{ selectedThana }}, {{ selectedDistrict }}</dd></div>
+                <div class="summary-row"><dt>Breakfast</dt><dd>{{ form.breakfast }}</dd></div>
+                <div class="summary-row total"><dt>Total</dt><dd>৳{{ packagePrice | number:'1.0-0' }}</dd></div>
+            </dl>
+
+            <div class="action-row">
+                <button type="button" class="secondary-btn" (click)="step = 'details'" [disabled]="paying">Back</button>
+                <button type="button" class="primary-btn solid" (click)="pay()" [disabled]="paying">
+                    <span *ngIf="paying" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                    {{ paying ? 'Processing…' : 'Pay (demo)' }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: done -->
+        <div *ngIf="step === 'done'" class="done" aria-live="polite">
+            <span class="done-icon"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+            <h3>Payment successful!</h3>
+            <p class="done-label">Reference</p>
+            <p class="done-ref">{{ reference }}</p>
+            <p class="done-note">Our team will contact you shortly to schedule.</p>
+            <button type="button" class="text-btn" (click)="close()">Close</button>
+        </div>
+    </section>
+</div>

@@ -1,6 +1,6 @@
 <article
     class="package-card"
-    [ngClass]="displayGenderClass">
+    [ngClass]="themeClass">
     <div class="package-image-wrap">
         <img
             *ngIf="data?.img"
@@ -11,7 +11,7 @@
         <span class="gender-badge" *ngIf="displayGender">
             <i
                 class="bi"
-                [ngClass]="displayGenderClass === 'gender-female' ? 'bi-person-standing-dress' : 'bi-person-fill'"
+                [ngClass]="badgeIcon"
                 aria-hidden="true"></i>
             {{ displayGenderLabel }}
         </span>

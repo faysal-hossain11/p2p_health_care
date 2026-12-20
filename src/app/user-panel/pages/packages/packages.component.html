@@ -1,72 +1,163 @@
-<app-subpages-header 
-    [breadcrumb]="'Medical Packages'"
-    [title]="'Popular Health Packages'"
-    [description]="'Choose the right package for your needs'"
-    [bgImage]="'assets/images/headers/packages-hero.webp'"
->
-    <div class="d-flex">
-        <span class="badge rounded-pill chip chip-default">{{packages.length}} Packages</span>
-        
-        <span class="badge rounded-pill chip chip-default">৳ {{lowestPackagePrice}} Starting</span>
-    </div>
-</app-subpages-header>
+<!-- Hero: slides through every package -->
+<section class="package-hero" aria-roledescription="carousel" aria-label="Health packages"
+    (mouseenter)="pauseSlider(true)" (mouseleave)="pauseSlider(false)"
+    (focusin)="pauseSlider(true)" (focusout)="pauseSlider(false)"
+    (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
 
+    <ng-container *ngIf="activeSlide; else heroFallback">
+        <div class="hero-slide" *ngFor="let slide of [activeSlide]; trackBy: trackByPackage"
+            [ngClass]="slide.theme"
+            aria-roledescription="slide"
+            [attr.aria-label]="(currentSlide + 1) + ' of ' + slides.length">
+            <img class="hero-bg" [src]="slide.heroImg" alt="">
+            <div class="hero-overlay"></div>
 
-<div class="section package-catalog">
-    <!-- <div class="container-xl container-fluid mb-3 mb-lg-4">
-        <div class="row mb-3 mb-lg-4">
-            <div class="col-12">
-                <app-page-intro-module
-                    [alignment]="'center'"
-                    [label]="'Health Packages'"
-                    [labelIcon]="'bi bi-heart-pulse'"
-                    [title]="'Popular Health Packages'"
-                    [subtitle]="'Popular Health Packages'"
-                ></app-page-intro-module>
-            </div>
-        </div>
-    </div> -->
+            <div class="container-xl container-fluid hero-container">
+                <div class="hero-content">
+                    <app-breadcrumb [currentPage]="'Packages'"></app-breadcrumb>
 
+                    <span class="hero-badge">
+                        <i class="bi" *ngIf="slide.audienceIcon" [ngClass]="slide.audienceIcon" aria-hidden="true"></i>
+                        <ng-container *ngIf="slide.audienceLabel">{{ slide.audienceLabel }} ·</ng-container>
+                        {{ slide.packageNumber }}
+                    </span>
 
-    <!-- <app-search-bar
-        [departmentList]="depts"
-        (onSearch)="handleSearchEvent($event)"
-    ></app-search-bar> -->
-    
+                    <h1 class="hero-title">{{ slide.packageName }}</h1>
+                    <p class="hero-subtitle">{{ slide.category.title }}</p>
 
-    <div class="container-xl container-fluid">
+                    <div class="hero-meta">
+                        <span class="hero-price" *ngIf="slide.packagePrice > 0; else callForPrice">
+                            ৳{{ slide.packagePrice | number:'1.0-0' }}
+                        </span>
+                        <ng-template #callForPrice><span class="hero-price small">Call for price</span></ng-template>
+                        <span class="hero-tests">{{ slide.testCount }} Tests Included</span>
+                    </div>
 
-        <div class="row justify-content-center" *ngIf="packages && packages.length > 0">
-            <ng-container *ngFor="let package of packages | orderBy: 'order'; let i = index">
-                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 col-12 my-3" *ngIf="package.isActive">
-                    <app-package-card [data]="package" [index]="i" [lowestPackagePrice]="lowestPackagePrice"></app-package-card>
+                    <a [routerLink]="slide.bookLink" class="hero-cta">
+                        View Details <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <div class="hero-dots" *ngIf="slides.length > 1" role="tablist" aria-label="Choose a package">
+                        <button type="button" *ngFor="let i of visibleDots" role="tab"
+                            class="hero-dot" [class.active]="i === currentSlide"
+                            [attr.aria-selected]="i === currentSlide"
+                            [attr.aria-label]="'Show package ' + (i + 1) + ': ' + slides[i].packageName"
+                            (click)="selectSlide(i)"></button>
+                        <span class="hero-counter" *ngIf="slides.length > visibleDots.length">
+                            {{ currentSlide + 1 }} / {{ slides.length }}
+                        </span>
+                    </div>
                 </div>
-            </ng-container>
+            </div>
         </div>
 
-    </div>
+        <button type="button" class="hero-arrow prev" *ngIf="slides.length > 1" (click)="prevSlide()" aria-label="Previous package">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="hero-arrow next" *ngIf="slides.length > 1" (click)="nextSlide()" aria-label="Next package">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+    </ng-container>
 
-</div>
+    <ng-template #heroFallback>
+        <div class="hero-slide">
+            <img class="hero-bg" src="assets/images/package_details.jpg" alt="">
+            <div class="hero-overlay"></div>
+            <div class="container-xl container-fluid hero-container">
+                <div class="hero-content">
+                    <app-breadcrumb [currentPage]="'Packages'"></app-breadcrumb>
+                    <h1 class="hero-title">Health Packages</h1>
+                    <p class="hero-subtitle">
+                        {{ loading ? 'Loading packages…' : (loadError ? 'Packages could not be loaded right now.' : 'No packages available.') }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</section>
 
-
-
-<!-- Hotline -->
-<div class="section">
+<!-- Intro + filters -->
+<section class="package-intro">
     <div class="container">
-        <div class="row d-flex justify-content-center">
-            <div class="col-12 text-center">
-                <h2 class="section-title fs-4">Need a Custom Package?</h2>
-                <p class="section-description muted-text-color mb-4">Call us to create a custom package based on your doctor's prescription</p>
-                <!-- <a href="mailto: " class="btn brand-btn brand-btn-info lh-base inline-flex align-items-center justify-content-center gap-2 px-4 py-2 fw-medium transition-all shadow-sm" href="#">
-                    <i class="bi bi-telephone cta-phone-icon me-1"></i>
-                    <span>Book a Test</span>
-                </a> -->
+        <div class="intro-content">
+            <span class="intro-icon" aria-hidden="true"><i class="bi bi-box-seam"></i></span>
+            <h2 class="intro-title">Health Packages</h2>
+            <p class="intro-subtitle">Choose your health package</p>
+            <p class="intro-gift"><i class="bi bi-gift" aria-hidden="true"></i> You can gift or share any package with loved ones</p>
 
-                <a [href]="'tel:'+companyData.hotline" class="btn brand-btn brand-btn-info lh-base inline-flex align-items-center justify-content-center gap-2 px-4 py-2 fw-medium transition-all shadow-sm">
-                    <i class="bi bi-telephone cta-phone-icon me-1"></i>
-                    <span>Call Now</span>
-                </a>
+            <div class="filter-chips" role="group" aria-label="Filter packages">
+                <ng-container *ngFor="let f of filters">
+                    <button type="button" class="filter-chip" *ngIf="f.key === 'all' || filterCounts[f.key]"
+                        [class.active]="activeFilter === f.key" [attr.aria-pressed]="activeFilter === f.key"
+                        (click)="applyFilter(f.key)">
+                        {{ f.label }}
+                    </button>
+                </ng-container>
+            </div>
+
+            <div class="section-links" *ngIf="sections.length">
+                <span class="section-links-label">Sections:</span>
+                <button type="button" class="section-link" *ngFor="let s of sections" (click)="jumpToSection(s.category.key)">
+                    {{ s.category.title }} <span>({{ s.packages.length }})</span>
+                </button>
             </div>
         </div>
     </div>
-</div>
+</section>
+
+<!-- Sections -->
+<section class="package-sections">
+    <div class="container">
+        <div class="">
+
+            <div class="state-box" *ngIf="loading">
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Loading packages…
+            </div>
+
+            <div class="state-box" *ngIf="loadError && !loading">
+                <p class="mb-2">We couldn't load the packages. Please check your connection and try again.</p>
+                <button type="button" class="retry-btn" (click)="loadPackages()">Try again</button>
+            </div>
+
+            <div class="state-box" *ngIf="!loading && !loadError && !sections.length">
+                No packages found for this filter.
+            </div>
+
+            <article class="package-group" *ngFor="let s of sections" [id]="'section-' + s.category.key"
+                [class.open]="isOpen(s.category.key)">
+                <button type="button" class="group-header" (click)="toggleSection(s.category.key)"
+                    [attr.aria-expanded]="isOpen(s.category.key)" [attr.aria-controls]="'group-body-' + s.category.key">
+                    <span class="group-icon" aria-hidden="true"><i class="bi" [ngClass]="s.category.icon"></i></span>
+                    <span class="group-text">
+                        <span class="group-title">{{ s.category.title }}</span>
+                        <span class="group-meta">
+                            {{ s.packages.length }} {{ s.packages.length === 1 ? 'package' : 'packages' }}<ng-container
+                                *ngIf="!isOpen(s.category.key)"> · {{ sectionNumbers(s) }}</ng-container>
+                        </span>
+                    </span>
+                    <i class="bi bi-chevron-down group-chevron" aria-hidden="true"></i>
+                </button>
+
+                <div class="group-body" [id]="'group-body-' + s.category.key" *ngIf="isOpen(s.category.key)">
+                    <div class="row g-3">
+                        <div class="col-xl-4 col-md-6 col-12" *ngFor="let p of s.packages; let i = index; trackBy: trackByPackage">
+                            <app-package-card [data]="p" [index]="i" [packageNumber]="p.packageNumber"></app-package-card>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Custom package CTA -->
+<section class="custom-cta">
+    <div class="container">
+        <h2 class="custom-cta-title">Need a Custom Package?</h2>
+        <p class="custom-cta-text">Call us to create a custom package based on your doctor's prescription</p>
+        <a [href]="'tel:' + (companyData?.hotline || '09643808080')" class="custom-cta-btn">
+            <i class="bi bi-telephone" aria-hidden="true"></i> Call Now
+        </a>
+        <p class="custom-cta-location"><i class="bi bi-geo-alt" aria-hidden="true"></i> Chattogram, Bangladesh</p>
+    </div>
+</section>

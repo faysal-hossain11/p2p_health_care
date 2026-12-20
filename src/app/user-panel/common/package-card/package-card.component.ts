@@ -29,6 +29,9 @@ export interface PackageData {
   img?: string;
   gender?: string;
   description?: string;
+  audienceLabel?: string;
+  audienceIcon?: string;
+  theme?: string;
 }
 
 @Component({
@@ -53,6 +56,8 @@ export class PackageCardComponent implements OnInit{
   @Input() bookLink: string = '';
   @Input() index: number = 0;
   @Input() testCount: number = 0;
+  /** Optional label such as "#07"; defaults to the position in the list. */
+  @Input() packageNumber: string = '';
 
 
 
@@ -134,7 +139,24 @@ export class PackageCardComponent implements OnInit{
     return /^(male|female)\b/i.test(subtitle) ? subtitle.split(':')[0] : '';
   }
 
+  /** Theme class: pkg-theme-men / -women / -couples / -child / -everyone / -default. */
+  get themeClass(): string {
+    if (this.data?.theme) return this.data.theme;
+    const gender = this.displayGender.toLowerCase();
+    if (gender === 'female' || gender === 'f') return 'pkg-theme-women';
+    if (gender.startsWith('couple')) return 'pkg-theme-couples';
+    if (gender.startsWith('child')) return 'pkg-theme-child';
+    if (gender === 'everyone') return 'pkg-theme-everyone';
+    return 'pkg-theme-men';
+  }
+
+  get badgeIcon(): string {
+    if (this.data?.audienceIcon) return this.data.audienceIcon;
+    return this.themeClass === 'pkg-theme-women' ? 'bi-person-standing-dress' : 'bi-person-fill';
+  }
+
   get displayGenderLabel(): string {
+    if (this.data?.audienceLabel) return this.data.audienceLabel;
     const gender = this.displayGender.toLowerCase();
     if (gender === 'male' || gender === 'm') {
       return 'For Men';
@@ -145,17 +167,12 @@ export class PackageCardComponent implements OnInit{
     return gender ? `For ${this.displayGender}` : '';
   }
 
-  get displayGenderClass(): string {
-    const gender = this.displayGender.toLowerCase();
-    return gender === 'female' || gender === 'f' ? 'gender-female' : 'gender-male';
-  }
-
   get displayDescription(): string {
     return this.data?.description || '';
   }
 
   get displayPackageNumber(): string {
-    return `#${String(this.index + 1).padStart(2, '0')}`;
+    return this.packageNumber || `#${String(this.index + 1).padStart(2, '0')}`;
   }
   
   

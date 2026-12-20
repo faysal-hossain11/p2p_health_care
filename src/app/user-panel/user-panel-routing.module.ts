@@ -81,7 +81,7 @@ const routes: Routes = [
 
       // Other Pages
       { path: 'packages', component: PackagesComponent },
-      { path: 'packages/:order', component: PackageDetailsComponent },
+      { path: 'packages/:packageNo', component: PackageDetailsComponent },
       { path: 'gallery', component: GalleryComponent },
       { path: 'contact-us', component: ContactUsComponent },
       { path: 'corporate', component: CorporateComponent },

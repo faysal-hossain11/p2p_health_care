@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { BreadcrumbLink } from '../breadcrumb/breadcrumb.component';
 
 @Component({
 	selector: 'app-subpages-header',
@@ -7,6 +8,7 @@ import { Component, Input } from '@angular/core';
 })
 export class SubpagesHeaderComponent {
 	@Input() breadcrumb: string = ''; // e.g., "Our Services"
+	@Input() breadcrumbParents: BreadcrumbLink[] = []; // links between "Home" and the current page
 	@Input() title: string = '';
 	@Input() description: string = '';
 	@Input() icon: string = '';

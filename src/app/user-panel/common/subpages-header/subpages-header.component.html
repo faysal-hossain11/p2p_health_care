@@ -4,7 +4,7 @@
     <div class="header-overlay">
         <div class="container-xl container-fluid header-container">
             <div class="header-content">
-                <app-breadcrumb *ngIf="breadcrumb" [currentPage]="breadcrumb"></app-breadcrumb>
+                <app-breadcrumb *ngIf="breadcrumb" [currentPage]="breadcrumb" [parents]="breadcrumbParents"></app-breadcrumb>
 
                 <div class="header-leading-content">
                     <ng-content select="[header-leading]"></ng-content>

@@ -41,8 +41,8 @@
 }
 
 .gender-badge {
-    color: #176fcb;
-    background: #e3f0ff;
+    color: var(--pkg-accent, #176fcb);
+    background: var(--pkg-soft, #e3f0ff);
 }
 
 .package-number {
@@ -161,6 +161,20 @@
     font-weight: 400;
 }
 
+.why-card {
+    border-color: var(--pkg-surface-border, rgba(134, 159, 216, 0.36));
+    background: var(--pkg-surface, rgb(165 188 243 / 36%));
+}
+
+.why-card h2 {
+    color: var(--pkg-accent, #247bc6);
+}
+
+.timing-card {
+    border-color: rgba(214, 107, 80, .35);
+    background: rgba(250, 214, 205, .35);
+}
+
 .timing-card h2 {
     color: #d66b50;
 }
@@ -175,12 +189,12 @@
 .included-heading h2 {
     margin: 0;
     color: #24465b;
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 400;
 }
 
 .included-heading h2 span {
-    color: #2681ed;
+    color: var(--pkg-accent, #2681ed);
 }
 
 .included-tests {
@@ -198,17 +212,17 @@
     align-items: center;
     gap: 8px;
     padding: 11px;
-    border: 1px solid rgba(97, 170, 223, 0.3);
+    border: 1px solid var(--pkg-surface-border, rgba(97, 170, 223, 0.3));
     border-radius: 10px;
     color: #38536a;
-    background: rgb(144 197 239 / 26%);
-    font-size: 18px;
+    background: var(--pkg-surface, rgb(144 197 239 / 26%));
+    font-size: 15px;
     line-height: 1.25;
 }
 
 .included-tests li i {
     flex: 0 0 auto;
-    color: #1976e8;
+    color: var(--pkg-accent, #1976e8);
     font-size: 24px;
 }
 
@@ -226,7 +240,7 @@
     position: sticky;
     top: 20px;
     padding: 24px;
-    border: 2px solid #c9c4e7;
+    border: 2px solid var(--pkg-border, #c9c4e7);
     border-radius: 14px;
     background: #fff0ec;
     box-shadow: 0 5px 18px rgba(58, 76, 91, .12);
@@ -254,10 +268,14 @@
 
 .package-price {
     margin: 0 0 8px;
-    color: #1676dc;
+    color: var(--pkg-accent, #1676dc);
     font-size: 36px;
     font-weight: 500;
     line-height: 1.2;
+}
+
+.package-price.call-price {
+    font-size: 26px;
 }
 
 .price-savings {
@@ -318,12 +336,12 @@
 
 .book-action {
     color: #fff;
-    background: #216fdb;
+    background: var(--pkg-accent, #216fdb);
 }
 
 .book-action:hover {
     color: #fff;
-    background: #185fbe;
+    background: var(--pkg-accent-hover, #185fbe);
 }
 
 .gift-action {
@@ -352,7 +370,7 @@
 }
 
 .price-phone:hover {
-    color: #1976e8;
+    color: var(--pkg-accent, #1976e8);
 }
 
 .price-location {

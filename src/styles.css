@@ -224,3 +224,50 @@ p.lead,
   border-color: rgba(var(--primary-color-rgb), 0.3);
   color: #96C7DA;
 }
+/* ===== Health package audience themes (cards, details page, packages hero) ===== */
+.pkg-theme-men,
+.pkg-theme-default {
+  --pkg-accent: #1976e8;
+  --pkg-accent-hover: #105fbd;
+  --pkg-soft: #e2efff;
+  --pkg-tint: rgba(31, 126, 234, .46);
+  --pkg-border: #b9d1e8;
+  --pkg-surface: rgb(144 197 239 / 26%);
+  --pkg-surface-border: rgba(97, 170, 223, .3);
+}
+.pkg-theme-women {
+  --pkg-accent: #e0296f;
+  --pkg-accent-hover: #c41d5d;
+  --pkg-soft: #ffe4ef;
+  --pkg-tint: rgba(231, 43, 117, .48);
+  --pkg-border: #f3b9cc;
+  --pkg-surface: rgb(240 160 195 / 24%);
+  --pkg-surface-border: rgba(224, 41, 111, .25);
+}
+.pkg-theme-couples {
+  --pkg-accent: #7e3fc4;
+  --pkg-accent-hover: #6831a8;
+  --pkg-soft: #f0e6fb;
+  --pkg-tint: rgba(126, 63, 196, .45);
+  --pkg-border: #d6c2ec;
+  --pkg-surface: rgb(175 140 230 / 26%);
+  --pkg-surface-border: rgba(126, 63, 196, .28);
+}
+.pkg-theme-child {
+  --pkg-accent: #c0861a;
+  --pkg-accent-hover: #a17013;
+  --pkg-soft: #fdf1dc;
+  --pkg-tint: rgba(214, 150, 40, .42);
+  --pkg-border: #ecd3a3;
+  --pkg-surface: rgb(235 195 120 / 24%);
+  --pkg-surface-border: rgba(192, 134, 26, .28);
+}
+.pkg-theme-everyone {
+  --pkg-accent: #24917c;
+  --pkg-accent-hover: #1b7766;
+  --pkg-soft: #dff4ef;
+  --pkg-tint: rgba(38, 149, 127, .45);
+  --pkg-border: #b5ddd4;
+  --pkg-surface: rgb(120 200 180 / 24%);
+  --pkg-surface-border: rgba(36, 145, 124, .28);
+}

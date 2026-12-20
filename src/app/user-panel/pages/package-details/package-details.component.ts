@@ -1,39 +1,92 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { HealthPackage, HEALTH_PACKAGES } from '../packages/health-packages.data';
+import { Subscription } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
+import { HealthPackageItem, HealthPackageService } from '../../services/health-package.service';
+
+const DEFAULT_HOTLINE = '09643 80 80 80';
 
 @Component({
   selector: 'app-package-details',
   templateUrl: './package-details.component.html',
   styleUrl: './package-details.component.css'
 })
-export class PackageDetailsComponent implements OnInit {
+export class PackageDetailsComponent implements OnInit, OnDestroy {
 
-  packages_details: HealthPackage[] = HEALTH_PACKAGES;
-  companyData: any;
-  lowestPackagePrice = 7500;
-  healthPackage: HealthPackage | null = null;
-  savingsAmount = 0;
+  healthPackage: HealthPackageItem | null = null;
+  loading = true;
+  loadError = false;
+  showPurchase = false;
+
+  readonly offerText = 'Free breakfast — veg or non-veg, choose at checkout.';
+  readonly location = 'Chattogram, Bangladesh';
+  readonly breadcrumbParents = [{ label: 'Packages', link: '/packages' }];
+  contactNumber = DEFAULT_HOTLINE;
+
+  private sub?: Subscription;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private toastr: ToastrService,
+    private packageService: HealthPackageService,
   ) { }
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe((params) => {
-      const order = Number(params.get('order'));
-      this.healthPackage = HEALTH_PACKAGES.find((item) => item.order === order) ?? null;
-      this.savingsAmount = this.healthPackage?.regularPrice
-        ? Math.max(0, this.healthPackage.regularPrice - Number(this.healthPackage.packagePrice))
-        : 0;
+    this.contactNumber = this.readHotline();
+    this.load();
+  }
 
-      if (!this.healthPackage) {
-        this.router.navigate(['/packages']);
-      }
+  ngOnDestroy(): void {
+    this.sub?.unsubscribe();
+  }
+
+  load(): void {
+    this.sub?.unsubscribe();
+    this.sub = this.route.paramMap.pipe(
+      map((params) => parseInt(params.get('packageNo') ?? '', 10)),
+      switchMap((packageNo) => {
+        this.loading = true;
+        this.loadError = false;
+        this.showPurchase = false;
+        return this.packageService.getPackageByNo(packageNo);
+      }),
+    ).subscribe({
+      next: (pkg) => {
+        this.loading = false;
+        this.healthPackage = pkg;
+        if (!pkg) {
+          this.toastr.info('That package is no longer available.');
+          this.router.navigate(['/packages']);
+        }
+      },
+      error: () => {
+        this.loading = false;
+        this.loadError = true;
+      },
     });
+  }
+
+  get contactLink(): string {
+    return `tel:${this.contactNumber.replace(/[^\d+]/g, '')}`;
+  }
+
+  get canPurchase(): boolean {
+    return !!this.healthPackage && this.healthPackage.packagePrice > 0;
+  }
+
+  get breadcrumbLabel(): string {
+    const name = this.healthPackage?.packageName ?? '';
+    return name.length > 28 ? `${name.slice(0, 28)}…` : name;
+  }
+
+  openPurchase(): void {
+    if (this.canPurchase) {
+      this.showPurchase = true;
+    } else {
+      window.location.href = this.contactLink;
+    }
   }
 
   async sharePackage(): Promise<void> {
@@ -41,9 +94,10 @@ export class PackageDetailsComponent implements OnInit {
       return;
     }
 
+    const price = this.healthPackage.packagePrice > 0 ? ` - ৳${this.healthPackage.packagePrice}` : '';
     const shareData = {
       title: this.healthPackage.packageName,
-      text: `${this.healthPackage.packageName} - ৳${this.healthPackage.packagePrice}`,
+      text: `${this.healthPackage.packageName}${price}`,
       url: window.location.href,
     };
 
@@ -65,6 +119,15 @@ export class PackageDetailsComponent implements OnInit {
         return;
       }
       this.toastr.error('Could not share this package. Please try again.');
+    }
+  }
+
+  private readHotline(): string {
+    try {
+      const hotline = JSON.parse(localStorage.getItem('companyInfo') ?? '{}')?.hotline;
+      return typeof hotline === 'string' && hotline.trim() ? hotline.trim() : DEFAULT_HOTLINE;
+    } catch {
+      return DEFAULT_HOTLINE;
     }
   }
 }
