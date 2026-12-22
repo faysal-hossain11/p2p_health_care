@@ -186,3 +186,30 @@
     /* border-color: var(--primary-color); */
     box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
 }
+/* ========================================================
+   LISTING LOOK (name, degree, metric chips, fee)
+=========================================================== */
+.doctor-name {
+    font-size: var(--fs-18, 1.125rem);
+    font-weight: 500;
+}
+
+.doctor-position {
+    font-size: 0.8rem;
+}
+
+.metrics-badge {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    color: #627384;
+    line-height: 1;
+}
+
+.currency-amount {
+    font-size: 1.15rem;
+    font-weight: 500 !important;
+}
+
+:host-context(.dark-mode) .metrics-badge {
+    border-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.6);
+}

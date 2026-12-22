@@ -47,10 +47,12 @@ export class DoctorsComponent implements OnInit, OnDestroy {
 	filteredJobs: any;
 	urls: any;
 	departments: any;
-	specializations: any[] = [];
+	// '' is the "All Specialties" option: the doctors API ignores an empty specializationNo.
+	private readonly allSpecialtiesOption = { id: '', specializationName: 'All Specialties' };
+	specializations: any[] = [this.allSpecialtiesOption];
 	days: any;
 
-	selectedSpecialization: any;
+	selectedSpecialization: any = '';
 	selectedDepartment: any;
 	selectedDay: any;
 
@@ -190,7 +192,7 @@ export class DoctorsComponent implements OnInit, OnDestroy {
 		this.companyService.getSpecializationList(this.urls).subscribe({
 			next: (res: any) => {
 				if (res?.success && res?.items) {
-					this.specializations = res.items;
+					this.specializations = [this.allSpecialtiesOption, ...res.items];
 				} else {
 					// console.log('Failed to load specializations', res?.message);
 				}
@@ -445,7 +447,7 @@ export class DoctorsComponent implements OnInit, OnDestroy {
 
 	clearFilters(): void {
 		this.searchVal = '';
-		this.selectedSpecialization = null;
+		this.selectedSpecialization = '';
 		this.starNo = 0;
 		this.pagination.currentPage = 1;
 		this.getDoctorsList();

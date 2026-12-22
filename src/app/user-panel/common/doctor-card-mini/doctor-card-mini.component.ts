@@ -18,6 +18,12 @@ export interface DoctorData {
 export class DoctorCardMiniComponent {
   @Input() doctor: any;
 
+  // the room/chamber number comes under different keys depending on the API.
+  get roomNo(): string | number | null {
+    const d = this.doctor || {};
+    return d.roomNo ?? d.room ?? d.roomNumber ?? d.chamberNo ?? null;
+  }
+
 
   slugify(name: string): string {
 		return name

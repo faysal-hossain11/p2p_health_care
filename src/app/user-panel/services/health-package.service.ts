@@ -239,7 +239,7 @@ export class HealthPackageService {
         tests.push(testName);
       }
     }
-    const audience = this.toAudience(row?.appliedFor, row?.appliedForName);
+    const audience = this.toAudience(row?.appliedFor, row?.appliedForName) ?? this.audienceFromName(name);
     const category = this.toCategory(name);
     const images = audience === 'women' ? AUDIENCE_IMAGES.women : AUDIENCE_IMAGES.default;
     const packageNo = Number(row?.packageNo);
@@ -284,6 +284,16 @@ export class HealthPackageService {
       case 'A': return 'everyone';
       default: return null;
     }
+  }
+
+  /** Most packages have no appliedFor; their name often says it ("...-Female", "(Male)"). */
+  private audienceFromName(name: string): PackageAudience | null {
+    // an explicit gender wins ("Pre-Marital ... (Female)" is for women).
+    if (/\b(female|women|woman|ladies|lady)\b/i.test(name)) return 'women';
+    if (/\b(male|men|man|gents)\b/i.test(name)) return 'men';
+    if (/couple|marital/i.test(name)) return 'couples';
+    if (/\b(child|children|kids?|baby)\b/i.test(name)) return 'child';
+    return null;
   }
 
   private toCategory(name: string): PackageCategory {

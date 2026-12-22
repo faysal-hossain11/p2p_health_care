@@ -5,7 +5,10 @@
     position: relative;
     z-index: 1;
 }
-
+.why-choose-title {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+}
 .main-showcase-img {
     max-height: 450px;
     object-fit: cover;

@@ -1,12 +1,8 @@
-<section class="subpage-header">
-    <div class="container-xl container-fluid h-100">
-        <app-page-intro-module
-            [alignment]="'center'"
-            [labelIcon]="'bi bi-person-square'"
-            [label]="'Our Doctors'"
-            [title]="'Expert Doctors'"
-            [subtitle]="'Book an appointment with our experienced doctors'"
-        ></app-page-intro-module>
+<app-subpages-header
+    [breadcrumb]="'Doctors'"
+    [title]="'Expert Doctors'"
+    [description]="'Book an appointment with our experienced doctors'"
+    [bgImage]="'assets/images/headers/our-doctors-banner.webp'">
 
         <div class="search-container">
             <div class="search-item input-box d-flex">
@@ -17,9 +13,9 @@
                     </button>
                     <input
                         type="text"
-                        placeholder="Search here..."
+                        placeholder="Search doctors..."
                         aria-label="Search doctors by name or specialization"
-                        class="card-bg-white me-2"
+                        class="card-bg-white"
                         [(ngModel)]="searchVal"
                         (ngModelChange)="onSearchInputChange($event)"
                         (keydown.enter)="searchDoctors()"
@@ -32,26 +28,25 @@
                     bindValue="id"
                     [(ngModel)]="selectedSpecialization"
                     (change)="onSpecializationChange()"
-                    [clearable]="true"
-                    [searchable]="true"
-                    [clearSearch]="true"
-                    placeholder="Specialization"
+                    [clearable]="false"
+                    [searchable]="false"
+                    placeholder="All Specialties"
                     [ariaLabel]="'Filter doctors by specialization'"
                     class="spec-select"
-                ></ng-select>
+                >
+                    <ng-template ng-option-tmp let-item="item" let-item$="item$">
+                        <span class="spec-option">
+                            <i class="bi bi-check2 spec-option-check" [class.invisible]="!item$.selected" aria-hidden="true"></i>
+                            <span>{{ item.specializationName }}</span>
+                        </span>
+                    </ng-template>
+                </ng-select>
             </div>
         </div>
-    </div>
-</section>
+</app-subpages-header>
 
 <section class="section doctor-list-section">
     <div class="container-xl container-fluid">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-            <h2 class="h2 fw-bold text-primary mb-0">Doctor Consultation</h2>
-            <p class="fw-bold mb-0" *ngIf="!isLoading && pagination.totalItems">
-                Showing {{ starNo + 1 }} to {{ getPageEnd() }} of {{ pagination.totalItems }} entries
-            </p>
-        </div>
 
         <div class="text-center py-5" *ngIf="isLoading">
             <i class="fas fa-spinner fa-spin fa-2x text-primary" aria-hidden="true"></i>
@@ -59,10 +54,10 @@
         </div>
 
         <div
-            class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-3 row-cols-xxl-4 justify-content-center"
+            class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 doctor-grid"
             *ngIf="!isLoading && doctors.length"
         >
-            <div class="col mb-4" *ngFor="let doctor of doctors">
+            <div class="col" *ngFor="let doctor of doctors">
                 <app-doctor-card-mini [doctor]="doctor"></app-doctor-card-mini>
             </div>
         </div>
@@ -84,7 +79,7 @@
             </button>
         </div>
 
-        <div class="doctor-pagination" *ngIf="totalPages > 1">
+        <div class="doctor-pagination mt-4" *ngIf="totalPages > 1">
             <div class="pagination-summary">
                 <span class="pagination-summary-label">Page</span>
                 <strong>{{ pagination.currentPage }}</strong>

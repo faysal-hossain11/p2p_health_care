@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CompanyInfoService } from '../../services/companyInfo.service';
 import { LookupService } from '../../../admin-panel/_core/service/lookup.service';
-import { HealthPackageMiniData } from '../../common/health-package-card-mini/health-package-card-mini.component';
+import { HealthPackageItem, HealthPackageService } from '../../services/health-package.service';
 
 @Component({
   selector: 'app-home',
@@ -14,7 +14,7 @@ export class HomeComponent implements OnInit {
   blogs: any;
   whyChooseData: any;
 
-  packages: HealthPackageMiniData[] = [];
+  packages: HealthPackageItem[] = [];
 
   depts = [
     { "id": "dept-01", "name": "Outpatient (OPD)" },
@@ -44,6 +44,7 @@ export class HomeComponent implements OnInit {
   constructor(
     private companyInfoService: CompanyInfoService,
     private lookupService: LookupService,
+    private healthPackageService: HealthPackageService,
   ) { }
 
   ngOnInit(): void {
@@ -52,13 +53,15 @@ export class HomeComponent implements OnInit {
     this.getPackages();
   }
 
+  // the home page shows 4 packages from the Package Setup API (the same source as
+  // the packages page), Executive Health Checkups first, then by serial number.
   private getPackages(): void {
-    this.companyInfoService.getPackagesFromApi().subscribe({
-      next: (res: any) => {
-        const rows: HealthPackageMiniData[] = res?.data?.rows ?? [];
-        this.packages = rows
-          .filter((pkg: any) => pkg.isActive)
-          .sort((a: any, b: any) => a.order - b.order)
+    this.healthPackageService.getPackages().subscribe({
+      next: (list: HealthPackageItem[]) => {
+        const rank = (p: HealthPackageItem) => (p.category.key === 'executive' ? 0 : 1);
+        this.packages = [...list]
+          .filter((p) => !!p.packageNo)
+          .sort((a, b) => rank(a) - rank(b) || a.serialNo - b.serialNo)
           .slice(0, 4);
       },
       error: (error) => {

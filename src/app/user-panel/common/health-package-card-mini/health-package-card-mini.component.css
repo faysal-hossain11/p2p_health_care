@@ -56,8 +56,20 @@
     line-height: 1.2;
 }
 
-.gender-badge.gender-female {
+.gender-badge.gender-women {
     background-color: #e72e76;
+}
+
+.gender-badge.gender-couples {
+    background-color: #8a4fd8;
+}
+
+.gender-badge.gender-child {
+    background-color: #f08a24;
+}
+
+.gender-badge.gender-everyone {
+    background-color: #1f9d74;
 }
 
 .package-content {
