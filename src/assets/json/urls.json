@@ -79,7 +79,7 @@
         {
             "id": 15,
             "title": "Package items",
-            "href": "http://192.168.0.182:9091/medicare/medicare/diagnostic-item-booking/PackageSetup"
+            "href": "http://192.168.0.180:9091/medicare/medicare/diagnostic-item-booking/PackageSetup"
         },
         {
             "id": 16,
@@ -217,19 +217,19 @@
         {
             "id": 38,
             "title": "District List API",
-            "baseurl": "http://192.168.0.182:9091",
+            "baseurl": "http://192.168.0.180:9091",
             "apiStarturl": "/medicare/medicare/diagnostic-item-booking/DistrictName"
         },
         {
             "id": 39,
             "title": "Thana List API",
-            "baseurl": "http://192.168.0.182:9091",
+            "baseurl": "http://192.168.0.180:9091",
             "apiStarturl": "/medicare/medicare/diagnostic-item-booking/ThanaName?district_no="
         },
         {
             "id": 40,
             "title": "Package Setup By Applied For API",
-            "baseurl": "http://192.168.0.182:9091",
+            "baseurl": "http://192.168.0.180:9091",
             "apiStarturl": "/medicare/medicare/diagnostic-item-booking/PackageSetup?applied_for="
         }
     ]

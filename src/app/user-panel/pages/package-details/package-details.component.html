@@ -21,11 +21,11 @@
 		</div>
 		<div class="package-hero-actions">
 			<button type="button" class="hero-action primary" (click)="openPurchase()">
-				<i class="bi bi-patch-check" aria-hidden="true"></i> {{ canPurchase ? 'Book Test' : 'Call to book' }}
+				<i class="bi bi-patch-check" aria-hidden="true"></i> Book Test
 			</button>
-			<a routerLink="/contact-us" [queryParams]="{ package: selectedPackage.packageName }" class="hero-action">
+			<button type="button" class="hero-action" (click)="openPurchase(true)">
 				<i class="bi bi-gift" aria-hidden="true"></i> Gift it
-			</a>
+			</button>
 			<button type="button" class="hero-action" (click)="sharePackage()">
 				<i class="bi bi-share" aria-hidden="true"></i> Share
 			</button>
@@ -64,18 +64,18 @@
 					</div>
 					<aside class="package-price-column" aria-label="Package price and booking">
 						<div class="package-price-card">
-							<p class="package-price" *ngIf="canPurchase; else callPrice">৳{{ selectedPackage.packagePrice | number:'1.0-0' }}</p>
-							<ng-template #callPrice><p class="package-price call-price">Call for price</p></ng-template>
+							<p class="package-price" *ngIf="hasPrice; else callPrice">৳{{ selectedPackage.packagePrice | number:'1.0-0' }}</p>
+							<ng-template #callPrice><p class="package-price call-price">Price on confirmation</p></ng-template>
 							<div class="price-benefit">
 								<i class="bi bi-cup-hot" aria-hidden="true"></i>
 								<span>{{ offerText }}</span>
 							</div>
 							<button type="button" class="price-action book-action" (click)="openPurchase()">
-								<i class="bi bi-patch-check" aria-hidden="true"></i> {{ canPurchase ? 'Book Test' : 'Call to book' }}
+								<i class="bi bi-patch-check" aria-hidden="true"></i> Book Test
 							</button>
-							<a routerLink="/contact-us" [queryParams]="{ package: selectedPackage.packageName }" class="price-action gift-action">
+							<button type="button" class="price-action gift-action" (click)="openPurchase(true)">
 								<i class="bi bi-gift" aria-hidden="true"></i> Gift of Wellness
-							</a>
+							</button>
 							<button type="button" class="price-action share-action" (click)="sharePackage()">
 								<i class="bi bi-share" aria-hidden="true"></i> Share
 							</button>
@@ -92,8 +92,11 @@
 
 	<app-package-purchase-modal
 		*ngIf="showPurchase"
+		[packageNo]="selectedPackage.packageNo"
 		[packageName]="selectedPackage.packageName"
+		[testCount]="selectedPackage.packageItems.length || selectedPackage.testCount"
 		[packagePrice]="selectedPackage.packagePrice"
+		[gift]="giftMode"
 		(closed)="showPurchase = false">
 	</app-package-purchase-modal>
 </div>

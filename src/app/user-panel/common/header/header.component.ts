@@ -4,6 +4,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { Subscription, filter } from 'rxjs';
 import { LanguageService } from '../../../service/language.service';
 import { CompanyInfoService } from '../../services/companyInfo.service';
+import { PatientAuthService } from '../../services/patient-auth.service';
 
 interface MenuLink {
   key: string;                                   // i18n key
@@ -11,6 +12,7 @@ interface MenuLink {
   icon: string;                                  // bootstrap-icons class
   queryParams?: Record<string, string | number>;
   primary?: boolean;                             // highlighted button in the mobile drawer
+  action?: 'logout';                             // runs instead of navigating
 }
 
 interface MenuGroup {
@@ -82,7 +84,31 @@ export class HeaderComponent implements OnInit, OnDestroy {
     },
   ];
 
-  readonly actions: ActionGroup[] = [
+  private readonly guestAccount: ActionGroup = {
+    id: 'account',
+    key: 'header.actions.account.label',
+    icon: 'bi-box-arrow-in-right',
+    btnClass: 'brand-btn-outline-light',
+    items: [
+      { key: 'header.actions.account.register', link: '/register', icon: 'bi-person-plus' },
+      { key: 'header.actions.account.signIn',   link: '/login',    icon: 'bi-box-arrow-in-right' },
+    ],
+  };
+
+  private readonly patientAccount: ActionGroup = {
+    id: 'account',
+    key: 'header.actions.account.myAccount',
+    icon: 'bi-person-circle',
+    btnClass: 'brand-btn-outline-light',
+    items: [
+      { key: 'header.actions.account.dashboard',  link: '/patient/dashboard', icon: 'bi-grid' },
+      { key: 'header.actions.account.myBookings', link: '/patient/bookings',  icon: 'bi-bag-check' },
+      { key: 'header.actions.account.profile',    link: '/patient/profile',   icon: 'bi-person' },
+      { key: 'header.actions.account.signOut',    link: '/login',             icon: 'bi-box-arrow-right', action: 'logout' },
+    ],
+  };
+
+  actions: ActionGroup[] = [
     {
       id: 'book',
       key: 'header.actions.bookReport.label',
@@ -93,16 +119,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
         { key: 'header.actions.bookReport.downloadReport', link: '/report', icon: 'bi-file-earmark-arrow-down' },
       ],
     },
-    {
-      id: 'account',
-      key: 'header.actions.account.label',
-      icon: 'bi-box-arrow-in-right',
-      btnClass: 'brand-btn-outline-light',
-      items: [
-        { key: 'header.actions.account.register', link: '/register', icon: 'bi-person-plus' },                  // TODO
-        { key: 'header.actions.account.signIn',   link: '/admin-login',    icon: 'bi-box-arrow-in-right' },
-      ],
-    },
+    this.guestAccount,
   ];
   
   activeMenu: string | null = null;
@@ -138,6 +155,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     '/packages/'
   ];
   private routerSub!: Subscription;
+  private patientSub?: Subscription;
   isDarkMode = false;
 
   isMobileMenuOpen = false;
@@ -151,7 +169,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private language: LanguageService,
     @Inject(DOCUMENT) private document: Document,
     @Inject(PLATFORM_ID) private platformId: Object,
-    private companyInfo: CompanyInfoService
+    private companyInfo: CompanyInfoService,
+    private patientAuth: PatientAuthService,
   ) {
     this.isDarkMode = this.document.body.classList.contains('dark-mode');
   }
@@ -166,6 +185,18 @@ export class HeaderComponent implements OnInit, OnDestroy {
       });
 
     this.getCompanyInfoFromLocalStorage();
+
+    // Swap "Register / Sign In" for "My Account" while a patient is signed in.
+    this.patientSub = this.patientAuth.patient$.subscribe((patient) => {
+      this.actions = [this.actions[0], patient ? this.patientAccount : this.guestAccount];
+    });
+  }
+
+  onMenuLinkClick(link: MenuLink, event: Event): void {
+    if (link.action === 'logout') {
+      event.preventDefault();
+      this.patientAuth.logout();
+    }
   }
 
   getCompanyInfoList(){
@@ -192,6 +223,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     if (this.routerSub) this.routerSub.unsubscribe();
+    this.patientSub?.unsubscribe();
   }
 
   toggleDarkMode() {

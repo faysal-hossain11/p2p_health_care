@@ -20,6 +20,12 @@ export class TokenInterceptorService {
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
+    // Patient-portal calls carry their own token (x-patient-token, see PatientAuthService).
+    // Never attach the admin token to them, and never treat their 401s as an admin logout.
+    if (req.url.includes('/fapi/patient/')) {
+      return next.handle(req);
+    }
+
     const cookieToken = this.cookie.get('accessToken');
 
     if (cookieToken) {

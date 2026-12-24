@@ -1,0 +1,260 @@
+<!--
+  One registration field. View mode shows the value as text ("—" when empty);
+  edit mode shows an input, select or date picker bound to profileForm.
+-->
+<ng-template #field let-label="label" let-name="name" let-type="type" let-options="options"
+             let-required="required" let-wide="wide" let-hint="hint" let-placeholder="placeholder">
+  <div class="fld" [class.wide]="wide" [formGroup]="profileForm">
+    <label [attr.for]="'pf-' + name">{{ label }} <span class="req" *ngIf="required">*</span></label>
+
+    <div class="ro" *ngIf="!editing">{{ profileForm.get(name)?.value || '—' }}</div>
+
+    <ng-container *ngIf="editing">
+      <select *ngIf="options; else textInput" [id]="'pf-' + name" [formControlName]="name">
+        <option value="">Select</option>
+        <option *ngFor="let o of options" [value]="o">{{ o }}</option>
+      </select>
+      <ng-template #textInput>
+        <input [id]="'pf-' + name" [type]="type || 'text'" [formControlName]="name"
+               [attr.max]="type === 'date' ? today : null" [placeholder]="placeholder || ''">
+      </ng-template>
+      <small class="err" *ngIf="invalid(profileForm, name, profileErrors)">
+        {{ profileErrors[name] || hint || 'Please check this field.' }}
+      </small>
+    </ng-container>
+  </div>
+</ng-template>
+
+<section class="patient-portal">
+  <div class="container-xl">
+
+    <!-- ===== welcome ===== -->
+    <div class="portal-head">
+      <div class="min-w-0">
+        <h1 class="welcome">Welcome, {{ patient?.fullName }}</h1>
+        <p class="welcome-sub">{{ patient?.email || patient?.phone }}</p>
+      </div>
+      <button type="button" class="ghost-btn" (click)="logout()">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout
+      </button>
+    </div>
+
+    <!-- ===== tabs ===== -->
+    <nav class="tab-bar" aria-label="Patient dashboard">
+      <a *ngFor="let t of tabs" class="tab" [routerLink]="['/patient', t.key]" routerLinkActive="active" [attr.aria-label]="t.label"
+         [attr.aria-current]="tab === t.key ? 'page' : null">
+        <i class="bi" [ngClass]="t.icon" aria-hidden="true"></i>
+        <span>{{ t.label }}</span>
+      </a>
+    </nav>
+
+    <!-- ================= PROFILE ================= -->
+    <ng-container *ngIf="tab === 'profile'">
+      <div class="card-peach">
+        <div class="profile-top">
+          <div class="avatar" aria-hidden="true">{{ initials }}</div>
+          <div class="min-w-0 flex-grow-1">
+            <p class="p-name">{{ patient?.fullName }}</p>
+            <p class="p-line" *ngIf="patient?.email"><i class="bi bi-envelope" aria-hidden="true"></i> {{ patient?.email }}</p>
+            <p class="p-line"><i class="bi bi-telephone" aria-hidden="true"></i> {{ patient?.phone }}</p>
+          </div>
+          <div class="pid-box">
+            <span class="pid-label"><i class="bi bi-person-vcard" aria-hidden="true"></i> Patient ID</span>
+            <span class="pid-value">{{ patient?.patientCode || 'Assigned by lab' }}</span>
+          </div>
+        </div>
+
+        <form (ngSubmit)="saveProfile()" novalidate>
+          <div class="section-head">
+            <h2>Patient Registration</h2>
+            <button type="button" class="soft-btn" *ngIf="!editing" (click)="startEdit()">
+              <i class="bi bi-pencil" aria-hidden="true"></i> Edit
+            </button>
+          </div>
+
+          <span class="step-pill">1. Patient details</span>
+          <div class="form-grid">
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Full name', name: 'fullName', required: true, wide: true, hint: 'Please enter your full name.' }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Date of birth', name: 'dateOfBirth', type: 'date' }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Sex', name: 'gender', options: genders }"></ng-container>
+
+            <div class="fld">
+              <label>Age (years)</label>
+              <div class="ro">{{ age ? age.years : '—' }}</div>
+            </div>
+            <div class="fld">
+              <label>Age (months)</label>
+              <div class="ro">{{ age ? age.months : '—' }}</div>
+            </div>
+
+            <div class="fld">
+              <label>Mobile number <span class="req">*</span></label>
+              <div class="ro">{{ patient?.phone }}</div>
+              <small class="hint" *ngIf="editing">This is your sign-in ID. Call us to change it.</small>
+            </div>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Alternate number (optional)', name: 'alternatePhone', type: 'tel', placeholder: '01XXXXXXXXX', hint: 'Enter a valid mobile number, e.g. 01712345678.' }"></ng-container>
+
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Address', name: 'address', wide: true }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Area / Upazila', name: 'area' }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'District', name: 'district' }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Email (optional)', name: 'email', type: 'email', hint: 'Please enter a valid email address.' }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'NID / Birth certificate / Passport (optional)', name: 'nationalId' }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Blood group', name: 'bloodGroup', options: bloodGroups }"></ng-container>
+          </div>
+
+          <span class="step-pill">2. Guardian and emergency contact</span>
+          <div class="form-grid">
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Guardian name (for minors / if applicable)', name: 'guardianName' }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Relationship', name: 'guardianRelation', options: relations }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Emergency contact name', name: 'emergencyName' }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Relationship', name: 'emergencyRelation', options: relations }"></ng-container>
+            <ng-container *ngTemplateOutlet="field; context: { label: 'Mobile', name: 'emergencyPhone', type: 'tel', placeholder: '01XXXXXXXXX', hint: 'Enter a valid mobile number, e.g. 01712345678.' }"></ng-container>
+          </div>
+
+          <div class="form-actions" *ngIf="editing">
+            <button type="button" class="ghost-btn" (click)="cancelEdit()" [disabled]="savingProfile">Cancel</button>
+            <button type="submit" class="solid-btn" [disabled]="savingProfile">
+              <span *ngIf="savingProfile" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+              {{ savingProfile ? 'Saving…' : 'Save changes' }}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- password -->
+      <div class="card-peach">
+        <div class="section-head mb-0">
+          <h2>Password</h2>
+          <button type="button" class="soft-btn" (click)="showPassword = !showPassword" [attr.aria-expanded]="showPassword">
+            <i class="bi" [ngClass]="showPassword ? 'bi-x-lg' : 'bi-key'" aria-hidden="true"></i>
+            {{ showPassword ? 'Close' : 'Change password' }}
+          </button>
+        </div>
+        <form *ngIf="showPassword" [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate class="form-grid mt-3">
+          <div class="fld wide">
+            <label for="pw-cur">Current password</label>
+            <input id="pw-cur" type="password" formControlName="currentPassword" autocomplete="current-password">
+            <small class="err" *ngIf="invalid(passwordForm, 'currentPassword', passwordErrors)">{{ passwordErrors['currentPassword'] || 'Please enter your current password.' }}</small>
+          </div>
+          <div class="fld">
+            <label for="pw-new">New password</label>
+            <input id="pw-new" type="password" formControlName="newPassword" autocomplete="new-password">
+            <small class="err" *ngIf="invalid(passwordForm, 'newPassword', passwordErrors)">{{ passwordErrors['newPassword'] || 'Use 6 to 72 characters.' }}</small>
+          </div>
+          <div class="fld">
+            <label for="pw-conf">Confirm new password</label>
+            <input id="pw-conf" type="password" formControlName="confirmPassword" autocomplete="new-password">
+            <small class="err" *ngIf="invalid(passwordForm, 'confirmPassword', passwordErrors)">{{ passwordErrors['confirmPassword'] || 'Please confirm the new password.' }}</small>
+          </div>
+          <div class="form-actions wide">
+            <button type="submit" class="solid-btn" [disabled]="savingPassword">{{ savingPassword ? 'Updating…' : 'Update password' }}</button>
+          </div>
+        </form>
+      </div>
+    </ng-container>
+
+    <!-- ================= BOOKINGS ================= -->
+    <ng-container *ngIf="tab === 'bookings'">
+      <div class="list-head">
+        <h2>My Bookings</h2>
+        <a routerLink="/packages" class="solid-btn">New Booking</a>
+      </div>
+
+      <div class="state-card" *ngIf="loadingBookings">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Loading your bookings…
+      </div>
+      <div class="state-card error" *ngIf="!loadingBookings && bookingsError">
+        <span>{{ bookingsError }}</span>
+        <button type="button" class="soft-btn" (click)="loadBookings()">Try again</button>
+      </div>
+      <div class="state-card" *ngIf="!loadingBookings && !bookingsError && !bookings.length">
+        <i class="bi bi-clipboard2-plus state-ico" aria-hidden="true"></i>
+        <p>You have no bookings yet.</p>
+        <a routerLink="/packages" class="solid-btn">Browse health packages</a>
+      </div>
+
+      <article class="booking-card" *ngFor="let b of bookings" [class.is-cancelled]="b.bookingStatus === 'cancelled'">
+        <div class="bk-row">
+          <div class="min-w-0">
+            <h3 class="bk-title">{{ b.packageName }}</h3>
+            <p class="bk-gift" *ngIf="b.isGift"><i class="bi bi-gift" aria-hidden="true"></i> Gift for {{ b.patientName }}</p>
+            <p class="bk-meta">
+              <span><i class="bi bi-calendar3" aria-hidden="true"></i> {{ b.createdAt | date:'yyyy-MM-dd' }}</span>
+              <span><i class="bi bi-clock" aria-hidden="true"></i> {{ b.createdAt | date:'h:mm a' }}</span>
+              <span class="bk-ref">{{ b.bookingRef }}</span>
+            </p>
+            <p class="bk-price">{{ +b.packagePrice > 0 ? ('৳ ' + (+b.packagePrice | number:'1.0-0')) : 'Price on confirmation' }}</p>
+          </div>
+          <div class="bk-badges">
+            <span class="status" [ngClass]="'st-' + b.bookingStatus">{{ statusLabel(b.bookingStatus) }}</span>
+            <span class="pay-badge"><i class="bi bi-credit-card-2-front" aria-hidden="true"></i> {{ paymentLabel(b) }}</span>
+          </div>
+        </div>
+
+        <dl class="bk-details" *ngIf="expandedRef === b.bookingRef">
+          <div *ngIf="b.isGift"><dt>Gift from</dt><dd>{{ b.giftFrom || '—' }}</dd></div>
+          <div><dt>{{ b.isGift ? 'Gift for' : 'Patient' }}</dt><dd>{{ b.patientName }}</dd></div>
+          <div class="wide" *ngIf="b.isGift && b.giftMessage"><dt>Message</dt><dd>“{{ b.giftMessage }}”</dd></div>
+          <div><dt>Mobile</dt><dd>{{ b.mobile }}</dd></div>
+          <div class="wide"><dt>Address</dt><dd>{{ address(b) }}</dd></div>
+          <div><dt>Tests</dt><dd>{{ b.testCount || '—' }}</dd></div>
+          <div><dt>Breakfast</dt><dd>{{ b.breakfast || '—' }}</dd></div>
+          <div><dt>Payment method</dt><dd>{{ payLabel(b.payMethod) }}</dd></div>
+        </dl>
+
+        <div class="bk-actions">
+          <button type="button" class="solid-btn sm" *ngIf="canPay(b)" (click)="payNow(b)">
+            <i class="bi bi-credit-card" aria-hidden="true"></i> Pay Now
+          </button>
+          <button type="button" class="danger-btn sm" *ngIf="b.bookingStatus === 'pending'"
+                  (click)="cancel(b)" [disabled]="cancellingRef === b.bookingRef">
+            <i class="bi bi-x-circle" aria-hidden="true"></i>
+            {{ cancellingRef === b.bookingRef ? 'Cancelling…' : 'Cancel Booking' }}
+          </button>
+          <button type="button" class="link-btn" (click)="toggleDetails(b.bookingRef)" [attr.aria-expanded]="expandedRef === b.bookingRef">
+            {{ expandedRef === b.bookingRef ? 'Hide details' : 'Details' }}
+            <i class="bi" [ngClass]="expandedRef === b.bookingRef ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true"></i>
+          </button>
+        </div>
+      </article>
+    </ng-container>
+
+    <!-- ================= APPOINTMENTS ================= -->
+    <ng-container *ngIf="tab === 'appointments'">
+      <div class="list-head">
+        <h2>My Appointments</h2>
+        <a routerLink="/appointment" class="solid-btn">Book Appointment</a>
+      </div>
+      <div class="state-card">
+        <i class="bi bi-calendar2-heart state-ico" aria-hidden="true"></i>
+        <p>Your doctor appointments will appear here.</p>
+        <p class="state-sub">To book or change an appointment now, use “Book Appointment” or call {{ hotline }}.</p>
+      </div>
+    </ng-container>
+
+    <!-- ================= REPORTS ================= -->
+    <ng-container *ngIf="tab === 'reports'">
+      <div class="list-head">
+        <h2>My Reports</h2>
+        <a routerLink="/report" class="solid-btn">Find My Reports</a>
+      </div>
+      <div class="state-card">
+        <i class="bi bi-file-earmark-medical state-ico" aria-hidden="true"></i>
+        <p>Download your test reports with your mobile number.</p>
+        <p class="state-sub">We send a one-time code to {{ patient?.phone }} to keep your reports private.</p>
+        <a routerLink="/report" class="soft-btn">Go to report download</a>
+      </div>
+    </ng-container>
+
+    <!-- ================= TRENDS ================= -->
+    <ng-container *ngIf="tab === 'trends'">
+      <div class="list-head"><h2>Health Trends</h2></div>
+      <div class="state-card">
+        <i class="bi bi-graph-up-arrow state-ico" aria-hidden="true"></i>
+        <p>Your test results over time will appear here.</p>
+        <p class="state-sub">Trends start once your reports are linked to your account by the lab.</p>
+      </div>
+    </ng-container>
+
+  </div>
+</section>

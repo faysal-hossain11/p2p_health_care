@@ -30,6 +30,9 @@ import { ReportDownloadComponent } from "./pages/report-download/report-download
 import { SymptompsCheckerComponent } from "./pages/symptomps-checker/symptomps-checker.component";
 import { LoginComponent } from "./pages/login/login.component";
 import { RegisterComponent } from "./pages/register/register.component";
+import { PatientLoginComponent } from "./pages/patient-login/patient-login.component";
+import { PatientDashboardComponent } from "./pages/patient-dashboard/patient-dashboard.component";
+import { patientAuthGuard } from "../guards/patient-auth.guard";
 import { AppointmentConfirmationComponent } from "./pages/doctors/appointment-confirmation/appointment-confirmation.component";
 import { TestBookingComponent } from "./pages/book-test/book-test.component";
 import { ReportPageComponent } from "./pages/report-page/report-page.component";
@@ -53,6 +56,16 @@ const routes: Routes = [
     children: [
       { path: 'home', component: HomeComponent },
       { path: 'register', component: RegisterComponent },
+      { path: 'login', component: PatientLoginComponent },
+
+      // Patient portal (signed-in patients only)
+      { path: 'patient', redirectTo: 'patient/profile', pathMatch: 'full' },
+      { path: 'patient/dashboard', redirectTo: 'patient/profile', pathMatch: 'full' },
+      { path: 'patient/profile', component: PatientDashboardComponent, canActivate: [patientAuthGuard], data: { tab: 'profile' } },
+      { path: 'patient/bookings', component: PatientDashboardComponent, canActivate: [patientAuthGuard], data: { tab: 'bookings' } },
+      { path: 'patient/appointments', component: PatientDashboardComponent, canActivate: [patientAuthGuard], data: { tab: 'appointments' } },
+      { path: 'patient/reports', component: PatientDashboardComponent, canActivate: [patientAuthGuard], data: { tab: 'reports' } },
+      { path: 'patient/trends', component: PatientDashboardComponent, canActivate: [patientAuthGuard], data: { tab: 'trends' } },
       
       // About Us Section
       { path: 'about', component: AboutUsComponent },

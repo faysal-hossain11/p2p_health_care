@@ -6,45 +6,54 @@
     </a>
 
     <h1 class="auth-title">Create Account</h1>
-    <p class="auth-subtitle">Create a new account</p>
+    <p class="auth-subtitle">Book health packages and track them in one place</p>
+
+    <div class="auth-alert" *ngIf="errorMessage" role="alert">
+      <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
 
       <div class="field">
-        <input formControlName="fullName" type="text" class="auth-input" placeholder="Full Name" autocomplete="name">
-        <small *ngIf="isFieldInvalid('fullName')" class="field-error">Please enter your full name.</small>
+        <input formControlName="fullName" type="text" class="auth-input" placeholder="Full Name" autocomplete="name"
+               (input)="clearServerError('fullName')">
+        <small *ngIf="isFieldInvalid('fullName')" class="field-error">{{ serverErrors['fullName'] || 'Please enter your full name.' }}</small>
       </div>
 
       <div class="field">
-        <input formControlName="email" type="email" class="auth-input" placeholder="Email" autocomplete="email">
-        <small *ngIf="isFieldInvalid('email')" class="field-error">Please enter a valid email address.</small>
+        <input formControlName="phone" type="tel" class="auth-input" placeholder="Mobile Number (01XXXXXXXXX)" autocomplete="tel"
+               (input)="clearServerError('phone')">
+        <small *ngIf="isFieldInvalid('phone')" class="field-error">{{ serverErrors['phone'] || 'Please enter a valid mobile number, e.g. 01712345678.' }}</small>
       </div>
 
       <div class="field">
-        <input formControlName="phone" type="tel" class="auth-input" placeholder="Phone Number" autocomplete="tel">
-        <small *ngIf="isFieldInvalid('phone')" class="field-error">Please enter a valid phone number.</small>
+        <input formControlName="email" type="email" class="auth-input" placeholder="Email (optional)" autocomplete="email"
+               (input)="clearServerError('email')">
+        <small *ngIf="isFieldInvalid('email')" class="field-error">{{ serverErrors['email'] || 'Please enter a valid email address.' }}</small>
       </div>
 
       <div class="field">
         <div class="input-wrap">
           <input formControlName="password" [type]="isPasswordVisible ? 'text' : 'password'"
-                 class="auth-input has-toggle" placeholder="Password" autocomplete="new-password">
+                 class="auth-input has-toggle" placeholder="Password" autocomplete="new-password"
+                 (input)="clearServerError('password')">
           <button type="button" class="toggle-pw" (click)="togglePw()"
                   [attr.aria-label]="isPasswordVisible ? 'Hide password' : 'Show password'">
             <i [class]="isPasswordVisible ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
           </button>
         </div>
-        <small *ngIf="isFieldInvalid('password')" class="field-error">Password must be at least 6 characters.</small>
+        <small *ngIf="isFieldInvalid('password')" class="field-error">{{ serverErrors['password'] || 'Password must be 6 to 72 characters.' }}</small>
       </div>
 
       <button type="submit" class="auth-btn" [disabled]="isLoading">
-        <span>{{ isLoading ? 'Signing Up...' : 'Sign Up' }}</span>
+        <span>{{ isLoading ? 'Creating account...' : 'Sign Up' }}</span>
         <i class="bi bi-arrow-right"></i>
       </button>
     </form>
 
     <p class="auth-switch">
-      Already have an account? <a routerLink="/login">Sign In</a>
+      Already have an account? <a routerLink="/login" [queryParams]="{ returnUrl: returnUrl }">Sign In</a>
     </p>
 
   </div>

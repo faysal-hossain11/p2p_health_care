@@ -1,0 +1,51 @@
+<div class="auth-page">
+  <div class="auth-card">
+
+    <a routerLink="/" class="auth-logo">
+      <img src="assets/images/logo.png" alt="P2P Health Care PLC">
+    </a>
+
+    <h1 class="auth-title">Sign In</h1>
+    <p class="auth-subtitle">Welcome back! Sign in to see your bookings</p>
+
+    <div class="auth-alert info" *ngIf="infoMessage && !errorMessage" role="status">
+      <i class="bi bi-info-circle" aria-hidden="true"></i>
+      <span>{{ infoMessage }}</span>
+    </div>
+    <div class="auth-alert" *ngIf="errorMessage" role="alert">
+      <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+      <div class="field">
+        <input formControlName="identifier" type="text" class="auth-input"
+               placeholder="Mobile Number or Email" autocomplete="username">
+        <small *ngIf="isFieldInvalid('identifier')" class="field-error">Please enter your mobile number or email.</small>
+      </div>
+
+      <div class="field">
+        <div class="input-wrap">
+          <input formControlName="password" [type]="isPasswordVisible ? 'text' : 'password'"
+                 class="auth-input has-toggle" placeholder="Password" autocomplete="current-password">
+          <button type="button" class="toggle-pw" (click)="togglePw()"
+                  [attr.aria-label]="isPasswordVisible ? 'Hide password' : 'Show password'">
+            <i [class]="isPasswordVisible ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+        <small *ngIf="isFieldInvalid('password')" class="field-error">Please enter your password.</small>
+      </div>
+
+      <button type="submit" class="auth-btn" [disabled]="isLoading">
+        <span>{{ isLoading ? 'Signing in...' : 'Sign In' }}</span>
+        <i class="bi bi-arrow-right"></i>
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      New here? <a routerLink="/register" [queryParams]="{ returnUrl: returnUrl }">Create an account</a>
+    </p>
+
+  </div>
+</div>

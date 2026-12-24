@@ -269,20 +269,20 @@ export class AuthService {
         if (res.success) {
           this.clearLoginAccessAndCookies();
 
-          this.router.navigate(['/login']);
+          this.router.navigate(['/admin-login']);
           // console.log("Revoke Occurred In Delete token ", res);
         } else {
           
           this.clearLoginAccessAndCookies();
 
-          this.router.navigate(['/login']);
+          this.router.navigate(['/admin-login']);
           // console.log("Error Occurred In Delete token ", res);
         }
       },
       err => {
         this.clearLoginAccessAndCookies();
         
-        this.router.navigate(['/login']);
+        this.router.navigate(['/admin-login']);
         // console.log("Error Occurred In Delete token ", err);
 
       }
@@ -305,8 +305,8 @@ export class AuthService {
     if (!hasSession) return;
 
     this.clearLoginAccessAndCookies();
-    if (this.router.url !== '/login') {
-      this.router.navigate(['/login']);
+    if (this.router.url !== '/admin-login') {
+      this.router.navigate(['/admin-login']);
     }
 
   }

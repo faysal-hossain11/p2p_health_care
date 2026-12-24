@@ -2,7 +2,8 @@
 <ng-template #linkList let-items="items" let-cols="cols">
   <ul class="panel-list" [class.cols-2]="cols === 2">
     <li *ngFor="let c of items">
-      <a class="panel-item" [routerLink]="c.link" [queryParams]="c.queryParams">
+      <a class="panel-item" [routerLink]="c.link" [queryParams]="c.queryParams" routerLinkActive="active"
+         (click)="onMenuLinkClick(c, $event)">
         <span class="ico"><i class="bi" [ngClass]="c.icon"></i></span>
         <span>{{ c.key | translate }}</span>
       </a>
@@ -160,6 +161,7 @@
           <a *ngFor="let c of a.items" [routerLink]="c.link"
              class="brand-btn d-flex align-items-center justify-content-center gap-2 py-2"
              [ngClass]="c.primary ? 'brand-btn-primary' : 'brand-btn-outline-light'"
+             (click)="onMenuLinkClick(c, $event)"
              data-bs-dismiss="offcanvas">
             <i class="bi" [ngClass]="c.icon"></i>
             <span>{{ c.key | translate }}</span>

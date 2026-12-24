@@ -16,7 +16,7 @@ export class AuthGuard implements CanActivate {
         if (!isLoggedIn) {
           // this.authService.logout();
           this.authService.clearLoginAccessAndCookies();
-          this.router.navigate(['/login']);
+          this.router.navigate(['/admin-login']);
           return false;
         }
         return true;

@@ -4,6 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 import { HealthPackageItem, HealthPackageService } from '../../services/health-package.service';
+import { PatientAuthService } from '../../services/patient-auth.service';
 
 const DEFAULT_HOTLINE = '09643 80 80 80';
 
@@ -18,6 +19,8 @@ export class PackageDetailsComponent implements OnInit, OnDestroy {
   loading = true;
   loadError = false;
   showPurchase = false;
+  /** True when the booking form was opened from "Gift it" / "Gift of Wellness". */
+  giftMode = false;
 
   readonly offerText = 'Free breakfast — veg or non-veg, choose at checkout.';
   readonly location = 'Chattogram, Bangladesh';
@@ -31,6 +34,7 @@ export class PackageDetailsComponent implements OnInit, OnDestroy {
     private router: Router,
     private toastr: ToastrService,
     private packageService: HealthPackageService,
+    private patientAuth: PatientAuthService,
   ) { }
 
   ngOnInit(): void {
@@ -72,7 +76,8 @@ export class PackageDetailsComponent implements OnInit, OnDestroy {
     return `tel:${this.contactNumber.replace(/[^\d+]/g, '')}`;
   }
 
-  get canPurchase(): boolean {
+  /** Some packages have no price in the package setup; they can still be booked and staff confirm the price. */
+  get hasPrice(): boolean {
     return !!this.healthPackage && this.healthPackage.packagePrice > 0;
   }
 
@@ -81,12 +86,15 @@ export class PackageDetailsComponent implements OnInit, OnDestroy {
     return name.length > 28 ? `${name.slice(0, 28)}…` : name;
   }
 
-  openPurchase(): void {
-    if (this.canPurchase) {
-      this.showPurchase = true;
-    } else {
-      window.location.href = this.contactLink;
+  openPurchase(gift = false): void {
+    if (!this.healthPackage) return;
+    // Bookings (and gifts) are saved to the patient's account, so sign-in comes first.
+    if (!this.patientAuth.isLoggedIn) {
+      this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url, reason: gift ? 'gift' : 'book' } });
+      return;
     }
+    this.giftMode = gift;
+    this.showPurchase = true;
   }
 
   async sharePackage(): Promise<void> {

@@ -7,30 +7,50 @@
         </button>
 
         <header class="purchase-header">
-            <h2 id="purchase-title"><i class="bi bi-patch-check" aria-hidden="true"></i> Purchase this package</h2>
-            <p>{{ packageName }} — ৳{{ packagePrice | number:'1.0-0' }}</p>
+            <h2 id="purchase-title">
+                <i class="bi" [ngClass]="gift ? 'bi-gift' : 'bi-patch-check'" aria-hidden="true"></i>
+                {{ gift ? 'Gift of Wellness' : 'Book this package' }}
+            </h2>
+            <p>{{ packageName }} — {{ packagePrice > 0 ? ('৳' + (packagePrice | number:'1.0-0')) : 'Price on confirmation' }}</p>
         </header>
 
-        <p class="purchase-notice">Demo payment — no money will be charged.</p>
+        <p class="purchase-notice" *ngIf="!gift">Online payment is coming soon. Choose how you would like to pay and our team will confirm your booking.</p>
+        <p class="purchase-notice" *ngIf="gift">Gift this package to a loved one. You pay, and our team calls them to schedule the tests. Online payment is coming soon.</p>
 
         <!-- Step 1: details -->
         <form *ngIf="step === 'details'" #detailsForm="ngForm" (ngSubmit)="goToPayment(detailsForm.valid)" novalidate>
+            <fieldset class="address-box gift-box" *ngIf="gift">
+                <legend>From you</legend>
+                <label class="field">
+                    <span class="field-label small">Your name (shown to the recipient) *</span>
+                    <input type="text" name="giftFrom" [(ngModel)]="form.giftFrom" required maxlength="100" autocomplete="name">
+                </label>
+                <label class="field">
+                    <span class="field-label small">Gift message (optional)</span>
+                    <textarea name="giftMessage" [(ngModel)]="form.giftMessage" maxlength="300" rows="2"
+                        placeholder="e.g. Happy birthday, Abbu! Take care of your health."></textarea>
+                    <small class="field-hint">{{ form.giftMessage.length }}/300</small>
+                </label>
+            </fieldset>
+
+            <p class="gift-subhead" *ngIf="gift">Who is this gift for?</p>
+
             <label class="field">
-                <span class="field-label">Your name</span>
+                <span class="field-label">{{ gift ? "Recipient's name" : 'Your name' }}</span>
                 <input type="text" name="name" [(ngModel)]="form.name" required maxlength="100" autocomplete="name">
             </label>
 
             <label class="field">
-                <span class="field-label">Your mobile</span>
+                <span class="field-label">{{ gift ? "Recipient's mobile" : 'Your mobile' }}</span>
                 <input type="tel" name="mobile" [(ngModel)]="form.mobile" #mobile="ngModel" required
-                    [pattern]="mobilePattern" placeholder="01XXXXXXXXX" autocomplete="tel" inputmode="tel">
+                    [pattern]="mobilePattern" placeholder="01XXXXXXXXX" [attr.autocomplete]="gift ? 'off' : 'tel'" inputmode="tel">
                 <small class="field-error" *ngIf="mobile.invalid && mobile.touched && form.mobile">
                     Enter a valid Bangladeshi mobile number.
                 </small>
             </label>
 
             <fieldset class="address-box">
-                <legend>Address</legend>
+                <legend>{{ gift ? "Recipient's address" : 'Address' }}</legend>
 
                 <label class="field">
                     <span class="field-label small">Address line *</span>
@@ -97,12 +117,13 @@
 
             <button type="submit" class="primary-btn"
                 [disabled]="detailsForm.invalid || form.districtNo == null || form.thanaNo == null">
-                Continue to payment
+                Continue
             </button>
         </form>
 
         <!-- Step 2: payment -->
         <div *ngIf="step === 'payment'">
+            <p class="field-label">How would you like to pay?</p>
             <div class="choice-row three" role="radiogroup" aria-label="Payment method">
                 <button type="button" class="choice pay-choice" role="radio" *ngFor="let m of payMethods"
                     [class.active]="form.payMethod === m.key" [attr.aria-checked]="form.payMethod === m.key"
@@ -113,16 +134,21 @@
             </div>
 
             <dl class="summary">
-                <div class="summary-row"><dt>Deliver to</dt><dd>{{ selectedThana }}, {{ selectedDistrict }}</dd></div>
+                <div class="summary-row" *ngIf="gift"><dt>From</dt><dd>{{ form.giftFrom }}</dd></div>
+                <div class="summary-row"><dt>{{ gift ? 'Gift for' : 'Patient' }}</dt><dd>{{ form.name }} · {{ form.mobile }}</dd></div>
+                <div class="summary-row" *ngIf="gift && form.giftMessage.trim()"><dt>Message</dt><dd>“{{ form.giftMessage.trim() }}”</dd></div>
+                <div class="summary-row"><dt>Address</dt><dd>{{ selectedThana }}, {{ selectedDistrict }}</dd></div>
                 <div class="summary-row"><dt>Breakfast</dt><dd>{{ form.breakfast }}</dd></div>
-                <div class="summary-row total"><dt>Total</dt><dd>৳{{ packagePrice | number:'1.0-0' }}</dd></div>
+                <div class="summary-row total"><dt>Total</dt><dd>{{ packagePrice > 0 ? ('৳' + (packagePrice | number:'1.0-0')) : 'Confirmed by our team' }}</dd></div>
             </dl>
+
+            <p class="field-error" *ngIf="submitError" role="alert">{{ submitError }}</p>
 
             <div class="action-row">
                 <button type="button" class="secondary-btn" (click)="step = 'details'" [disabled]="paying">Back</button>
-                <button type="button" class="primary-btn solid" (click)="pay()" [disabled]="paying">
+                <button type="button" class="primary-btn solid" (click)="confirmBooking()" [disabled]="paying">
                     <span *ngIf="paying" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
-                    {{ paying ? 'Processing…' : 'Pay (demo)' }}
+                    {{ paying ? 'Saving…' : (gift ? 'Confirm gift' : 'Confirm booking') }}
                 </button>
             </div>
         </div>
@@ -130,10 +156,12 @@
         <!-- Step 3: done -->
         <div *ngIf="step === 'done'" class="done" aria-live="polite">
             <span class="done-icon"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
-            <h3>Payment successful!</h3>
-            <p class="done-label">Reference</p>
+            <h3>{{ gift ? 'Gift booked!' : 'Booking received!' }}</h3>
+            <p class="done-label">Booking reference</p>
             <p class="done-ref">{{ reference }}</p>
-            <p class="done-note">Our team will contact you shortly to schedule.</p>
+            <p class="done-note" *ngIf="!gift">Our team will call you shortly to confirm and schedule. You can follow this booking in your dashboard.</p>
+            <p class="done-note" *ngIf="gift">Our team will call {{ form.name }} on {{ form.mobile }} to schedule the tests. You can follow this gift in your dashboard.</p>
+            <button type="button" class="primary-btn solid" (click)="goToBookings()">View my bookings</button>
             <button type="button" class="text-btn" (click)="close()">Close</button>
         </div>
     </section>

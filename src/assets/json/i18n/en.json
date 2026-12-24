@@ -41,7 +41,12 @@
       "account": {
         "label": "Register / Sign In",
         "register": "Register",
-        "signIn": "Sign In"
+        "signIn": "Sign In",
+        "myAccount": "My Account",
+        "dashboard": "Dashboard",
+        "myBookings": "My Bookings",
+        "profile": "My Profile",
+        "signOut": "Sign Out"
       }
     }
   },

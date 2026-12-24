@@ -181,3 +181,19 @@
     .auth-btn, .auth-input { transition: none; }
     .auth-btn:hover:not(:disabled) { transform: none; }
 }
+
+/* ================= FORM-LEVEL MESSAGE (shared with patient login) ================= */
+.auth-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: -14px 0 18px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(234, 88, 89, .1);
+    color: #b3373a;
+    font-size: 14px;
+    text-align: left;
+}
+.auth-alert.info { background: rgba(46, 119, 169, .1); color: #245f88; }
+.auth-optional { color: var(--auth-muted); font-size: 12.5px; }
