@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { LookupService } from '../../../admin-panel/_core/service/lookup.service';
 import { KeyPointsService } from '../../../admin-panel/_core/service/key-points.service';
 import { CompanyInfoService } from '../../services/companyInfo.service';
@@ -70,7 +70,9 @@ interface LogoStoryKeyPoint {
 	templateUrl: './about-us.component.html',
 	styleUrl: './about-us.component.css'
 })
-export class AboutUsComponent implements OnInit {
+export class AboutUsComponent implements OnInit, AfterViewInit, OnDestroy {
+
+	@ViewChild('numbersBand') private numbersBand?: ElementRef<HTMLElement>;
 
 	galleryList: any;
 	photoGallery: any;
@@ -80,6 +82,11 @@ export class AboutUsComponent implements OnInit {
 		{ value: '15', label: 'Service Departments' },
 		{ value: '24/7/365', label: 'Emergency Service' }
 	];
+	displayedStatValues = this.stats.map(({ value }) => value.replace(/\d+/g, '0'));
+	private readonly prefersReducedMotion =
+		typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+	private numbersObserver?: IntersectionObserver;
+	private animationFrameId: number | null = null;
 
 	workSteps: Array<{ title: string; description: string; icon: string }> = [];
 
@@ -114,6 +121,53 @@ export class AboutUsComponent implements OnInit {
 		this.filterLookupData();
 		this.getGalleryList();
 		this.loadOrganization();
+	}
+
+	ngAfterViewInit(): void {
+		if (this.prefersReducedMotion) {
+			this.displayedStatValues = this.stats.map(({ value }) => value);
+			return;
+		}
+
+		if (!this.numbersBand || typeof IntersectionObserver === 'undefined') {
+			this.displayedStatValues = this.stats.map(({ value }) => value);
+			return;
+		}
+
+		this.numbersObserver = new IntersectionObserver(entries => {
+			if (entries.some(entry => entry.isIntersecting)) {
+				this.numbersObserver?.disconnect();
+				this.animateStatValues();
+			}
+		}, { threshold: 0.25 });
+		this.numbersObserver.observe(this.numbersBand.nativeElement);
+	}
+
+	ngOnDestroy(): void {
+		this.numbersObserver?.disconnect();
+		if (this.animationFrameId !== null && typeof window !== 'undefined') {
+			window.cancelAnimationFrame(this.animationFrameId);
+		}
+	}
+
+	private animateStatValues(): void {
+		const duration = 1600;
+		let startTime: number | undefined;
+
+		const update = (timestamp: number): void => {
+			startTime ??= timestamp;
+			const progress = Math.min((timestamp - startTime) / duration, 1);
+			this.displayedStatValues = this.stats.map(({ value }) =>
+				value.replace(/\d+/g, number => String(Math.floor(Number(number) * progress))));
+
+			if (progress < 1) {
+				this.animationFrameId = window.requestAnimationFrame(update);
+			} else {
+				this.animationFrameId = null;
+			}
+		};
+
+		this.animationFrameId = window.requestAnimationFrame(update);
 	}
 
 	private loadOrganization(): void {
