@@ -154,8 +154,8 @@
     transform 0.25s ease;
 }
 .social-btn:hover {
-  background: var(--accent-color);
-  border-color: var(--accent-color);
+  background: #f0785d;
+  border-color: #f0785d;
   color: #fff;
   transform: translateY(-2px);
 }
@@ -168,12 +168,12 @@
   text-align: center;
 }
 .footer-base-wrapper {
-  max-width: 47%;
+  max-width: 51%;
   margin: auto;
 }
 .footer-base p {
   margin: 0 0 8px;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.78);
