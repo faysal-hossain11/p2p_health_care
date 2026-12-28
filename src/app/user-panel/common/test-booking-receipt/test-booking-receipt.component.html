@@ -1,0 +1,57 @@
+<section class="receipt-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-receipt-title">
+  <article class="receipt-card">
+    <h2 id="booking-receipt-title">Booking Details</h2>
+
+    <div class="receipt-reference">
+      <div class="reference-copy">
+        <span>Reference No.</span>
+        <strong>{{ reference || '—' }}</strong>
+      </div>
+      <button type="button" class="copy-reference" *ngIf="reference" (click)="copyReference()">
+        Copy
+      </button>
+    </div>
+
+    <div class="receipt-divider"></div>
+
+    <dl class="receipt-details">
+      <div class="receipt-detail">
+        <dt><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Tests</dt>
+        <dd>
+          <span *ngFor="let test of tests">{{ test.itemName }}</span>
+        </dd>
+      </div>
+
+      <div class="receipt-detail">
+        <dt><i class="bi bi-calendar-event" aria-hidden="true"></i> Date</dt>
+        <dd>{{ bookingDate ? (bookingDate | date:'dd MMM yyyy':'UTC') : 'To be confirmed' }}</dd>
+      </div>
+
+      <div class="receipt-detail">
+        <dt><i class="bi bi-clock" aria-hidden="true"></i> Time</dt>
+        <dd>{{ bookingTime || 'To be confirmed' }}</dd>
+      </div>
+    </dl>
+
+    <div class="receipt-total">
+      <span>Total Price</span>
+      <strong>৳{{ totalPrice | number:'1.0-0' }}</strong>
+    </div>
+
+    <p class="receipt-status">
+      <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+      <span><strong>Status: Pending</strong> — We’ll contact you shortly.</span>
+    </p>
+  </article>
+
+  <footer class="receipt-actions">
+    <button type="button" class="receipt-action primary" (click)="goToDashboard()">
+      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      Go to Dashboard
+    </button>
+    <button type="button" class="receipt-action secondary" (click)="goToHome()">
+      <i class="bi bi-house" aria-hidden="true"></i>
+      Go to Home
+    </button>
+  </footer>
+</section>

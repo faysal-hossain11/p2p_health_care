@@ -1,9 +1,10 @@
 import { Component, OnInit, Optional } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TestConfirmationOrderComponent } from '../../common/test-confirmation-order/test-confirmation-order.component';
 import { TestBookingService } from '../../services/test-booking.service';
 import { NavigationService } from '../../services/navigation.service';
+import { PatientAuthService } from '../../services/patient-auth.service';
 
 interface DiagnosticItem {
   itemNo: number;
@@ -27,6 +28,8 @@ export class TestBookingComponent implements OnInit {
   departments: any[] = [];
   selectedTestType: number | null = null;
   selectedDepartment: number | null = null;
+  bookingDate = '';
+  bookingTime = '';
   searchValue = '';
   page = 1;
   pageSize = 9;
@@ -64,6 +67,8 @@ export class TestBookingComponent implements OnInit {
     private testBookingService: TestBookingService,
     private navigationService: NavigationService,
     private modalService: BsModalService,
+    private patientAuth: PatientAuthService,
+    private router: Router,
     @Optional() private route?: ActivatedRoute,
   ) {}
 
@@ -88,6 +93,11 @@ export class TestBookingComponent implements OnInit {
       return;
     }
 
+    if (!this.patientAuth.isLoggedIn) {
+      this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
+      return;
+    }
+
     this.bsModalRef = this.modalService.show(TestConfirmationOrderComponent, {
       class: 'modal-xl order-confirmation-modal-wrapper',
       backdrop: true,
@@ -96,6 +106,8 @@ export class TestBookingComponent implements OnInit {
         cart: this.cart,
         totalPrice: this.cartTotal,
         urls: this.urls,
+        bookingDate: this.bookingDate,
+        bookingTime: this.bookingTime,
         onBookingSuccess: () => this.resetBooking(),
       },
     });

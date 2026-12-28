@@ -100,6 +100,7 @@ import { BookingDoctorModalComponent } from './pages/doctors/booking-doctor-moda
 import { DoctorCheckoutComponent } from './pages/doctors/doctor-checkout/doctor-checkout.component';
 import { AppointmentConfirmationComponent } from './pages/doctors/appointment-confirmation/appointment-confirmation.component';
 import { TestConfirmationOrderComponent } from "./common/test-confirmation-order/test-confirmation-order.component";
+import { TestBookingReceiptComponent } from "./common/test-booking-receipt/test-booking-receipt.component";
 import { RegisterPatientListComponent } from "./common/register-patient-list/register-patient-list.component";
 import { TestBookingCardComponent } from "./common/test-booking-card/test-booking-card.component";
 
@@ -213,6 +214,7 @@ import { BlogDetailsComponent } from './pages/blog-details/blog-details.componen
     DoctorCheckoutComponent,
     AppointmentConfirmationComponent,
     TestConfirmationOrderComponent,
+    TestBookingReceiptComponent,
     RegisterPatientListComponent,
     TestBookingCardComponent,
     ReportPageComponent,

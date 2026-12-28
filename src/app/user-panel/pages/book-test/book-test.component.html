@@ -173,15 +173,15 @@
 				<div class="booking-detail-fields">
 					<label class="booking-detail-field">
 						<span>Date</span>
-						<input type="date" aria-label="Preferred booking date">
+						<input type="date" [(ngModel)]="bookingDate" aria-label="Preferred booking date">
 					</label>
 					<label class="booking-detail-field">
 						<span>Time Slot</span>
-						<select aria-label="Preferred time slot">
+						<select [(ngModel)]="bookingTime" aria-label="Preferred time slot">
 							<option value="">Select time</option>
-							<option>Morning</option>
-							<option>Afternoon</option>
-							<option>Evening</option>
+							<option value="Morning">Morning</option>
+							<option value="Afternoon">Afternoon</option>
+							<option value="Evening">Evening</option>
 						</select>
 					</label>
 				</div>

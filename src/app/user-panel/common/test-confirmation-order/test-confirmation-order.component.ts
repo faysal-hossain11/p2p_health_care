@@ -1,8 +1,10 @@
-import { Component, OnInit, Optional } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { take } from 'rxjs/operators';
 import { SweetToastService } from '../../../admin-panel/_core/service/sweet-toast.service';
 import { SpecialistListService } from '../../services/specialist-list.service';
 import { RegisterPatientListComponent } from '../register-patient-list/register-patient-list.component';
+import { TestBookingReceiptComponent } from '../test-booking-receipt/test-booking-receipt.component';
 
 interface BookingItem {
   itemNo: number;
@@ -23,6 +25,8 @@ export class TestConfirmationOrderComponent implements OnInit {
   cart: BookingItem[] = [];
   totalPrice = 0;
   urls: any[] = [];
+  bookingDate = '';
+  bookingTime = '';
   onBookingSuccess?: () => void;
   registeredPatientMobile = '';
   registeredPatientHospitalNumber = '';
@@ -70,7 +74,7 @@ export class TestConfirmationOrderComponent implements OnInit {
     public bsModalRef: BsModalRef,
     private specialistListService: SpecialistListService,
     private toastr: SweetToastService,
-    @Optional() private modalService?: BsModalService,
+    private modalService: BsModalService,
   ) {}
 
   ngOnInit(): void {
@@ -107,17 +111,13 @@ export class TestConfirmationOrderComponent implements OnInit {
           return;
         }
 
-        if (this.modalService) {
-          this.modalService.show(RegisterPatientListComponent, {
-            class: 'modal-md',
-            initialState: {
-              patients,
-              onPatientSelected: (patient: any) => this.populateRegisteredPatient(patient),
-            },
-          });
-        } else if (patients.length === 1) {
-          this.populateRegisteredPatient(patients[0]);
-        }
+        this.modalService.show(RegisterPatientListComponent, {
+          class: 'modal-md',
+          initialState: {
+            patients,
+            onPatientSelected: (patient: any) => this.populateRegisteredPatient(patient),
+          },
+        });
       },
       error: () => {
         this.isPatientSearchLoading = false;
@@ -227,9 +227,29 @@ export class TestConfirmationOrderComponent implements OnInit {
           return;
         }
 
-        this.toastr.success(response?.message || response?.info?.message || 'Booking created successfully.');
+        const reference = this.extractBookingReference(response);
+        const receipt = {
+          reference,
+          tests: this.cart.map(({ itemName, salesPrice }) => ({ itemName, salesPrice })),
+          bookingDate: this.bookingDate,
+          bookingTime: this.bookingTime,
+          totalPrice: this.totalPrice,
+        };
         this.onBookingSuccess?.();
+        const showReceipt = () => {
+          this.modalService.show(TestBookingReceiptComponent, {
+            class: 'modal-dialog-centered booking-receipt-modal-wrapper',
+            initialState: receipt,
+          });
+        };
+        const modalHidden = this.bsModalRef.onHidden;
+        if (modalHidden) {
+          modalHidden.pipe(take(1)).subscribe(showReceipt);
+        }
         this.bsModalRef.hide();
+        if (!modalHidden) {
+          showReceipt();
+        }
       },
       error: (error) => {
         this.handleSaveError(error?.error?.message || error?.message || 'Unable to create the booking. Please try again.');
@@ -264,6 +284,46 @@ export class TestConfirmationOrderComponent implements OnInit {
 
     if (!this.declarativeFormCaptchaValue) {
       return 'Please complete the reCAPTCHA.';
+    }
+
+    return '';
+  }
+
+  private extractBookingReference(response: any): string {
+    const sources = [
+      response,
+      response?.data,
+      response?.data?.data,
+      response?.data?.obj,
+      response?.data?.booking,
+      response?.result,
+      response?.obj,
+      response?.info,
+    ];
+    const keys = [
+      'bookingRef',
+      'booking_ref',
+      'bookingReference',
+      'booking_reference',
+      'referenceNumber',
+      'reference_number',
+      'referenceNo',
+      'reference_no',
+      'bookingNo',
+      'booking_no',
+      'bookingNumber',
+      'booking_number',
+      'refNo',
+      'ref_no',
+    ];
+
+    for (const source of sources) {
+      for (const key of keys) {
+        const value = source?.[key];
+        if ((typeof value === 'string' && value.trim()) || typeof value === 'number') {
+          return typeof value === 'string' ? value.trim() : String(value);
+        }
+      }
     }
 
     return '';
