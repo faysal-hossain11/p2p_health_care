@@ -113,6 +113,7 @@ export class TestBookingComponent implements OnInit {
     });
   }
 
+  
   private resetBooking(): void {
     this.cart = [];
     this.declarativeFormCaptchaValue = null;
