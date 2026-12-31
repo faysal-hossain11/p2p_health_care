@@ -58,6 +58,16 @@
               </div>
             </div>
 
+            <div class="col">
+              <a class="card dashboard-card mb-3 mb-xxl-0 mt-xxl-3 text-decoration-none" routerLink="/dashboard/patient-users">
+                <div class="card-body appCard2">
+                  <h3 class="card-title h2">Total Patient Users</h3>
+                  <span class="text-success">{{ (totalPatientUsers | number) ?? '—' }}</span>
+                  <i class="fas fa-hospital-user"></i>
+                </div>
+              </a>
+            </div>
+
           </div>
         </div>
       </div>

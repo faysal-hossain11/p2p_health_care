@@ -46,6 +46,7 @@ import { OurTechnologyAndEquipmentComponent } from './company/our-technology-and
 import { WhyChooseUsComponent } from './company/why-choose-us/why-choose-us.component';
 import { PatientFeedbackComponent } from './patient-feedback/patient-feedback.component';
 import { CorporateEnrollmentComponent } from './corporate-enrollment/corporate-enrollment.component';
+import { PatientUsersComponent } from './patient-users/patient-users.component';
 import { HealthCommunityAdminComponent } from './health-community/health-community.component';
 import { NightLabComponent } from './company/night-lab/night-lab.component';
 import { ContactFormComponent } from './contact-form/contact-form.component';
@@ -85,6 +86,7 @@ const routes: Routes = [
 			{ path: 'intern-applications', component: InternApplicationsComponent },
 			{ path: 'packages', component: PackageComponent },
 			{ path: 'testimonial', component: TestimonialComponent },
+			{ path: 'patient-users', component: PatientUsersComponent },
 			{ path: 'patient-feedback', component: PatientFeedbackComponent },
 			{ path: 'corporate-enrollment', component: CorporateEnrollmentComponent },
 			{ path: 'health-community', component: HealthCommunityAdminComponent },

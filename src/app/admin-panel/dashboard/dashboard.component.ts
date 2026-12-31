@@ -4,6 +4,7 @@ import { ServicesService } from '../_core/service/services.service';
 import { DoctorService } from '../_core/service/doctor.service';
 import { OurBranchService } from '../_core/service/our-branch.service';
 import { BlogsService } from '../_core/service/blogs.service';
+import { PatientUserService } from '../_core/service/patient-user.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -16,13 +17,15 @@ export class DashboardComponent implements OnInit {
   totalDoctors = 0;
   totalBranches = 0;
   totalBlogs = 0;
+  totalPatientUsers: number | null = null;
 
   constructor(
     private departmentService: DepartmentService,
     private servicesService: ServicesService,
     private doctorService: DoctorService,
     private branchService: OurBranchService,
-    private blogsService: BlogsService
+    private blogsService: BlogsService,
+    private patientUserService: PatientUserService
   ) { }
 
   ngOnInit(): void {
@@ -70,6 +73,11 @@ export class DashboardComponent implements OnInit {
         this.totalBranches = Array.isArray(rows) ? rows.length : (res?.data?.recordsTotal ?? res?.obj?.recordsTotal ?? 0);
       },
       error: () => this.totalBranches = 0
+    });
+
+    this.patientUserService.getCount().subscribe({
+      next: (count) => this.totalPatientUsers = count,
+      error: () => this.totalPatientUsers = null
     });
 
     this.blogsService.getGrid({}).subscribe({

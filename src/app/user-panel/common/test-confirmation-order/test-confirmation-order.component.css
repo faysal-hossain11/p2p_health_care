@@ -3,14 +3,18 @@
 }
 
 .order-confirmation-modal {
-  --order-surface: var(--bg-card);
-  --order-surface-alt: var(--primary-subtle-color);
-  --order-border: rgba(var(--primary-color-rgb), 0.2);
+  --order-surface: #e3eff8;
+  --order-surface-alt: #d3e6f3;
+  --order-border: rgba(var(--primary-color-rgb), 0.32);
   --order-text: var(--dark-color);
-  --order-muted: var(--muted-text-color);
-  --order-field: var(--bg-card);
-  --order-field-border: rgba(var(--dark-color-rgb), 0.2);
-  --order-accent-soft: rgba(var(--primary-color-rgb), 0.1);
+  --order-field: #f5fafd;
+  --order-field-border: #b9d3e4;
+  --order-accent-soft: rgba(var(--primary-color-rgb), 0.16);
+  --order-accent-text: #14678a;
+  --order-danger: #b93233;
+  --order-panel: #fff0ec;
+  --order-panel-border: rgba(var(--secondary-color-rgb), 0.4);
+  --order-muted: #526878;
 
   display: flex;
   max-height: calc(100vh - 2rem);
@@ -36,6 +40,10 @@
   --order-field: #0b151e;
   --order-field-border: #385060;
   --order-accent-soft: rgba(var(--primary-color-rgb), 0.16);
+  --order-accent-text: #6cc9ec;
+  --order-danger: #ff9b9b;
+  --order-panel: #162733;
+  --order-panel-border: rgba(var(--secondary-color-rgb), 0.35);
 
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
   color-scheme: dark;
@@ -48,8 +56,8 @@
   justify-content: space-between;
   gap: 16px;
   padding: 20px 24px;
-  border-bottom: 1px solid var(--order-border);
-  background: var(--order-surface-alt);
+  border-bottom: 3px solid var(--secondary-color);
+  background: linear-gradient(100deg, #0f4f6b, var(--info-color));
 }
 
 .order-confirmation-heading {
@@ -66,14 +74,14 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 12px;
-  background: var(--order-accent-soft);
-  color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
   font-size: 21px;
 }
 
 .order-confirmation-header h2 {
   margin: 0;
-  color: var(--order-text);
+  color: #fff;
   font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.25;
@@ -81,7 +89,7 @@
 
 .order-confirmation-header p {
   margin: 4px 0 0;
-  color: var(--order-muted);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 13px;
   line-height: 1.4;
 }
@@ -96,16 +104,16 @@
   border: 1px solid transparent;
   border-radius: 10px;
   background: transparent;
-  color: var(--order-muted);
+  color: #fff;
   font-size: 18px;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .close-modal:hover {
-  border-color: var(--order-border);
-  background: var(--order-accent-soft);
-  color: var(--primary-color);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
 }
 
 .order-confirmation-body {
@@ -314,7 +322,7 @@
   border: 1px solid var(--order-border);
   border-radius: 9px;
   background: var(--order-surface-alt);
-  color: var(--primary-color);
+  color: var(--order-accent-text);
   font-size: 14px;
   font-weight: 600;
   text-align: left;
@@ -357,15 +365,15 @@
   position: sticky;
   top: 0;
   padding: 18px;
-  border: 1px solid var(--order-border);
+  border: 1px solid var(--order-panel-border);
   border-radius: 12px;
-  background: var(--order-surface-alt);
+  background: var(--order-panel);
 }
 
 .order-summary-block {
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--order-border);
+  border-bottom: 1px solid var(--order-panel-border);
 }
 
 .order-summary-heading,
@@ -377,6 +385,7 @@
 }
 
 .order-summary-heading {
+  align-items: center;
   margin-bottom: 12px;
   color: var(--order-text);
   font-size: 12px;
@@ -385,7 +394,12 @@
 }
 
 .order-summary-heading span:last-child {
-  color: var(--primary-color);
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--info-color);
+  color: #fff;
+  text-align: center;
 }
 
 .selected-item-list {
@@ -421,18 +435,19 @@
 .order-total-row {
   margin-top: 12px;
   padding-top: 11px;
-  border-top: 1px solid var(--order-border);
+  border-top: 1px solid var(--order-panel-border);
   color: var(--order-text);
   font-size: 14px;
   font-weight: 700;
 }
 
 .order-total-row strong {
-  color: var(--primary-color);
+  color: var(--order-accent-text);
+  font-size: 18px;
 }
 
 .payment-mode-kicker {
-  color: var(--primary-color);
+  color: var(--order-accent-text);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -472,7 +487,7 @@
 
 .payment-mode-empty,
 .captcha-hint {
-  color: var(--danger-color);
+  color: var(--order-danger);
   font-size: 12px;
   line-height: 1.4;
 }
@@ -495,7 +510,7 @@
   gap: 14px 18px;
   padding: 16px 24px 20px;
   border-top: 1px solid var(--order-border);
-  background: var(--order-surface);
+  background: var(--order-surface-alt);
 }
 
 .order-confirmation-footer p {
@@ -507,7 +522,7 @@
 
 .order-confirmation-footer .booking-error {
   flex: 1 1 100%;
-  color: var(--danger-color);
+  color: var(--order-danger);
   font-size: 13px;
   font-weight: 600;
 }
@@ -517,7 +532,7 @@
 }
 
 .order-confirmation-footer a {
-  color: var(--info-color);
+  color: var(--order-accent-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -559,9 +574,12 @@
 }
 
 .btn-close {
-  border-color: var(--order-border);
-  background: var(--order-surface-alt);
+  box-sizing: border-box;
+  width: auto;
+  border-color: var(--order-field-border);
+  background: var(--order-field);
   color: var(--order-text);
+  opacity: 1;
 }
 
 .btn-close:hover {

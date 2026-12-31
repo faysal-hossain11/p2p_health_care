@@ -112,6 +112,7 @@ import { OurTechnologyAndEquipmentComponent } from './company/our-technology-and
 import { KeyPointsComponent } from './company/_shared/key-points/key-points.component';
 import { PatientFeedbackComponent } from './patient-feedback/patient-feedback.component';
 import { CorporateEnrollmentComponent } from './corporate-enrollment/corporate-enrollment.component';
+import { PatientUsersComponent } from './patient-users/patient-users.component';
 import { HealthCommunityAdminComponent } from './health-community/health-community.component';
 import { NightLabComponent } from './company/night-lab/night-lab.component';
 import { ContactFormComponent } from './contact-form/contact-form.component';
@@ -198,6 +199,7 @@ import { OrganizationComponent } from './organization/organization.component';
     KeyPointsComponent,
     PatientFeedbackComponent,
     CorporateEnrollmentComponent,
+    PatientUsersComponent,
     HealthCommunityAdminComponent,
     NightLabComponent,
     ContactFormComponent,

@@ -74,7 +74,7 @@
             <label>Date of Birth</label>
             <input type="text" class="form-control" placeholder="DD/MM/YYYY" bsDatepicker [(ngModel)]="dobDate"
               (ngModelChange)="onDobChange($event)" [maxDate]="today"
-              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', showWeekNumbers: false }" autocomplete="off"
+              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', showWeekNumbers: false, containerClass: 'theme-blue' }" autocomplete="off"
               aria-label="Date of Birth">
           </div>
           <div class="field-group">
