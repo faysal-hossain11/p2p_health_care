@@ -81,6 +81,13 @@ export class PackageDetailsComponent implements OnInit, OnDestroy {
     return !!this.healthPackage && this.healthPackage.packagePrice > 0;
   }
 
+  /** Regular price minus selling price, in whole taka; 0 when there is no real discount. */
+  get savings(): number {
+    if (!this.healthPackage || !this.hasPrice) return 0;
+    const { regularPrice, packagePrice } = this.healthPackage;
+    return Math.max(0, Math.round(regularPrice) - Math.round(packagePrice));
+  }
+
   get breadcrumbLabel(): string {
     const name = this.healthPackage?.packageName ?? '';
     return name.length > 28 ? `${name.slice(0, 28)}…` : name;

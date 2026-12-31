@@ -64,8 +64,13 @@
 					</div>
 					<aside class="package-price-column" aria-label="Package price and booking">
 						<div class="package-price-card">
-							<p class="package-price" *ngIf="hasPrice; else callPrice">৳{{ selectedPackage.packagePrice | number:'1.0-0' }}</p>
+							<div class="regular-price-row" *ngIf="savings > 0">
+								<span>Regular price</span>
+								<s>৳{{ selectedPackage.regularPrice.toFixed(0) }}</s>
+							</div>
+							<p class="package-price" *ngIf="hasPrice; else callPrice">৳{{ selectedPackage.packagePrice.toFixed(0) }}</p>
 							<ng-template #callPrice><p class="package-price call-price">Price on confirmation</p></ng-template>
+							<p class="price-savings" *ngIf="savings > 0">You save ৳{{ savings }}</p>
 							<div class="price-benefit">
 								<i class="bi bi-cup-hot" aria-hidden="true"></i>
 								<span>{{ offerText }}</span>

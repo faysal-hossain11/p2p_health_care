@@ -26,7 +26,8 @@ export interface HealthPackageItem {
   serialNo: number;
   packageNumber: string;      // "#01"
   packageName: string;
-  packagePrice: number;
+  packagePrice: number;       // selling price
+  regularPrice: number;       // price before discount; 0 when the API has none
   testCount: number;
   packageItems: string[];
   audience: PackageAudience | null;
@@ -250,6 +251,7 @@ export class HealthPackageService {
       packageNumber: `#${String(serialNo).padStart(2, '0')}`,
       packageName: name,
       packagePrice: Math.max(0, Number(row?.packagePrice) || 0),
+      regularPrice: Math.max(0, Number(row?.regularPrice) || 0),
       testCount: tests.length || Number(row?.totalTest) || 0,
       packageItems: tests,
       audience,

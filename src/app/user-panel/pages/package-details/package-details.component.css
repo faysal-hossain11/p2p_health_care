@@ -112,10 +112,10 @@
 }
 
 .package-section-heading {
-    margin: 0 0 8px;
+    margin: 0 0 12px;
     padding: 0;
     color: #263f52;
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 400;
     line-height: 1.3;
 }
@@ -123,23 +123,23 @@
 .package-insights {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: 12px;
+    margin-bottom: 32px;
 }
 
 .insight-card {
     min-height: 90px;
-    padding: 15px;
+    padding: 16px;
     border: 1px solid rgba(134, 159, 216, 0.36);
-    border-radius: 8px;
+    border-radius: 12px;
     background: rgb(165 188 243 / 36%);
 }
 
 .insight-card-s {
     min-height: 90px;
-    padding: 12px;
+    padding: 16px;
     border: 1px solid rgba(134, 159, 216, 0.36);
-    border-radius: 8px;
+    border-radius: 12px;
     background: rgb(165 188 243 / 36%);
 }
 
@@ -149,15 +149,15 @@
     gap: 6px;
     margin: 0 0 7px;
     color: #247bc6;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
 }
 
 .insight-card p {
     margin: 0;
     color: #404040;
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.65;
     font-weight: 400;
 }
 
@@ -183,13 +183,13 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 9px;
+    margin-bottom: 20px;
 }
 
 .included-heading h2 {
     margin: 0;
     color: #24465b;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 400;
 }
 
@@ -210,8 +210,8 @@
     display: flex;
     min-height: 33px;
     align-items: center;
-    gap: 8px;
-    padding: 11px;
+    gap: 12px;
+    padding: 12px;
     border: 1px solid var(--pkg-surface-border, rgba(97, 170, 223, 0.3));
     border-radius: 10px;
     color: #38536a;
@@ -223,7 +223,8 @@
 .included-tests li i {
     flex: 0 0 auto;
     color: var(--pkg-accent, #1976e8);
-    font-size: 24px;
+    font-size: 28px;
+    line-height: 1;
 }
 
 .tests-unavailable {
@@ -258,11 +259,11 @@
     border-radius: 12px;
     color: #596e7f;
     background: #e2e8ed;
-    font-size: 16px;
+    font-size: 18px;
 }
 
 .regular-price-row s {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 500;
 }
 
@@ -281,7 +282,7 @@
 .price-savings {
     display: table;
     margin: 0 0 12px;
-    padding: 5px 10px;
+    padding: 5px 8px;
     border-radius: 10px;
     color: #16a86d;
     background: #deeadf;
@@ -294,13 +295,13 @@
     min-height: 56px;
     align-items: center;
     gap: 9px;
-    margin-bottom: 16px;
+    margin-bottom: 24px;
     padding: 8px 12px;
     border-radius: 10px;
     color: #5e7081;
     background: #c9e2f2;
     font-size: 14px;
-    line-height: 1.35;
+    line-height: 1.45;
 }
 
 .price-benefit i {
@@ -346,6 +347,7 @@
 
 .gift-action {
     color: #27394b;
+    font-weight: 500;
 }
 
 .share-action {
@@ -362,10 +364,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    margin-top: 14px;
+    gap: 8px;
+    margin-top: 18px;
     color: #34495b;
-    font-size: 15px;
+    font-size: 14px;
     text-decoration: none;
 }
 
@@ -376,7 +378,7 @@
 .price-location {
     margin: 18px 0 0;
     color: #647687;
-    font-size: 13px;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -445,6 +447,13 @@
 :host-context(.dark-mode) .price-phone,
 :host-context(.dark-mode) .price-location {
     color: #b6c6d0;
+}
+
+@media (min-width: 1200px) {
+    .package-details-grid {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 32px;
+    }
 }
 
 @media (max-width: 767.98px) {
